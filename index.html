@@ -463,6 +463,47 @@
     .st-origin { font-size: 10.5px; color: #6366f1; background: #eef2ff; border-radius: 5px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; }
     body.dark-mode .pil-item:hover { background: #0f172a; }
     body.dark-mode .pil-sec { border-color: #334155; }
+    /* ---- Lot C : réunions, ordre du jour, séance ---- */
+    .seance-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 6px 0 4px; padding: 8px 12px; background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 10px; font-size: 12.5px; }
+    .seance-live { color: #b91c1c; font-weight: 800; }
+    .seance-name { color: #1e293b; }
+    .seance-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+    .seance-progress { font-weight: 700; color: #475569; }
+    .seance-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+    .seance-banner { display: flex; align-items: center; gap: 10px; padding: 8px 12px; margin-bottom: 10px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; color: #b91c1c; font-size: 12.5px; }
+    .seance-banner .btn { margin-left: auto; }
+    .meeting-select { padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 12.5px; max-width: 360px; }
+    .meeting-head-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .reu-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 14px; align-items: start; }
+    .reu-odj-body { padding: 4px 14px 12px; }
+    .reu-past-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; border-top: 1px solid #f1f5f9; font-size: 12px; }
+    .odj-h { font-size: 13px; margin: 14px 0 6px; color: #1e293b; }
+    .odj-count { font-size: 11px; color: #94a3b8; font-weight: 600; }
+    .odj-empty { font-size: 12px; color: #94a3b8; padding: 2px 0 4px; }
+    .odj-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .odj-table td { padding: 5px 6px; border-top: 1px solid #f1f5f9; vertical-align: top; }
+    .odj-table tr.odj-off { opacity: .45; }
+    .odj-cb { width: 24px; }
+    .odj-dossier { width: 32%; font-weight: 600; }
+    .odj-link { color: #1d4ed8; text-decoration: none; }
+    .odj-link:hover { text-decoration: underline; }
+    .odj-extra { white-space: nowrap; color: #64748b; text-align: right; }
+    .odj-late { color: #dc2626; font-weight: 700; }
+    .pil-seance { background: #fef2f2; border-bottom: 1px solid #fecaca; padding: 8px 10px; }
+    .pil-seance .pil-sec { background: transparent; padding-left: 0; }
+    .pil-seance-head { font-size: 12px; font-weight: 800; color: #b91c1c; margin-bottom: 6px; }
+    .pil-seance-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-success-on { background: #16a34a; color: #fff; border: 1px solid #16a34a; }
+    .pil-act { float: right; margin-left: 6px; padding: 2px 9px; font-size: 11px; }
+    .cr-body h3 { font-size: 15px; margin: 0 0 8px; }
+    .cr-body h4 { font-size: 13px; margin: 12px 0 4px; color: #334155; }
+    .cr-body ul { margin: 0 0 0 18px; padding: 0; font-size: 12.5px; line-height: 1.55; }
+    .cr-muted { color: #64748b; font-size: 11.5px; }
+    .cr-pre { white-space: pre-wrap; font-size: 12.5px; line-height: 1.55; }
+    @media (max-width: 900px) { .reu-grid { grid-template-columns: 1fr; } }
+    body.dark-mode .seance-bar, body.dark-mode .seance-banner, body.dark-mode .pil-seance { background: #3f1d1d; border-color: #7f1d1d; }
+    body.dark-mode .seance-name { color: #f1f5f9; }
+
     body.dark-mode .point-card { background: #1e293b; border-color: #4338ca; }
     body.dark-mode .point-card-head { background: #312e81; color: #e0e7ff; border-color: #4338ca; }
     body.dark-mode .point-body, body.dark-mode .point-done { background: transparent; color: #e2e8f0; }
@@ -4261,7 +4302,6 @@
           <button class="tab-btn" data-tab="templates" onclick="switchTab('templates')">🎨 <span data-i18n="tabTemplates">Templates</span></button>
           <button class="tab-btn" data-tab="pilotage" onclick="switchTab('pilotage')">📊 <span data-i18n="tabPilotage">Pilotage</span></button>
           <button class="tab-btn" data-tab="meetings" onclick="switchTab('meetings')">🏛️ <span data-i18n="tabMeetings">Réunions</span></button>
-          <button class="tab-btn" data-tab="points" onclick="switchTab('points')">⚖️ <span data-i18n="tabPoints">Points</span><span id="points-tab-badge" class="points-tab-badge"></span></button>
           <button class="tab-btn" data-tab="stats" onclick="switchTab('stats')">📈 <span data-i18n="tabStats">Stats</span></button>
           <button class="tab-btn" data-tab="team" onclick="switchTab('team')">👥 <span data-i18n="tabTeam">Équipe</span></button>
           <button class="tab-btn" data-tab="settings" onclick="switchTab('settings')">⚙️ <span data-i18n="tabSettings">Paramètres</span></button>
@@ -4300,6 +4340,7 @@
 
     <!-- TAB: KANBAN -->
     <div class="tab-content" id="tab-kanban">
+      <div id="seance-bar"></div>
       <div style="display:flex;align-items:center;gap:8px;padding:8px 0 4px 0;">
         <span style="font-size:13px;color:#64748b;">Grouper par :</span>
         <select id="kanban-groupby" onchange="setKanbanGroupBy(this.value)" style="padding:5px 10px;border:1px solid #e2e8f0;border-radius:6px;font-size:13px;">
@@ -4905,7 +4946,7 @@
     </div>
   </div>
 
-  <script src="widget.js?v=152-points-fiche"></script>
+  <script src="widget.js?v=153-reunions-seance"></script>
   <footer style="position: fixed; bottom: 0; left: 0; right: 0; background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 4px 12px; font-size: 0.7em; color: #94a3b8; display: flex; justify-content: space-between; z-index: 1000;">
     <span>© 2026 isaytoo</span>
     <a href="https://gristup.fr" target="_blank" style="color: #3b82f6; text-decoration: none;">gristup.fr</a>

@@ -74,6 +74,70 @@ var i18n = {
     fieldGroup: 'Bureau menant',
     fieldContributors: 'Concourants',
     fieldLivrable: 'Lien vers le livrable',
+    seanceLive: 'Séance en cours',
+    seanceBack: 'Revenir à la séance ▶',
+    seanceStart: '▶ Démarrer la séance',
+    seanceEnd: '■ Terminer la séance',
+    seanceEndConfirm: 'Terminer la séance ? Le compte rendu sera enregistré dans la réunion, et les points non actés resteront à évoquer pour la séance suivante.',
+    seanceStarted: 'Séance démarrée',
+    seanceEnded: 'Séance terminée : compte rendu enregistré',
+    seanceOther: 'Une autre séance est en cours : terminez-la d\'abord.',
+    seanceFilterAll: 'Tous',
+    seanceFilterNotEvoked: 'Non évoqués',
+    seanceFilterToEvoke: 'À évoquer',
+    seanceFilterWithPoints: 'Avec points',
+    seanceNewDossier: '+ Nouveau dossier',
+    seanceTransverse: '🧩 Sujet transverse',
+    seanceCR: '📝 Compte rendu',
+    seanceNextOdj: '📅 Ordre du jour suivant',
+    seanceProgress: 'évoqués',
+    seanceProgressTitle: 'Dossiers ouverts du périmètre évoqués pendant la séance',
+    seanceEvoked: '✓ Évoqué',
+    seanceNothingNext: '✓ Rien de particulier · suivant ▶',
+    seancePrev: '◀',
+    seanceNextDossier: 'Dossier suivant ▶',
+    seanceEndOfList: 'Dernier dossier de la liste',
+    seanceAct: '✓ Acter',
+    seanceActTitle: 'Acter le point',
+    seanceSaveNext: 'Enregistrer et suivant ▶',
+    seanceAbove: 'Dit à l\'échelon supérieur depuis la dernière séance',
+    seanceClose: 'Fermer',
+    odjTitle: '📅 Ordre du jour',
+    odjTitlePlain: 'Ordre du jour',
+    odjHint: 'Pré-rempli à partir des dossiers. Décochez ce qui n\'a pas à être évoqué, ouvrez un dossier pour y préparer un point, puis démarrez la séance.',
+    odjCopy: '📋 Copier l\'ordre du jour',
+    odjCopied: 'Ordre du jour copié',
+    odjKeep: 'Inscrire à l\'ordre du jour',
+    odjS1: 'Points à évoquer',
+    odjS2: 'Actions non soldées',
+    odjS3: 'Dossiers en validation',
+    odjS4: 'Dossiers en retard ou à échéance avant la séance',
+    odjS5: 'Points remontés par l\'échelon inférieur',
+    odjS6: 'Évoqué à l\'échelon supérieur depuis la dernière séance',
+    odjS7: 'Pour information : échanges hors instance',
+    odjEmpty: 'Rien à signaler.',
+    odjPrevious: '🗂 Séances précédentes',
+    odjNoPrevious: 'Aucune séance précédente.',
+    meetingGroupSd: 'Avec le sous-directeur',
+    meetingGroupBureau: 'Bilatérales de bureau',
+    meetingGroupCs: 'Avec le chef de service',
+    meetingSelectLabel: 'Séance',
+    crTitle: 'Compte rendu',
+    crEvokedNothing: 'Évoqué, rien de particulier',
+    crNewBadge: 'nouveau',
+    crTransverse: 'Sujets transverses',
+    crEscalate: 'Points à remonter',
+    crEmpty: 'Aucun dossier évoqué pour l\'instant.',
+    crCopy: '📋 Copier le compte rendu',
+    crCopied: 'Compte rendu copié',
+    crNoProject: 'Sans projet',
+    crPointsCount: 'point(s) acté(s)',
+    transTitle: 'Sujet transverse',
+    transHint: 'Un sujet évoqué sans dossier. Il figure au compte rendu.',
+    transText: 'Sujet',
+    transCreateDossier: 'Créer un dossier dans « {p} »',
+    transSaved: 'Sujet transverse noté',
+    copyFailed: 'Copie refusée par le navigateur',
     pilToEvoke: 'À évoquer',
     pilToEvokeNone: 'Aucun point à évoquer.',
     pilEscalated: 'Remontés, en attente',
@@ -647,6 +711,70 @@ var i18n = {
     fieldGroup: 'Lead bureau',
     fieldContributors: 'Contributing bureaus',
     fieldLivrable: 'Deliverable link',
+    seanceLive: 'Meeting in progress',
+    seanceBack: 'Back to the meeting ▶',
+    seanceStart: '▶ Start the meeting',
+    seanceEnd: '■ End the meeting',
+    seanceEndConfirm: 'End the meeting? The minutes will be saved, and points not recorded will stay on the next meeting\'s agenda.',
+    seanceStarted: 'Meeting started',
+    seanceEnded: 'Meeting ended: minutes saved',
+    seanceOther: 'Another meeting is in progress: end it first.',
+    seanceFilterAll: 'All',
+    seanceFilterNotEvoked: 'Not discussed',
+    seanceFilterToEvoke: 'To raise',
+    seanceFilterWithPoints: 'With points',
+    seanceNewDossier: '+ New file',
+    seanceTransverse: '🧩 Cross-cutting topic',
+    seanceCR: '📝 Minutes',
+    seanceNextOdj: '📅 Next agenda',
+    seanceProgress: 'discussed',
+    seanceProgressTitle: 'Open files in scope discussed during the meeting',
+    seanceEvoked: '✓ Discussed',
+    seanceNothingNext: '✓ Nothing special · next ▶',
+    seancePrev: '◀',
+    seanceNextDossier: 'Next file ▶',
+    seanceEndOfList: 'Last file in the list',
+    seanceAct: '✓ Record',
+    seanceActTitle: 'Record the point',
+    seanceSaveNext: 'Save and next ▶',
+    seanceAbove: 'Said at the upper level since the last meeting',
+    seanceClose: 'Close',
+    odjTitle: '📅 Agenda',
+    odjTitlePlain: 'Agenda',
+    odjHint: 'Pre-filled from the files. Untick what does not need discussing, open a file to prepare a point, then start the meeting.',
+    odjCopy: '📋 Copy the agenda',
+    odjCopied: 'Agenda copied',
+    odjKeep: 'Keep on the agenda',
+    odjS1: 'Points to raise',
+    odjS2: 'Open actions',
+    odjS3: 'Files awaiting validation',
+    odjS4: 'Files overdue or due before the meeting',
+    odjS5: 'Points escalated from the level below',
+    odjS6: 'Discussed at the upper level since the last meeting',
+    odjS7: 'For information: exchanges outside meetings',
+    odjEmpty: 'Nothing to report.',
+    odjPrevious: '🗂 Previous meetings',
+    odjNoPrevious: 'No previous meeting.',
+    meetingGroupSd: 'With the deputy director',
+    meetingGroupBureau: 'Bureau meetings',
+    meetingGroupCs: 'With the service head',
+    meetingSelectLabel: 'Meeting',
+    crTitle: 'Minutes',
+    crEvokedNothing: 'Discussed, nothing special',
+    crNewBadge: 'new',
+    crTransverse: 'Cross-cutting topics',
+    crEscalate: 'Points to escalate',
+    crEmpty: 'No file discussed yet.',
+    crCopy: '📋 Copy the minutes',
+    crCopied: 'Minutes copied',
+    crNoProject: 'No project',
+    crPointsCount: 'recorded point(s)',
+    transTitle: 'Cross-cutting topic',
+    transHint: 'A topic discussed without a file. It appears in the minutes.',
+    transText: 'Topic',
+    transCreateDossier: 'Create a file in “{p}”',
+    transSaved: 'Cross-cutting topic recorded',
+    copyFailed: 'The browser refused to copy',
     pilToEvoke: 'To raise',
     pilToEvokeNone: 'Nothing to raise.',
     pilEscalated: 'Escalated, pending',
@@ -2232,6 +2360,7 @@ function switchTab(tabId) {
 
 function restoreActiveTab() {
   var savedTab = localStorage.getItem('pm-active-tab');
+  if (savedTab === 'points') savedTab = 'meetings';   // lot C : onglet Points retiré
   if (savedTab) {
     switchTab(savedTab);
   }
@@ -2587,7 +2716,8 @@ async function ensureTables() {
           { id: 'Date', type: 'Date' },
           { id: 'Statut', type: 'Text' },
           { id: 'Notes', type: 'Text' },
-          { id: 'Ordre_Du_Jour', type: 'Text' }
+          { id: 'Ordre_Du_Jour', type: 'Text' },
+          { id: 'ODJ_Exclus', type: 'Text' }
         ]]
       ]);
       console.log('[GristPM] PM_Reunions créée');
@@ -2640,6 +2770,8 @@ async function ensureTables() {
       });
       var stColsB = Object.keys(await grist.docApi.fetchTable(SUBTASKS_TABLE));
       if (stColsB.indexOf('Point_Id') === -1) migB.push(['AddColumn', SUBTASKS_TABLE, 'Point_Id', { type: 'Int' }]);
+      var reColsC = Object.keys(await grist.docApi.fetchTable('PM_Reunions'));
+      if (reColsC.indexOf('ODJ_Exclus') === -1) migB.push(['AddColumn', 'PM_Reunions', 'ODJ_Exclus', { type: 'Text' }]);
       if (migB.length) { await grist.docApi.applyUserActions(migB); console.log('[GristPM] Colonnes lot B ajoutées'); }
     } catch (e) {
       console.log('[GristPM] Migration lot B ignorée :', e.message);
@@ -3991,6 +4123,7 @@ async function ensureMeetingOccurrences() {
 // Variante sans requête : exploite des tables déjà chargées (chargement groupé)
 function loadPointsAndMeetingsFrom(md, pd) {
   pmMeetings = [];
+  hasReunionExclCol = !!(md && md.ODJ_Exclus);
   if (md && md.id) {
     for (var i = 0; i < md.id.length; i++) {
       pmMeetings.push({
@@ -4000,7 +4133,8 @@ function loadPointsAndMeetingsFrom(md, pd) {
         Date: md.Date ? md.Date[i] : null,
         Statut: md.Statut ? (md.Statut[i] || 'planifiee') : 'planifiee',
         Notes: md.Notes ? (md.Notes[i] || '') : '',
-        Ordre_Du_Jour: md.Ordre_Du_Jour ? (md.Ordre_Du_Jour[i] || '') : ''
+        Ordre_Du_Jour: md.Ordre_Du_Jour ? (md.Ordre_Du_Jour[i] || '') : '',
+        ODJ_Exclus: md.ODJ_Exclus ? (md.ODJ_Exclus[i] || '') : ''
       });
     }
   }
@@ -4169,6 +4303,14 @@ function openPointModal(taskId, mode) {
   };
   var firstMeeting = upcomingMeetingsFor('sd', task.Group_Name)[0];
   pointDraft.meetingId = firstMeeting ? firstMeeting.id : null;
+  var sm = seanceMeeting();
+  if (sm) {
+    // En séance : point acté de la séance, date de la séance
+    pointDraft.inSeance = true;
+    if (!mode) pointDraft.mode = 'acte';
+    pointDraft.origin = sm.Type;
+    pointDraft.date = isoDay(sm.Date);
+  }
   drawPointModal();
 }
 
@@ -4254,13 +4396,13 @@ function drawPointModal(alreadySynced) {
 
   var html = '<div class="modal-overlay" onclick="closePointModal(event)">';
   html += '<div class="modal" style="max-width:560px;" onclick="event.stopPropagation()">';
-  html += '<div class="modal-header"><h3>🧭 ' + (d.pointId ? t('pointEditTitle') : t('pointAddTitle')) + '</h3>';
+  html += '<div class="modal-header"><h3>🧭 ' + (d.acting ? t('seanceActTitle') : (d.pointId ? t('pointEditTitle') : t('pointAddTitle'))) + '</h3>';
   html += '<button class="modal-close" onclick="closePointModal(null, true)">✕</button></div>';
   html += '<div class="modal-body">';
   html += '<p style="font-size:12px;color:#64748b;margin:0 0 12px;">' + sanitize(task.Title) + ' · ' + sanitize(task.Group_Name || '--') + '</p>';
 
   // À évoquer / Acté : choisi à la création ; un point acté le reste
-  if (!d.wasActed) {
+  if (!d.wasActed && !d.acting) {
     html += '<div class="point-seg-row">' + seg('mode', 'evoquer', t('pointModeEvoke')) + seg('mode', 'acte', t('pointModeActed')) + '</div>';
     html += '<p class="point-hint">' + t('pointModeHint') + '</p>';
   }
@@ -4299,7 +4441,7 @@ function drawPointModal(alreadySynced) {
     html += '<div><label class="detail-block-label" for="point-date">' + t('pointDateLabel') + '</label>';
     html += '<input type="date" id="point-date" class="form-control" value="' + sanitize(d.date) + '"></div>';
     html += '</div>';
-    if (d.wasActed || d.suite) {
+    if (d.wasActed || d.suite || d.acting) {
       html += '<label class="detail-block-label" for="point-suite">' + t('pointSuite') + '</label>';
       html += '<textarea id="point-suite" class="form-control" rows="2">' + sanitize(d.suite) + '</textarea>';
     }
@@ -4330,7 +4472,8 @@ function drawPointModal(alreadySynced) {
   html += '</div><div class="modal-footer">';
   if (d.pointId && (!d.wasActed || canDeleteActedPoint())) html += '<button class="btn btn-secondary" style="margin-right:auto;color:#dc2626;" onclick="deletePoint(' + d.pointId + ')">' + t('delete') + '</button>';
   html += '<button class="btn btn-secondary" onclick="closePointModal(null, true)">' + t('cancel') + '</button>';
-  html += '<button class="btn btn-primary" onclick="savePoint()">' + (d.pointId ? t('save') : t('pointCreate')) + '</button>';
+  if (d.inSeance && document.getElementById('task-detail-points')) html += '<button class="btn btn-secondary" onclick="savePoint(true)">' + t('seanceSaveNext') + '</button>';
+  html += '<button class="btn btn-primary" onclick="savePoint()">' + (d.acting ? t('seanceAct') : (d.pointId ? t('save') : t('pointCreate'))) + '</button>';
   html += '</div></div></div>';
 
   ensurePointModalContainer();
@@ -4351,7 +4494,7 @@ function refreshTaskPointsCard(taskId) {
   if (host) host.innerHTML = renderTaskPointsBlockInner(taskId);
 }
 
-async function savePoint() {
+async function savePoint(andNext) {
   if (!pointDraft) return;
   syncPointDraftFields();
   var d = pointDraft;
@@ -4375,7 +4518,7 @@ async function savePoint() {
       rec.Decide_Le = dateSec;
       rec.Meeting_Id = meeting ? meeting.id : null;
       rec.Destinataire = originLevel(origin) || 'bureau';
-      if (d.wasActed || d.suite) rec.Suite_Donnee = String(d.suite || '').trim();
+      if (d.wasActed || d.suite || d.acting) rec.Suite_Donnee = String(d.suite || '').trim();
       else if (!d.pointId) rec.Suite_Donnee = '';
       if (hasPointColsB) {
         rec.Origine = origin;
@@ -4407,7 +4550,15 @@ async function savePoint() {
       actionCreated = true;
     }
     var wasEdit = !!d.pointId;
+    var inSeance = !!(d.inSeance && seance);
     closePointModal(null, true);
+    if (inSeance) await setEvoked(task.id, true);
+    if (inSeance && andNext) {
+      if (actionCreated) await loadAllData(); else await loadPointsAndMeetings();
+      showToast(wasEdit ? t('pointUpdated') : t('pointCreated'), 'success');
+      await seanceNav(task.id, 1);
+      return;
+    }
     if (actionCreated) {
       // l'action apparaît dans la liste : on fige la saisie de la fiche puis on la rouvre
       if (document.getElementById('task-title') && typeof persistTaskFormFields === 'function') await persistTaskFormFields(task.id);
@@ -4476,6 +4627,8 @@ function renderPointToEvoke(p) {
   if (p.Nb_Reports) h += ' · ' + sanitize(t('pointPostponed')) + ' ×' + p.Nb_Reports;
   h += '</div>';
   h += '<span class="point-pill imp-' + sanitize(p.Importance) + '">' + pointImportanceLabel(p.Importance) + '</span>';
+  var sm = seanceMeeting();
+  if (sm && pointIsForMeeting(p, sm)) h += '<button class="btn btn-primary btn-sm pil-act" onclick="event.stopPropagation();actPoint(' + p.id + ')">' + t('seanceAct') + '</button>';
   h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
   if (p.Contexte) h += '<div class="point-ctx">' + sanitize(p.Contexte) + '</div>';
   h += '</div>';
@@ -4534,6 +4687,7 @@ function renderTaskPointsBlockInner(taskId) {
   h += '<div class="point-card-head"><span>🧭 ' + t('fichePilotage') + '</span>';
   h += '<span class="point-card-count">📌 ' + toEvoke.length + (pending.length ? ' · ⬆ ' + pending.length : '') + ' · 🗂 ' + feed.length + '</span></div>';
 
+  h += renderSeanceCardBlock(taskId);
   h += '<div class="pil-sec">📌 ' + t('pilToEvoke') + '</div>';
   if (!toEvoke.length) h += '<div class="point-empty">' + t('pilToEvokeNone') + '</div>';
   toEvoke.forEach(function(p) { h += renderPointToEvoke(p); });
@@ -4564,6 +4718,7 @@ function renderTaskPointsBlock(taskId) {
 // --- Rendu : badges de carte ------------------------------------------------
 function renderCardPointBadges(task) {
   var h = '';
+  if (seance && isEvokedInSeance(task.id)) h += '<span class="point-pill imp-done">' + sanitize(t('seanceEvoked')) + '</span>';
   var ev = toEvokePointsOfTask(task.id);
   if (ev.length) {
     var urgent = ev.some(function(p) { return p.Importance === 'urgent'; });
@@ -5292,52 +5447,6 @@ function meetingsForPicker() {
 function selectMeeting(id) { currentMeetingId = Number(id); renderMeetingView(); }
 function togglePastMeetings() { showPastMeetings = !showPastMeetings; currentMeetingId = null; renderMeetingView(); }
 
-// --- Vue principale ---------------------------------------------------------
-function renderMeetingView() {
-  var host = document.getElementById('meetings-content');
-  if (!host) return;
-
-  var picker = meetingsForPicker();
-  if (!picker.length) {
-    host.innerHTML = renderMeetingPicker(picker) + '<div class="points-empty">' + t('meetingNoneScheduled') + '</div>';
-    return;
-  }
-  if (!currentMeetingId || !picker.some(function(m) { return Number(m.id) === Number(currentMeetingId); })) {
-    currentMeetingId = picker[0].id;
-  }
-  var m = meetingById(currentMeetingId);
-  var closed = m.Statut === 'cloturee';
-
-  var h = renderMeetingPicker(picker);
-  h += '<div class="meeting-head">';
-  h += '<div><div class="meeting-title">' + sanitize(meetingLabel(m)) + '</div>';
-  h += '<div class="meeting-sub">' + (closed ? t('meetingClosedOn') + ' · ' + t('meetingReadOnly') : t('meetingAgendaAuto')) + '</div></div>';
-  if (!closed) h += '<button class="btn btn-primary" onclick="closeMeetingFromView(' + m.id + ')">' + t('meetingSaveClose') + '</button>';
-  h += '</div>';
-
-  if (closed) {
-    h += renderClosedMeeting(m);
-  } else if (m.Type === 'reunion_sd') {
-    h += renderSubdirectorateAgenda(m);
-  } else {
-    h += renderBilateralAgenda(m);
-  }
-  host.innerHTML = h;
-}
-
-function renderMeetingPicker(list) {
-  var h = '<div class="points-filters">';
-  h += '<button class="chip-filter' + (showPastMeetings ? '' : ' on') + '" onclick="if(showPastMeetings)togglePastMeetings()">' + t('meetingUpcoming') + '</button>';
-  h += '<button class="chip-filter' + (showPastMeetings ? ' on' : '') + '" onclick="if(!showPastMeetings)togglePastMeetings()">' + t('meetingPrevious') + '</button>';
-  h += '<span class="points-filters-sep"></span>';
-  list.slice(0, 12).forEach(function(m) {
-    var on = Number(m.id) === Number(currentMeetingId);
-    h += '<button class="chip-filter' + (on ? ' on' : '') + '" onclick="selectMeeting(' + m.id + ')">' + sanitize(meetingLabel(m)) + '</button>';
-  });
-  h += '</div>';
-  return h;
-}
-
 // --- Lot 3 : ordre du jour d'une bilatérale --------------------------------
 function renderBilateralAgenda(m) {
   // Un point décidé reste à l'ordre du jour jusqu'à la clôture de la séance
@@ -5521,14 +5630,14 @@ function renderPointSection(n, title, list, m, withActions) {
 
 // --- Séance clôturée : lecture seule ---------------------------------------
 function renderClosedMeeting(m) {
-  var h = '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('meetingArchive') + '</div></div>';
-  h += '<div style="padding:12px 14px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;">';
-  h += m.Ordre_Du_Jour ? sanitize(m.Ordre_Du_Jour) : '<span style="color:#94a3b8;">' + t('meetingNoArchive') + '</span>';
-  h += '</div></div>';
-  if (m.Notes) {
-    h += '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('meetingNotes') + '</div></div>';
-    h += '<div style="padding:12px 14px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;">' + sanitize(m.Notes) + '</div></div>';
-  }
+  // Lot C : le compte rendu (Notes) d'abord, puis l'ordre du jour de la séance
+  var block = function(title, body) {
+    return '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + title + '</div></div>' +
+      '<div style="padding:12px 14px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;">' + body + '</div></div>';
+  };
+  var h = '';
+  if (m.Notes) h += block(t('crTitle'), sanitize(m.Notes));
+  h += block(t('meetingArchive'), m.Ordre_Du_Jour ? sanitize(m.Ordre_Du_Jour) : '<span style="color:#94a3b8;">' + t('meetingNoArchive') + '</span>');
   return h;
 }
 
@@ -5612,6 +5721,654 @@ async function closeMeetingFromView(meetingId) {
   } catch (e) {
     showToast('Error: ' + e.message, 'error');
   }
+}
+
+// =============================================================================
+// LOT C : RÉUNIONS ET SÉANCE
+// La séance se prépare dans l'onglet Réunions (ordre du jour pré-rempli et
+// décochable), démarre depuis cet onglet, puis se tient depuis le Kanban : le
+// clic sur une carte ouvre la fiche de suivi, dont la carte Pilotage passe en
+// mode séance (Évoqué, Acter, suivant). « Terminer la séance » enregistre le
+// compte rendu dans PM_Reunions.Notes et l'ordre du jour dans Ordre_Du_Jour.
+// « Évoqué » = une ligne PM_Meeting_Notes (Objet = 'evoque', Note vide).
+// =============================================================================
+var VALIDATION_STATUS = { bureau: 'valid_bureau', sd: 'valid_sd', cs: 'valid_cs' };
+var LEVEL_UP = { bureau: 'sd', sd: 'cs' };
+var LEVEL_DOWN = { sd: 'bureau', cs: 'sd' };
+var MEETING_GROUPS = [
+  { key: 'sd', label: 'meetingGroupSd', types: ['bilat_sd', 'reunion_sd'] },
+  { key: 'bureau', label: 'meetingGroupBureau', types: ['reunion_bureau', 'bilat_bureau'] },
+  { key: 'cs', label: 'meetingGroupCs', types: ['bilat_cs', 'reunion_service'] }
+];
+var hasReunionExclCol = false;   // colonne PM_Reunions.ODJ_Exclus
+var odjExclMemory = {};          // repli si la colonne n'a pas pu être créée
+var seance = null;               // { meetingId, startedAt, filter }
+
+function seanceStorageKey() { return 'pm-seance' + pmDocKey; }
+function saveSeance() { try { localStorage.setItem(seanceStorageKey(), seance ? JSON.stringify(seance) : ''); } catch (e) {} }
+function restoreSeance() {
+  try {
+    var s = JSON.parse(localStorage.getItem(seanceStorageKey()) || 'null');
+    var m = s ? meetingById(s.meetingId) : null;
+    seance = (m && m.Statut !== 'cloturee') ? s : null;
+  } catch (e) { seance = null; }
+  saveSeance();
+}
+function seanceMeeting() { return seance ? meetingById(seance.meetingId) : null; }
+function meetingLevel(m) { var mt = m && MEETING_TYPES[m.Type]; return mt ? mt.dest : null; }
+function meetingBureau(m) { var mt = m && MEETING_TYPES[m.Type]; return mt && mt.needsBureau ? String(m.Bureau || '') : ''; }
+function meetingSince(m) { var prev = previousMeetingOf(m); return prev ? Number(prev.Date) : Number(m.Date) - 14 * 86400; }
+function meetingScopeTask(m, tk) {
+  if (!tk || tk.Status === 'archived') return false;
+  var b = meetingBureau(m);
+  return !b || String(tk.Group_Name || '') === b;
+}
+function taskById(id) { return tasks.find(function(tk) { return tk.id === Number(id); }) || null; }
+
+// Point à évoquer rattaché à cette séance : même instance, même bureau, et
+// pas déjà inscrit à une séance ultérieure encore ouverte.
+function pointIsForMeeting(p, m) {
+  if (!pointIsToEvoke(p) || pointTargetInstance(p) !== meetingLevel(m)) return false;
+  var tk = taskById(p.Task_Id);
+  if (!meetingScopeTask(m, tk)) return false;
+  var mm = meetingById(p.Meeting_Id);
+  if (!mm || Number(mm.id) === Number(m.id)) return true;
+  if (mm.Statut === 'cloturee' || isMeetingPast(mm)) return true;
+  return Number(mm.Date) <= Number(m.Date);
+}
+
+function odjItems(m) {
+  var L = meetingLevel(m), since = meetingSince(m);
+  var inScope = function(id) { return meetingScopeTask(m, taskById(id)); };
+  var active = tasks.filter(function(tk) { return taskIsActive(tk) && meetingScopeTask(m, tk); });
+  var vst = VALIDATION_STATUS[L];
+  return {
+    level: L, since: since, vst: vst,
+    prep: sortPoints(pmPoints.filter(function(p) { return pointIsForMeeting(p, m); })),
+    actions: subtasks.filter(function(st) { return !st.Completed && st.Point_Id && inScope(st.Parent_Task_Id); })
+                     .sort(function(a, b) { return Number(a.Due_Date || 9e12) - Number(b.Due_Date || 9e12); }),
+    valid: vst ? active.filter(function(tk) { return tk.Status === vst; }) : [],
+    late: active.filter(function(tk) { return tk.Due_Date && Number(tk.Due_Date) <= Number(m.Date) && tk.Status !== vst; })
+                .sort(function(a, b) { return Number(a.Due_Date) - Number(b.Due_Date); }),
+    ups: LEVEL_DOWN[L] ? pmPoints.filter(function(p) { return pointEscalationPending(p) && pointEscalationTarget(p) === L && inScope(p.Task_Id); }) : [],
+    above: LEVEL_UP[L] ? pmPoints.filter(function(p) {
+      return pointIsActed(p) && originLevel(pointOrigin(p)) === LEVEL_UP[L] && Number(pointDate(p) || 0) >= since && inScope(p.Task_Id);
+    }) : [],
+    hors: pmPoints.filter(function(p) {
+      return pointIsActed(p) && pointOrigin(p) === ORIGIN_HORS_INSTANCE && Number(pointDate(p) || 0) >= since && inScope(p.Task_Id);
+    })
+  };
+}
+
+function odjExcluded(m) {
+  if (!hasReunionExclCol) return odjExclMemory[m.id] || [];
+  try { var a = JSON.parse(m.ODJ_Exclus || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+}
+async function toggleOdjItem(meetingId, key, keep) {
+  var m = meetingById(meetingId);
+  if (!m) return;
+  var ex = odjExcluded(m).filter(function(k) { return k !== key; });
+  if (!keep) ex.push(key);
+  if (!hasReunionExclCol) { odjExclMemory[m.id] = ex; renderMeetingView(); return; }
+  m.ODJ_Exclus = JSON.stringify(ex);
+  try { await grist.docApi.applyUserActions([['UpdateRecord', MEETINGS_TABLE, m.id, { ODJ_Exclus: m.ODJ_Exclus }]]); }
+  catch (e) { showToast('Error: ' + e.message, 'error'); }
+  renderMeetingView();
+}
+
+function odjTaskLink(id) {
+  var tk = taskById(id);
+  if (!tk) return '<i>' + sanitize(t('crTransverse')) + '</i>';
+  return '<a href="#" class="odj-link" onclick="event.preventDefault();openEditTaskModal(' + tk.id + ')">' + sanitize(tk.Title) + '</a>';
+}
+function odjSections(m) {
+  var it = odjItems(m), n = 0, secs = [];
+  var add = function(title, rows, hint) { n++; secs.push({ n: n, title: title, rows: rows, hint: hint || '' }); };
+  add(t('odjS1'), it.prep.map(function(p) {
+    return { key: 'q' + p.id, task: p.Task_Id, text: p.Intitule, extra: pointImportanceLabel(p.Importance) + (p.Nb_Reports ? ' · ' + t('pointPostponed') + ' ×' + p.Nb_Reports : ''), imp: p.Importance };
+  }));
+  add(t('odjS2'), it.actions.map(function(st) {
+    var late = st.Due_Date && Number(st.Due_Date) < todayStart();
+    return { key: 'a' + st.id, task: st.Parent_Task_Id, text: st.Title,
+      extra: (st.Assignee ? '👤 ' + getUserDisplayName(String(st.Assignee).split(',')[0].trim()) + ' · ' : '') + (st.Due_Date ? '📅 ' + formatMeetingDate(st.Due_Date) : '--'), late: late };
+  }));
+  if (it.vst) add(t('odjS3') + ' : ' + statusLabel(it.vst), it.valid.map(function(tk) {
+    var last = lastActedPoint(tk.id);
+    return { key: 's' + tk.id, task: tk.id, text: last ? t('ficheLastPoint') + ' : ' + last.Intitule : '', extra: tk.Due_Date ? '📅 ' + formatMeetingDate(tk.Due_Date) : '' };
+  }));
+  add(t('odjS4'), it.late.map(function(tk) {
+    return { key: 'l' + tk.id, task: tk.id, text: statusLabel(tk.Status), extra: '📅 ' + formatMeetingDate(tk.Due_Date), late: Number(tk.Due_Date) < todayStart() };
+  }));
+  if (LEVEL_DOWN[it.level]) add(t('odjS5'), it.ups.map(function(p) {
+    return { key: 'u' + p.id, task: p.Task_Id, text: p.Intitule, extra: originShort(pointOrigin(p)) + ' · ' + formatMeetingDate(pointDate(p)), imp: p.Importance };
+  }));
+  if (LEVEL_UP[it.level]) add(t('odjS6'), it.above.map(function(p) {
+    return { key: 'v' + p.id, task: p.Task_Id, text: p.Intitule + (p.Suite_Donnee ? ' — ' + p.Suite_Donnee : ''), extra: originShort(pointOrigin(p)) + ' · ' + formatMeetingDate(pointDate(p)) };
+  }));
+  add(t('odjS7'), it.hors.map(function(p) {
+    return { key: 'h' + p.id, task: p.Task_Id, text: p.Intitule, extra: formatMeetingDate(pointDate(p)) };
+  }));
+  return secs;
+}
+
+function renderOdj(m, editable) {
+  var ex = odjExcluded(m);
+  var h = '';
+  odjSections(m).forEach(function(sec) {
+    h += '<h4 class="odj-h">' + sec.n + '. ' + sanitize(sec.title) + ' <span class="odj-count">' + sec.rows.length + '</span></h4>';
+    if (!sec.rows.length) { h += '<div class="odj-empty">' + t('odjEmpty') + '</div>'; return; }
+    h += '<table class="odj-table"><tbody>';
+    sec.rows.forEach(function(r) {
+      var off = ex.indexOf(r.key) !== -1;
+      h += '<tr' + (off ? ' class="odj-off"' : '') + '>';
+      if (editable) h += '<td class="odj-cb"><input type="checkbox"' + (off ? '' : ' checked') + ' onchange="toggleOdjItem(' + m.id + ',\'' + r.key + '\',this.checked)" title="' + sanitize(t('odjKeep')) + '"></td>';
+      h += '<td class="odj-dossier">' + odjTaskLink(r.task) + '</td>';
+      h += '<td>' + (r.imp ? '<span class="point-pill imp-' + sanitize(r.imp) + '">' + pointImportanceLabel(r.imp) + '</span> ' : '') + sanitize(r.text || '') + '</td>';
+      h += '<td class="odj-extra' + (r.late ? ' odj-late' : '') + '">' + sanitize(r.extra || '') + '</td>';
+      h += '</tr>';
+    });
+    h += '</tbody></table>';
+  });
+  return h;
+}
+
+function odjText(m) {
+  var ex = odjExcluded(m);
+  var lines = [t('odjTitlePlain') + ' — ' + meetingLabel(m), ''];
+  odjSections(m).forEach(function(sec) {
+    var rows = sec.rows.filter(function(r) { return ex.indexOf(r.key) === -1; });
+    lines.push(sec.n + '. ' + sec.title);
+    if (!rows.length) lines.push('   ' + t('odjEmpty'));
+    rows.forEach(function(r) {
+      var tk = taskById(r.task);
+      lines.push('   • ' + (tk ? tk.Title : t('crTransverse')) + (r.text ? ' — ' + r.text : '') + (r.extra ? ' (' + r.extra + ')' : ''));
+    });
+    lines.push('');
+  });
+  return lines.join('\n');
+}
+
+async function copyText(txt, okMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(txt);
+    else {
+      var ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta);
+    }
+    showToast(okMsg, 'success');
+  } catch (e) { showToast(t('copyFailed'), 'error'); }
+}
+function copyOdj(meetingId) { var m = meetingById(meetingId); if (m) copyText(odjText(m), t('odjCopied')); }
+
+// --- Onglet Réunions --------------------------------------------------------
+function renderMeetingPicker(list) {
+  var h = '<div class="points-filters">';
+  h += '<button class="chip-filter' + (showPastMeetings ? '' : ' on') + '" onclick="if(showPastMeetings)togglePastMeetings()">' + t('meetingUpcoming') + '</button>';
+  h += '<button class="chip-filter' + (showPastMeetings ? ' on' : '') + '" onclick="if(!showPastMeetings)togglePastMeetings()">' + t('meetingPrevious') + '</button>';
+  h += '<span class="points-filters-sep"></span>';
+  h += '<select class="meeting-select" onchange="selectMeeting(this.value)" aria-label="' + sanitize(t('meetingSelectLabel')) + '">';
+  MEETING_GROUPS.forEach(function(g) {
+    var items = list.filter(function(m) { return g.types.indexOf(m.Type) !== -1; }).slice(0, 40);
+    if (!items.length) return;
+    h += '<optgroup label="' + sanitize(t(g.label)) + '">';
+    items.forEach(function(m) {
+      h += '<option value="' + m.id + '"' + (Number(m.id) === Number(currentMeetingId) ? ' selected' : '') + '>' + sanitize(meetingLabel(m)) + '</option>';
+    });
+    h += '</optgroup>';
+  });
+  h += '</select></div>';
+  return h;
+}
+
+function renderMeetingView() {
+  var host = document.getElementById('meetings-content');
+  if (!host) return;
+  var picker = meetingsForPicker();
+  var sm = seanceMeeting();
+  var h = '';
+  if (sm) {
+    h += '<div class="seance-banner">🔴 ' + t('seanceLive') + ' · <b>' + sanitize(meetingLabel(sm)) + '</b>';
+    h += '<button class="btn btn-primary btn-sm" onclick="switchTab(\'kanban\')">' + t('seanceBack') + '</button></div>';
+  }
+  if (!picker.length) {
+    host.innerHTML = h + renderMeetingPicker(picker) + '<div class="points-empty">' + t('meetingNoneScheduled') + '</div>';
+    return;
+  }
+  if (!currentMeetingId || !picker.some(function(m) { return Number(m.id) === Number(currentMeetingId); })) {
+    currentMeetingId = picker[0].id;
+  }
+  var m = meetingById(currentMeetingId);
+  var closed = m.Statut === 'cloturee';
+  var live = sm && Number(sm.id) === Number(m.id);
+
+  h += renderMeetingPicker(picker);
+  h += '<div class="meeting-head">';
+  h += '<div><div class="meeting-title">' + sanitize(meetingLabel(m)) + '</div>';
+  h += '<div class="meeting-sub">' + (closed ? t('meetingClosedOn') + ' · ' + t('meetingReadOnly') : (m.Type === 'reunion_sd' ? t('meetingAgendaAuto') : t('odjHint'))) + '</div></div>';
+  if (!closed && m.Type === 'reunion_sd') {
+    h += '<button class="btn btn-primary" onclick="closeMeetingFromView(' + m.id + ')">' + t('meetingSaveClose') + '</button>';
+  } else if (!closed) {
+    h += '<div class="meeting-head-btns">';
+    h += '<button class="btn btn-secondary" onclick="copyOdj(' + m.id + ')">' + t('odjCopy') + '</button>';
+    if (live) h += '<button class="btn btn-primary" onclick="switchTab(\'kanban\')">' + t('seanceBack') + '</button>';
+    else if (!sm) h += '<button class="btn btn-primary" onclick="startSeance(' + m.id + ')">' + t('seanceStart') + '</button>';
+    else h += '<button class="btn btn-secondary" disabled title="' + sanitize(t('seanceOther')) + '">' + t('seanceStart') + '</button>';
+    h += '</div>';
+  } else {
+    h += '<button class="btn btn-secondary" onclick="openCrModal(' + m.id + ')">' + t('seanceCR') + '</button>';
+  }
+  h += '</div>';
+
+  if (closed) {
+    h += renderClosedMeeting(m);
+  } else if (m.Type === 'reunion_sd') {
+    h += renderSubdirectorateAgenda(m);
+  } else {
+    h += '<div class="reu-grid"><div class="points-group reu-odj"><div class="points-group-head"><div class="points-group-title">' + t('odjTitle') + '</div></div>';
+    h += '<div class="reu-odj-body">' + renderOdj(m, true) + '</div></div>';
+    h += '<aside class="points-group reu-past"><div class="points-group-head"><div class="points-group-title">' + t('odjPrevious') + '</div></div>';
+    var prevs = pmMeetings.filter(function(x) {
+      return x.Type === m.Type && String(x.Bureau || '') === String(m.Bureau || '') && Number(x.Date) < Number(m.Date) && (x.Statut === 'cloturee' || isMeetingPast(x));
+    }).sort(function(a, b) { return Number(b.Date) - Number(a.Date); }).slice(0, 8);
+    if (!prevs.length) h += '<div class="odj-empty" style="padding:12px 14px;">' + t('odjNoPrevious') + '</div>';
+    prevs.forEach(function(x) {
+      var n = pmPoints.filter(function(p) { return pointIsActed(p) && Number(p.Meeting_Id) === Number(x.id); }).length;
+      h += '<div class="reu-past-row"><span><b>' + formatMeetingDate(x.Date) + '</b><br><span class="odj-count">' + n + ' ' + t('crPointsCount') + '</span></span>';
+      h += '<button class="btn btn-secondary btn-sm" onclick="openCrModal(' + x.id + ')">' + t('seanceCR') + '</button></div>';
+    });
+    h += '</aside></div>';
+  }
+  host.innerHTML = h;
+}
+
+// --- Démarrage et barre de séance -------------------------------------------
+function startSeance(meetingId) {
+  var m = meetingById(meetingId);
+  if (!m || m.Statut === 'cloturee') return;
+  seance = { meetingId: m.id, startedAt: Math.floor(Date.now() / 1000), filter: 'all' };
+  saveSeance();
+  var b = meetingBureau(m);
+  currentFilterBureau = b || null;
+  includeContrib = false;
+  persistFilters();
+  renderProjectSelector();
+  switchTab('kanban');
+  showToast(t('seanceStarted') + ' : ' + meetingLabel(m), 'success');
+}
+
+function seanceNewDossier() {
+  var m = seanceMeeting();
+  var b = m ? meetingBureau(m) : '';
+  startNewTask(null, null, b ? { group: b } : null);
+}
+
+function setSeanceFilter(f) {
+  if (!seance) return;
+  seance.filter = f;
+  saveSeance();
+  refreshAllViews();
+}
+
+function evokedNote(taskId, meetingId) {
+  return pmMeetingNotes.find(function(n) {
+    return n.Objet === 'evoque' && Number(n.Task_Id) === Number(taskId) && Number(n.Meeting_Id) === Number(meetingId);
+  }) || null;
+}
+function isEvokedInSeance(taskId) { return !!(seance && evokedNote(taskId, seance.meetingId)); }
+function seancePrepPoints(taskId) {
+  var m = seanceMeeting();
+  if (!m) return [];
+  return pointsOfTask(taskId).filter(function(p) { return pointIsForMeeting(p, m); });
+}
+function seanceActedPoints(taskId) {
+  var m = seanceMeeting();
+  if (!m) return [];
+  return pointsOfTask(taskId).filter(function(p) { return pointIsActed(p) && Number(p.Meeting_Id) === Number(m.id); });
+}
+function seanceFilterMatch(tk) {
+  var f = seance && seance.filter;
+  if (!f || f === 'all') return true;
+  if (f === 'non_evoques') return !isEvokedInSeance(tk.id);
+  if (f === 'a_evoquer') return seancePrepPoints(tk.id).length > 0;
+  if (f === 'avec_points') return seancePrepPoints(tk.id).length > 0 || seanceActedPoints(tk.id).length > 0;
+  return true;
+}
+
+async function reloadMeetingNotes() {
+  try { loadMeetingNotesFrom(await grist.docApi.fetchTable(MEETING_NOTES_TABLE)); } catch (e) {}
+}
+async function setEvoked(taskId, on) {
+  var m = seanceMeeting();
+  if (!m) return;
+  var cur = evokedNote(taskId, m.id);
+  try {
+    if (on && !cur) {
+      await grist.docApi.applyUserActions([['AddRecord', MEETING_NOTES_TABLE, null, {
+        Task_Id: Number(taskId), Meeting_Id: m.id, Objet: 'evoque', Note: '', Suite: '', Created_At: Math.floor(Date.now() / 1000)
+      }]]);
+    } else if (!on && cur) {
+      await grist.docApi.applyUserActions([['RemoveRecord', MEETING_NOTES_TABLE, cur.id]]);
+    } else return;
+    await reloadMeetingNotes();
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+async function toggleEvoked(taskId) {
+  await setEvoked(taskId, !isEvokedInSeance(taskId));
+  refreshTaskPointsCard(taskId);
+  renderSeanceBar();
+  if (document.querySelector('.tab-btn.active[data-tab="kanban"]')) renderKanbanView();
+}
+async function evokedNothingNext(taskId) {
+  await setEvoked(taskId, true);
+  await seanceNav(taskId, 1);
+}
+
+// La fiche ouverte a-t-elle des modifications non enregistrées ? (champs vivants)
+function ficheIsDirty(task) {
+  var v = function(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : null; };
+  var iso = function(sec) { return sec ? new Date(Number(sec) * 1000).toISOString().split('T')[0] : ''; };
+  var diff = function(a, b) { return a !== null && a !== String(b || '').trim(); };
+  if (diff(v('task-title'), task.Title) || diff(v('task-desc'), task.Description)) return true;
+  if (diff(v('task-status'), task.Status) || diff(v('task-priority'), task.Priority)) return true;
+  if (diff(v('task-due'), iso(task.Due_Date)) || diff(v('task-start'), iso(task.Start_Date))) return true;
+  if (hasLivrableCol && diff(v('task-livrable'), task.Lien_Livrable)) return true;
+  var norm = function(x) { return String(x || '').split(',').map(function(a) { return a.trim(); }).filter(Boolean).join(','); };
+  return norm(editAssignees.join(',')) !== norm(task.Assignee);
+}
+
+function seanceTaskList() {
+  var order = {};
+  getKanbanStatuses().forEach(function(s, i) { order[s.key] = i; });
+  return getFilteredTasks().filter(taskIsActive).sort(function(a, b) {
+    return (order[a.Status] || 0) - (order[b.Status] || 0) || String(a.Title || '').localeCompare(String(b.Title || ''));
+  });
+}
+async function seanceNav(taskId, dir) {
+  var list = seanceTaskList();
+  var i = list.findIndex(function(tk) { return tk.id === Number(taskId); });
+  var target = list[i + dir];
+  var cur = taskById(taskId);
+  if (cur && document.getElementById('task-title') && draftTaskId !== Number(taskId) && ficheIsDirty(cur)) {
+    await persistTaskFormFields(Number(taskId));   // la saisie en cours n'est pas perdue
+    await loadAllData();
+  }
+  if (!target) {
+    showToast(t('seanceEndOfList'), 'info');
+    if (i === -1 || dir > 0) { document.getElementById('modal-container').innerHTML = ''; refreshAllViews(); }
+    return;
+  }
+  openEditTaskModal(target.id);
+  refreshAllViews();
+}
+
+function renderSeanceBar() {
+  var host = document.getElementById('seance-bar');
+  if (!host) return;
+  var m = seanceMeeting();
+  if (!m) { host.innerHTML = ''; return; }
+  var scope = tasks.filter(function(tk) { return taskIsActive(tk) && meetingScopeTask(m, tk); });
+  var done = scope.filter(function(tk) { return isEvokedInSeance(tk.id); }).length;
+  var chip = function(f, label) {
+    return '<button class="chip-filter' + ((seance.filter || 'all') === f ? ' on' : '') + '" onclick="setSeanceFilter(\'' + f + '\')">' + label + '</button>';
+  };
+  var h = '<div class="seance-bar">';
+  h += '<span class="seance-live">🔴 ' + t('seanceLive') + '</span><b class="seance-name">' + sanitize(meetingLabel(m)) + '</b>';
+  h += '<span class="seance-chips">' + chip('all', t('seanceFilterAll')) + chip('non_evoques', t('seanceFilterNotEvoked')) + chip('a_evoquer', t('seanceFilterToEvoke')) + chip('avec_points', t('seanceFilterWithPoints')) + '</span>';
+  h += '<span class="seance-progress" title="' + sanitize(t('seanceProgressTitle')) + '">' + done + '/' + scope.length + ' ' + t('seanceProgress') + '</span>';
+  h += '<span class="seance-btns">';
+  h += '<button class="btn btn-secondary btn-sm" onclick="seanceNewDossier()">' + t('seanceNewDossier') + '</button>';
+  h += '<button class="btn btn-secondary btn-sm" onclick="openTransverseModal()">' + t('seanceTransverse') + '</button>';
+  h += '<button class="btn btn-secondary btn-sm" onclick="openCrModal(' + m.id + ')">' + t('seanceCR') + '</button>';
+  h += '<button class="btn btn-secondary btn-sm" onclick="openNextOdjModal()">' + t('seanceNextOdj') + '</button>';
+  h += '<button class="btn btn-danger btn-sm seance-end" onclick="endSeance()">' + t('seanceEnd') + '</button>';
+  h += '</span></div>';
+  host.innerHTML = h;
+}
+
+// Carte Pilotage en mode séance (préfixe de la carte de la fiche)
+function renderSeanceCardBlock(taskId) {
+  var m = seanceMeeting();
+  if (!m) return '';
+  var evoked = isEvokedInSeance(taskId);
+  var h = '<div class="pil-seance">';
+  h += '<div class="pil-seance-head">🔴 ' + sanitize(meetingLabel(m)) + '</div>';
+  h += '<div class="pil-seance-btns">';
+  h += '<button class="btn btn-sm ' + (evoked ? 'btn-success-on' : 'btn-secondary') + '" onclick="toggleEvoked(' + taskId + ')">' + t('seanceEvoked') + '</button>';
+  h += '<button class="btn btn-sm btn-secondary" onclick="evokedNothingNext(' + taskId + ')">' + t('seanceNothingNext') + '</button>';
+  h += '</div>';
+  var L = meetingLevel(m);
+  if (LEVEL_UP[L]) {
+    var since = meetingSince(m);
+    var above = pointsOfTask(taskId).filter(function(p) {
+      return pointIsActed(p) && originLevel(pointOrigin(p)) === LEVEL_UP[L] && Number(pointDate(p) || 0) >= since;
+    });
+    if (above.length) {
+      h += '<div class="pil-sec">⬇ ' + t('seanceAbove') + '</div>';
+      above.forEach(function(p) { h += renderActedPoint(p); });
+    }
+  }
+  h += '</div>';
+  return h;
+}
+
+function actPoint(pointId) {
+  var m = seanceMeeting();
+  editPoint(pointId);
+  if (!pointDraft || !m) return;
+  pointDraft.mode = 'acte';
+  pointDraft.acting = true;
+  pointDraft.inSeance = true;
+  pointDraft.origin = m.Type;
+  pointDraft.date = isoDay(m.Date);
+  drawPointModal(true);
+}
+
+// --- Sujet transverse -------------------------------------------------------
+var transverseDraft = null;
+function openTransverseModal() {
+  var m = seanceMeeting();
+  if (!m) return;
+  transverseDraft = { text: '', importance: 'moyen', create: false, owner: '', due: '' };
+  drawTransverseModal();
+}
+function syncTransverse() {
+  var el;
+  if ((el = document.getElementById('tr-text'))) transverseDraft.text = el.value;
+  if ((el = document.getElementById('tr-create'))) transverseDraft.create = el.checked;
+  if ((el = document.getElementById('tr-owner'))) transverseDraft.owner = el.value;
+  if ((el = document.getElementById('tr-due'))) transverseDraft.due = el.value;
+}
+function setTransverse(key, value) { syncTransverse(); transverseDraft[key] = value; drawTransverseModal(); }
+function drawTransverseModal() {
+  var d = transverseDraft, m = seanceMeeting();
+  if (!d || !m) return;
+  var seg = function(v) {
+    return '<button type="button" class="point-seg' + (d.importance === v ? ' on' : '') + '" onclick="setTransverse(\'importance\',\'' + v + '\')">' + pointImportanceLabel(v) + '</button>';
+  };
+  var h = '<div class="modal-overlay" onclick="closePointModal(event)"><div class="modal" style="max-width:520px;" onclick="event.stopPropagation()">';
+  h += '<div class="modal-header"><h3>🧩 ' + t('transTitle') + '</h3><button class="modal-close" onclick="closePointModal(null, true)">✕</button></div>';
+  h += '<div class="modal-body"><p class="point-hint">' + sanitize(meetingLabel(m)) + ' · ' + t('transHint') + '</p>';
+  h += '<label class="detail-block-label" for="tr-text">' + t('transText') + ' *</label>';
+  h += '<textarea id="tr-text" class="form-control" rows="3">' + sanitize(d.text) + '</textarea>';
+  h += '<label class="detail-block-label">' + t('pointImportance') + '</label><div class="point-seg-row">' + seg('faible') + seg('moyen') + seg('urgent') + '</div>';
+  h += '<label class="point-check"><input type="checkbox" id="tr-create"' + (d.create ? ' checked' : '') + ' onchange="setTransverse(\'create\', this.checked)"> 📁 ' + t('transCreateDossier').replace('{p}', sanitize(commandesAxis)) + '</label>';
+  if (d.create) {
+    h += '<div class="point-row2"><div><label class="detail-block-label" for="tr-owner">' + t('pointActionOwner') + '</label><select id="tr-owner" class="form-control"><option value="">--</option>';
+    users.forEach(function(u) { var v = u.Email || u.Name; if (v) h += '<option value="' + sanitize(v) + '"' + (v === d.owner ? ' selected' : '') + '>' + sanitize(u.Name || u.Email) + '</option>'; });
+    h += '</select></div><div><label class="detail-block-label" for="tr-due">' + t('pointActionDue') + '</label><input type="date" id="tr-due" class="form-control" value="' + sanitize(d.due) + '"></div></div>';
+  }
+  h += '</div><div class="modal-footer"><button class="btn btn-secondary" onclick="closePointModal(null, true)">' + t('cancel') + '</button>';
+  h += '<button class="btn btn-primary" onclick="saveTransverse()">' + t('save') + '</button></div></div></div>';
+  ensurePointModalContainer();
+  document.getElementById('point-modal-container').innerHTML = h;
+}
+async function saveTransverse() {
+  syncTransverse();
+  var d = transverseDraft, m = seanceMeeting();
+  if (!d || !m) return;
+  var text = String(d.text || '').trim();
+  if (!text) { showToast(t('pointTitleRequired'), 'error'); return; }
+  try {
+    var now = Math.floor(Date.now() / 1000);
+    var taskId = 0;
+    if (d.create) {
+      var proj = projects.find(function(p) { return String(p.Name || '').trim() === String(commandesAxis).trim(); });
+      var rec = {};
+      setField(rec, 'tasks', 'title', text.slice(0, 200));
+      setField(rec, 'tasks', 'status', (getKanbanStatuses()[0] || { key: 'todo' }).key);
+      setField(rec, 'tasks', 'priority', d.importance === 'urgent' ? 'high' : 'medium');
+      setField(rec, 'tasks', 'group', meetingBureau(m) || myBureau() || '');
+      setField(rec, 'tasks', 'category', commandesAxis);
+      if (proj) setField(rec, 'tasks', 'projectId', proj.id);
+      if (d.owner) setField(rec, 'tasks', 'assignee', d.owner);
+      if (d.due) setField(rec, 'tasks', 'dueDate', toEpoch(d.due));
+      setField(rec, 'tasks', 'createdAt', now);
+      setField(rec, 'tasks', 'statusSince', now);
+      var res = await grist.docApi.applyUserActions([['AddRecord', TASKS_TABLE, null, rec]]);
+      taskId = (res && res.retValues && res.retValues[0]) || 0;
+    }
+    var pt = { Task_Id: taskId, Bureau: meetingBureau(m), Type: 'transverse', Importance: d.importance, Destinataire: meetingLevel(m) || 'sd',
+      Meeting_Id: m.id, Intitule: text, Contexte: '', Statut: 'traite', Suite_Donnee: '', Decide_Le: Number(m.Date),
+      Reunion_Initiale: m.id, Nb_Reports: 0, Cree_Par: currentUserEmail || '', Cree_Le: now };
+    if (hasPointColsB) { pt.Origine = m.Type; pt.Date_Point = Number(m.Date); pt.A_Remonter = false; }
+    await grist.docApi.applyUserActions([['AddRecord', POINTS_TABLE, null, pt]]);
+    if (taskId) await setEvoked(taskId, true);
+    closePointModal(null, true);
+    transverseDraft = null;
+    await loadAllData();
+    refreshAllViews();
+    showToast(t('transSaved'), 'success');
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+
+// --- Compte rendu -----------------------------------------------------------
+function buildSeanceCR(m) {
+  var acted = pmPoints.filter(function(p) { return pointIsActed(p) && Number(p.Meeting_Id) === Number(m.id); });
+  var evokedIds = pmMeetingNotes.filter(function(n) { return n.Objet === 'evoque' && Number(n.Meeting_Id) === Number(m.id); })
+                                .map(function(n) { return Number(n.Task_Id); });
+  var ids = [];
+  evokedIds.concat(acted.map(function(p) { return Number(p.Task_Id); })).forEach(function(id) { if (id && ids.indexOf(id) === -1) ids.push(id); });
+  var startedAt = seance && Number(seance.meetingId) === Number(m.id) ? Number(seance.startedAt) : null;
+  var news = startedAt ? tasks.filter(function(tk) { return Number(tk.Created_At || 0) >= startedAt && meetingScopeTask(m, tk) && tk.id !== draftTaskId; }) : [];
+  news.forEach(function(tk) { if (ids.indexOf(tk.id) === -1) ids.push(tk.id); });
+  var transverse = acted.filter(function(p) { return !taskById(p.Task_Id); });
+  var escal = acted.filter(function(p) { return p.A_Remonter; });
+
+  // par projet, puis par dossier
+  var byProj = {};
+  ids.forEach(function(id) {
+    var tk = taskById(id);
+    if (!tk) return;
+    var pn = getProjectName(tk.Project_Id) || t('crNoProject');
+    (byProj[pn] = byProj[pn] || []).push(tk);
+  });
+  var html = '<div class="cr-doc"><h3>' + t('crTitle') + ' — ' + sanitize(meetingLabel(m)) + '</h3>';
+  var txt = [t('crTitle') + ' — ' + meetingLabel(m), ''];
+  var projNames = Object.keys(byProj).sort();
+  if (!projNames.length && !transverse.length) { html += '<p class="odj-empty">' + t('crEmpty') + '</p>'; txt.push(t('crEmpty')); }
+  var pointLine = function(p) {
+    var s = p.Intitule + (p.Suite_Donnee ? ' — ' + p.Suite_Donnee : '');
+    var extra = [];
+    if (p.Importance === 'urgent') extra.push(pointImportanceLabel('urgent'));
+    if (p.A_Remonter) { var tg = pointEscalationTarget(p); if (tg) extra.push('⬆ ' + t('pilEscalateTo') + ' ' + instanceLabel(tg)); }
+    var act = p.Action_Id ? subtasks.find(function(st) { return Number(st.id) === Number(p.Action_Id); }) : null;
+    if (act) extra.push('☑️ ' + t('pointActionLabel') + ' : ' + act.Title + (act.Assignee ? ', ' + getUserDisplayName(String(act.Assignee).split(',')[0].trim()) : '') + (act.Due_Date ? ', ' + formatMeetingDate(act.Due_Date) : ''));
+    return { s: s, extra: extra };
+  };
+  projNames.forEach(function(pn) {
+    html += '<h4>' + sanitize(pn) + '</h4><ul>';
+    txt.push('■ ' + pn);
+    byProj[pn].sort(function(a, b) { return String(a.Title).localeCompare(String(b.Title)); }).forEach(function(tk) {
+      var pts = acted.filter(function(p) { return Number(p.Task_Id) === tk.id; });
+      var isNew = news.indexOf(tk) !== -1;
+      html += '<li><b>' + sanitize(tk.Title) + '</b>' + (isNew ? ' <span class="point-pill point-kind">' + t('crNewBadge') + '</span>' : '');
+      txt.push('  • ' + tk.Title + (isNew ? ' [' + t('crNewBadge') + ']' : ''));
+      if (!pts.length) { html += ' <span class="cr-muted">— ' + t('crEvokedNothing') + '</span>'; txt[txt.length - 1] += ' — ' + t('crEvokedNothing'); }
+      else {
+        html += '<ul>';
+        pts.forEach(function(p) {
+          var l = pointLine(p);
+          html += '<li>' + sanitize(l.s) + (l.extra.length ? '<div class="cr-muted">' + sanitize(l.extra.join(' · ')) + '</div>' : '') + '</li>';
+          txt.push('      - ' + l.s + (l.extra.length ? ' (' + l.extra.join(' · ') + ')' : ''));
+        });
+        html += '</ul>';
+      }
+      html += '</li>';
+    });
+    html += '</ul>';
+    txt.push('');
+  });
+  if (transverse.length) {
+    html += '<h4>' + t('crTransverse') + '</h4><ul>';
+    txt.push('■ ' + t('crTransverse'));
+    transverse.forEach(function(p) { html += '<li>' + sanitize(p.Intitule) + '</li>'; txt.push('  • ' + p.Intitule); });
+    html += '</ul>';
+    txt.push('');
+  }
+  if (escal.length) {
+    html += '<h4>⬆ ' + t('crEscalate') + '</h4><ul>';
+    txt.push('■ ' + t('crEscalate'));
+    escal.forEach(function(p) { var tk = taskById(p.Task_Id); html += '<li>' + (tk ? '<b>' + sanitize(tk.Title) + '</b> — ' : '') + sanitize(p.Intitule) + '</li>'; txt.push('  • ' + (tk ? tk.Title + ' — ' : '') + p.Intitule); });
+    html += '</ul>';
+  }
+  html += '</div>';
+  return { html: html, text: txt.join('\n') };
+}
+
+var crModalText = '';
+var crModalCopied = '';
+function openDocModal(title, bodyHtml, text, copyLabel, copiedMsg) {
+  crModalText = text;
+  crModalCopied = copiedMsg;
+  var h = '<div class="modal-overlay" onclick="closePointModal(event)"><div class="modal" style="max-width:760px;" onclick="event.stopPropagation()">';
+  h += '<div class="modal-header"><h3>' + title + '</h3><button class="modal-close" onclick="closePointModal(null, true)">✕</button></div>';
+  h += '<div class="modal-body cr-body">' + bodyHtml + '</div>';
+  h += '<div class="modal-footer"><button class="btn btn-secondary" onclick="closePointModal(null, true)">' + t('seanceClose') + '</button>';
+  h += '<button class="btn btn-primary" onclick="copyText(crModalText, crModalCopied)">' + copyLabel + '</button></div></div></div>';
+  ensurePointModalContainer();
+  document.getElementById('point-modal-container').innerHTML = h;
+}
+function openCrModal(meetingId) {
+  var m = meetingById(meetingId);
+  if (!m) return;
+  if (m.Statut === 'cloturee' && m.Notes) {
+    openDocModal(t('seanceCR'), '<div class="cr-pre">' + sanitize(m.Notes) + '</div>', m.Notes, t('crCopy'), t('crCopied'));
+    return;
+  }
+  var cr = buildSeanceCR(m);
+  openDocModal(t('seanceCR'), cr.html, cr.text, t('crCopy'), t('crCopied'));
+}
+function openNextOdjModal() {
+  var m = seanceMeeting();
+  if (!m) return;
+  var next = nextMeetingAfter(m);
+  if (!next) { showToast(t('pointNoMeeting'), 'info'); return; }
+  openDocModal(t('seanceNextOdj') + ' — ' + sanitize(meetingLabel(next)), renderOdj(next, false), odjText(next), t('odjCopy'), t('odjCopied'));
+}
+
+// --- Fin de séance ----------------------------------------------------------
+async function endSeance() {
+  var m = seanceMeeting();
+  if (!m) return;
+  if (!confirm(t('seanceEndConfirm'))) return;
+  try {
+    var cr = buildSeanceCR(m);
+    var next = nextMeetingAfter(m);
+    var actions = [['UpdateRecord', MEETINGS_TABLE, m.id, { Statut: 'cloturee', Notes: cr.text, Ordre_Du_Jour: odjText(m) }]];
+    // Un point non acté reste « à évoquer » pour la séance suivante
+    pmPoints.filter(function(p) { return pointIsForMeeting(p, m); }).forEach(function(p) {
+      actions.push(['UpdateRecord', POINTS_TABLE, p.id, { Meeting_Id: next ? next.id : null, Nb_Reports: Number(p.Nb_Reports || 0) + 1 }]);
+    });
+    await grist.docApi.applyUserActions(actions);
+    seance = null;
+    saveSeance();
+    await loadAllData();
+    showPastMeetings = true;
+    currentMeetingId = m.id;
+    switchTab('meetings');
+    showToast(t('seanceEnded'), 'success');
+    openCrModal(m.id);
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
 }
 
 // --- Bloc « Notes de séance » de la fiche ----------------------------------
@@ -6157,6 +6914,9 @@ function getFilteredTasks() {
   }
   if (currentFilterSuivi) {
     result = result.filter(function(t) { return taskMatchesSuivi(t, currentFilterSuivi); });
+  }
+  if (seance && seance.filter && seance.filter !== 'all') {
+    result = result.filter(seanceFilterMatch);
   }
   if (mineOnly && !currentProjectId) {
     var myIds = myProjectIdSet();
@@ -6869,6 +7629,7 @@ window.addEventListener('resize', fitAllKanbanBoards);
 
 function renderKanbanView() {
   setTimeout(fitAllKanbanBoards, 0);
+  renderSeanceBar();
   var board = document.getElementById('kanban-board');
   var sel = document.getElementById('kanban-groupby');
   if (sel && sel.value !== kanbanGroupBy) sel.value = kanbanGroupBy;
@@ -9392,6 +10153,11 @@ function assembleFicheSuivi(task, S) {
   var short = desc.length > 160 ? desc.slice(0, 158).replace(/\s+\S*$/, '') + '…' : desc;
 
   var h = S.top.replace('class="modal modal-detail"', 'class="modal modal-detail fiche-mode"');
+  if (seance) {
+    var navBtns = '<div style="flex:1;"></div><button class="btn btn-secondary btn-sm" onclick="seanceNav(' + task.id + ',-1)">' + t('seancePrev') + '</button>' +
+      '<button class="btn btn-secondary btn-sm" style="margin-right:8px;" onclick="seanceNav(' + task.id + ',1)">' + t('seanceNextDossier') + '</button>';
+    h = h.replace('<div style="flex:1;"></div>', navBtns);
+  }
   h += '<div class="fiche-suivi">';
   // Titre (toujours modifiable) et description abrégée
   h += S.title;
@@ -14005,6 +14771,7 @@ if (!isInsideGrist()) {
     await cleanupOldNotifications();
     updateNotificationBadge();
     await resolveDocKey();            // B1 : filtres cloisonnes par document
+    restoreSeance();  // lot C : séance en cours (survit au rechargement)
     restoreFilters(); // conserver les filtres en changeant de page / au rechargement
     renderProjectSelector();
     refreshAllViews();
