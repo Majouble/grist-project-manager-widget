@@ -7,14 +7,14 @@ var currentLang = 'fr';
 var i18n = {
   fr: {
     appTitle: 'Gestion de Projet',
-    appSubtitle: 'Organisez et suivez vos tâches avec le tableau Kanban ou la vue tableau',
+    appSubtitle: 'Organisez et suivez vos dossiers avec le tableau Kanban ou la vue tableau',
     notInGrist: 'Ce widget doit être utilisé dans Grist.',
     tabCalendar: 'Calendrier',
     tabKanban: 'Kanban',
     tabTable: 'Tableau',
     tabGantt: 'Gantt',
     tabTemplates: 'Templates',
-    newTask: 'Nouvelle tâche',
+    newTask: 'Nouveau dossier',
     newProject: 'Nouveau projet',
     statTotal: 'Total',
     statTodo: 'À faire',
@@ -23,14 +23,14 @@ var i18n = {
     colTodo: 'À faire',
     colProgress: 'En cours',
     colDone: 'Terminé',
-    noTasks: 'Aucune tâche',
-    addTask: '+ Ajouter une tâche',
+    noTasks: 'Aucun dossier',
+    addTask: '+ Ajouter un dossier',
     tableTitle: 'Tableau de Gestion',
-    tableSubtitle: 'Gérez vos tâches avec édition inline avancée',
-    searchPlaceholder: 'Rechercher une tâche...',
+    tableSubtitle: 'Gérez vos dossiers avec édition inline avancée',
+    searchPlaceholder: 'Rechercher un dossier...',
     allStatuses: 'Tous les statuts',
     allPriorities: 'Toutes priorités',
-    colTaskName: 'Tâche',
+    colTaskName: 'Dossier',
     colStatus: 'Statut',
     colPriority: 'Priorité',
     colAssignee: 'Assigné à',
@@ -56,16 +56,16 @@ var i18n = {
     extensionDate: 'Date de prolongation',
     extensionTooltip: 'Prolongation : dépassement de l\'échéance',
     autoExtend: 'Prolongation auto',
-    autoExtendHint: 'Prolonge automatiquement jusqu\'à la date du jour tant que la tâche n\'est pas terminée',
+    autoExtendHint: 'Prolonge automatiquement jusqu\'à la date du jour tant que le dossier n\'est pas terminé',
     ganttFullYear: 'Année complète',
     ganttNavInfo: 'Navigation infinie vers autres années',
     ganttViewRange: 'Vue :',
-    templatesTitle: 'Tâches Préformatées',
-    templatesSubtitle: 'Gérez les modèles de tâches disponibles pour tous les utilisateurs',
+    templatesTitle: 'Dossiers préformatés',
+    templatesSubtitle: 'Gérez les modèles de dossiers disponibles pour tous les utilisateurs',
     newTemplate: 'Nouveau modèle',
-    modalNewTask: 'Nouvelle tâche',
-    modalEditTask: 'Modifier la tâche',
-    modalNewTemplate: 'Nouveau modèle de tâche',
+    modalNewTask: 'Nouveau dossier',
+    modalEditTask: 'Modifier le dossier',
+    modalNewTemplate: 'Nouveau modèle de dossier',
     fieldTitle: 'Titre *',
     fieldDescription: 'Description',
     fieldStatus: 'Statut',
@@ -104,7 +104,7 @@ var i18n = {
     pointDoneFold: 'Points traités',
     pointDoneBadge: 'Traité',
     pointOutcome: 'Décision',
-    pointNoneOpen: 'Aucun point en attente pour cette tâche.',
+    pointNoneOpen: 'Aucun point en attente pour ce dossier.',
     pointEscalated: 'remonté',
     pointPostponed: 'reporté',
     meetingRecurrence: 'Réunions récurrentes',
@@ -173,7 +173,7 @@ var i18n = {
     meetingMisc: 'Points divers',
     meetingMiscPlaceholder: 'Notes libres de la séance…',
     meetingNotePoint: 'Notes de séance sur ce point…',
-    meetingNoteTask: 'Notes de séance sur cette tâche…',
+    meetingNoteTask: 'Notes de séance sur ce dossier…',
     meetingOpenTask: 'Fiche',
     meetingPeriod: 'Période couverte :',
     meetingArchive: 'Ordre du jour archivé',
@@ -205,10 +205,10 @@ var i18n = {
     pilotageNoFollowed: 'Aucun dossier ne remplit les critères actifs.',
     pilotageMore: 'autres dossiers non affichés',
     pilotageCharge: 'Charge par bureau',
-    chargeByTask: 'Par tâche', chargeByHours: 'Par heures estimées',
+    chargeByTask: 'Par dossier', chargeByHours: 'Par heures estimées',
     chargeActive: 'actives', chargeCommands: 'commande(s)', chargeLate: 'en retard',
     chargeContributions: 'contribution(s)',
-    chargeNoEstimate: 'estimations insuffisantes : comptage par tâche',
+    chargeNoEstimate: 'estimations insuffisantes : comptage par dossier',
     pilotageNothingToValidate: 'Rien à valider.',
     pilotageAlerts: 'Alertes',
     pilotageNoAlert: 'Aucune alerte.',
@@ -239,7 +239,7 @@ var i18n = {
     thresholdUrgent: 'Point urgent non traité (jours)',
     searchContributor: 'Choisir un bureau',
     contribInclude: '+ mes contributions',
-    contribIncludeTitle: 'Inclure les tâches pilotées par un autre bureau auxquelles celui-ci contribue',
+    contribIncludeTitle: 'Inclure les dossiers pilotés par un autre bureau auxquels celui-ci contribue',
     fieldStartDate: 'Date de début',
     fieldDueDate: 'Échéance',
     fieldCategory: 'Catégorie',
@@ -253,12 +253,12 @@ var i18n = {
     save: 'Enregistrer',
     cancel: 'Annuler',
     delete: 'Supprimer',
-    confirmDelete: 'Supprimer cette tâche ?',
+    confirmDelete: 'Supprimer ce dossier ?',
     confirmDeleteTemplate: 'Supprimer ce modèle ?',
-    taskCreated: 'Tâche créée !',
-    taskUpdated: 'Tâche mise à jour !',
-    taskDeleted: 'Tâche supprimée.',
-    taskMoved: 'Tâche déplacée.',
+    taskCreated: 'Dossier créé !',
+    taskUpdated: 'Dossier mis à jour !',
+    taskDeleted: 'Dossier supprimé.',
+    taskMoved: 'Dossier déplacé.',
     templateCreated: 'Modèle créé !',
     templateDeleted: 'Modèle supprimé.',
     overdue: 'En retard',
@@ -266,14 +266,14 @@ var i18n = {
     notDefined: 'Non définie',
     tablesCreated: 'Tables créées automatiquement.',
     notifications: 'Alertes',
-    overdueTasksAlert: 'tâche(s) en retard',
-    upcomingTasksAlert: 'tâche(s) à venir (3j)',
+    overdueTasksAlert: 'dossier(s) en retard',
+    upcomingTasksAlert: 'dossier(s) à venir (3j)',
     noAlerts: 'Aucune alerte',
     markAllRead: 'Tout lu',
     markAsRead: 'Marquer comme lu',
     notifUnread: 'non lu(s)',
     automationTitle: 'Automatisations',
-    automationSubtitle: 'Actions automatiques quand les tâches changent',
+    automationSubtitle: 'Actions automatiques quand les dossiers changent',
     addRule: 'Ajouter une règle',
     ruleEnabled: 'Activée',
     ruleDisabled: 'Désactivée',
@@ -281,7 +281,7 @@ var i18n = {
     triggerStatusChange: 'Changement de statut',
     triggerPriorityChange: 'Changement de priorité',
     triggerAssignmentChange: 'Changement d\'assignation',
-    triggerOverdue: 'Tâche en retard',
+    triggerOverdue: 'Dossier en retard',
     triggerApproachingDeadline: 'Échéance proche (3j)',
     conditionFrom: 'De',
     conditionTo: 'Vers',
@@ -310,12 +310,12 @@ var i18n = {
     statsSubtitle: 'Analysez la productivité de votre équipe',
     chartStatus: 'Répartition par statut',
     chartPriority: 'Répartition par priorité',
-    chartAssignee: 'Tâches par assigné',
-    chartWeek: 'Tâches cette semaine',
+    chartAssignee: 'Dossiers par assigné',
+    chartWeek: 'Dossiers cette semaine',
     chartWorkload: 'Charge de travail (risque de surcharge)',
     completionRate: 'Taux de complétion',
     overdueLabel: 'En retard',
-    avgTimePerTask: 'Temps moyen/tâche',
+    avgTimePerTask: 'Temps moyen/dossier',
     totalTime: 'Temps total',
     allProjects: 'Tous les projets',
     manageProjects: 'Gérer les projets',
@@ -333,8 +333,8 @@ var i18n = {
     tabSettings: 'Paramètres',
     settingsSubtitle: 'Configurez vos projets, catégories et autres options',
     projectsSubtitle: 'Gérez vos projets',
-    categoriesSubtitle: 'Gérez les catégories de tâches',
-    tagsSubtitle: 'Gérez les tags pour vos tâches',
+    categoriesSubtitle: 'Gérez les catégories de dossiers',
+    tagsSubtitle: 'Gérez les tags pour vos dossiers',
     addCategory: 'Ajouter',
     tagName: 'Nom du tag',
     tagColor: 'Couleur',
@@ -380,21 +380,21 @@ var i18n = {
     startLabel: 'Début :',
     dueLabel: 'Échéance :',
     quickActions: 'Actions rapides',
-    reopenTask: 'Rouvrir la tâche',
-    startTask: 'Démarrer la tâche',
-    completeTask: 'Terminer la tâche',
+    reopenTask: 'Rouvrir le dossier',
+    startTask: 'Démarrer le dossier',
+    completeTask: 'Terminer le dossier',
     changePriority: 'Changer la priorité',
-    taskSummary: 'Résumé de la tâche',
+    taskSummary: 'Résumé du dossier',
     addAssignee: 'Ajouter',
     searchAssignee: 'Rechercher des noms...',
-    subtasks: 'Sous-tâches',
-    addSubtask: 'Ajouter une sous-tâche',
-    subtaskPlaceholder: 'Nouvelle sous-tâche...',
-    noSubtasks: 'Aucune sous-tâche',
-    subtaskCompleted: 'Sous-tâche terminée',
-    subtaskDeleted: 'Sous-tâche supprimée',
-    subtaskSaved: 'Sous-tâche modifiée',
-    editSubtask: 'Modifier la sous-tâche',
+    subtasks: 'Actions',
+    addSubtask: 'Ajouter une action',
+    subtaskPlaceholder: 'Nouvelle action...',
+    noSubtasks: 'Aucune action',
+    subtaskCompleted: 'Action terminée',
+    subtaskDeleted: 'Action supprimée',
+    subtaskSaved: 'Action modifiée',
+    editSubtask: 'Modifier l\'action',
     subtaskAssignee: 'Responsable',
     subtaskDueDate: 'Échéance',
     noAssignee: 'Non assigné',
@@ -405,8 +405,8 @@ var i18n = {
     noDependencies: 'Aucune dépendance',
     dependencyAdded: 'Dépendance ajoutée',
     dependencyRemoved: 'Dépendance supprimée',
-    selectTask: 'Sélectionner une tâche...',
-    blockedWarning: 'Tâche bloquée',
+    selectTask: 'Sélectionner un dossier...',
+    blockedWarning: 'Dossier bloqué',
     comments: 'Commentaires',
     addComment: 'Ajouter un commentaire',
     commentPlaceholder: 'Écrire un commentaire...',
@@ -438,7 +438,7 @@ var i18n = {
     recurrenceQuarterly: 'Trimestrielle',
     recurrenceYearly: 'Annuelle',
     nextOccurrence: 'Prochaine occurrence créée',
-    recurrenceExplain: 'Quand cette tâche est marquée "Terminée", une nouvelle occurrence est automatiquement créée avec les dates décalées.',
+    recurrenceExplain: 'Quand ce dossier est marqué "Terminé", une nouvelle occurrence est automatiquement créée avec les dates décalées.',
     generateMonth: 'Générer pour le mois',
     generateYear: 'Générer pour l\'année',
     occurrencesGenerated: 'occurrences générées',
@@ -470,12 +470,12 @@ var i18n = {
     burnIdeal: 'Idéal',
     activityLog: 'Journal d\'activité',
     activityLogSubtitle: 'Historique des actions récentes',
-    actTaskCreated: 'a créé la tâche',
-    actTaskUpdated: 'a modifié la tâche',
-    actTaskDeleted: 'a supprimé la tâche',
+    actTaskCreated: 'a créé le dossier',
+    actTaskUpdated: 'a modifié le dossier',
+    actTaskDeleted: 'a supprimé le dossier',
     actStatusChanged: 'a changé le statut de',
-    actTaskArchived: 'a archivé la tâche',
-    actTaskRestored: 'a restauré la tâche',
+    actTaskArchived: 'a archivé le dossier',
+    actTaskRestored: 'a restauré le dossier',
     actCommentAdded: 'a commenté sur',
     actNoActivity: 'Aucune activité récente',
     actLoadMore: 'Voir plus',
@@ -483,7 +483,7 @@ var i18n = {
     required: 'requis',
     tag: 'Tag',
     globalSearchPlaceholder: 'Rechercher...',
-    taskSearchPlaceholder: 'Rechercher une tâche...',
+    taskSearchPlaceholder: 'Rechercher un dossier...',
     templateSearchPlaceholder: 'Rechercher un modèle...',
     calToday: "Aujourd'hui",
     calMonth: 'Mois',
@@ -501,7 +501,7 @@ var i18n = {
     securityTitle: 'Sécurité du document',
     securitySubtitle: 'Protégez les tables PM_* avec des règles d\'accès Grist (ACL)',
     raciMode: 'Mode RACI',
-    raciSubtitle: 'Activez la matrice RACI pour définir les rôles sur chaque tâche',
+    raciSubtitle: 'Activez la matrice RACI pour définir les rôles sur chaque dossier',
     raciResponsible: 'Responsable (R)',
     raciAccountable: 'Approbateur (A)',
     raciConsulted: 'Consulté (C)',
@@ -512,7 +512,7 @@ var i18n = {
     projectCompleted: 'Terminé',
     projectArchived: 'Archivé',
     editTemplate: 'Modifier le modèle',
-    modalEditTemplate: 'Modifier le modèle de tâche',
+    modalEditTemplate: 'Modifier le modèle de dossier',
     templateUpdated: 'Modèle mis à jour !'
   },
   en: {
@@ -6199,11 +6199,11 @@ function renderCalendarDayView() {
   var html = '<div class="calendar-day-view">';
   html += '<div class="calendar-day-header' + (isToday ? ' today' : '') + '">';
   html += isToday ? '📅 ' + (currentLang === 'fr' ? "Aujourd'hui" : 'Today') : '';
-  html += '<span class="day-task-count">' + dayTasks.length + ' ' + (currentLang === 'fr' ? 'tâche(s)' : 'task(s)') + '</span>';
+  html += '<span class="day-task-count">' + dayTasks.length + ' ' + (currentLang === 'fr' ? 'dossier(s)' : 'task(s)') + '</span>';
   html += '</div>';
 
   if (dayTasks.length === 0) {
-    html += '<div class="day-empty">' + (currentLang === 'fr' ? 'Aucune tâche ce jour' : 'No tasks today') + '</div>';
+    html += '<div class="day-empty">' + (currentLang === 'fr' ? 'Aucun dossier ce jour' : 'No tasks today') + '</div>';
   } else {
     dayTasks.forEach(function(task) {
       var taskSubtasks = getTaskSubtasks(task.id);
@@ -6244,7 +6244,7 @@ function renderCalendarDayView() {
   // Quick add task for this day
   var dateStr = viewDate.getFullYear() + '-' + String(viewDate.getMonth() + 1).padStart(2, '0') + '-' + String(viewDate.getDate()).padStart(2, '0');
   html += '<div class="day-add-task" onclick="openNewTaskForDay(\'' + dateStr + '\')">';
-  html += '+ ' + (currentLang === 'fr' ? 'Ajouter une tâche ce jour' : 'Add a task for this day');
+  html += '+ ' + (currentLang === 'fr' ? 'Ajouter un dossier ce jour' : 'Add a task for this day');
   html += '</div>';
   html += '</div>';
 
@@ -6464,7 +6464,7 @@ function renderKanbanView() {
     html += '<div class="kanban-col-header" style="' + headerStyle + '">';
     html += '<div style="display:flex;align-items:center;gap:4px;"><span style="' + dotStyle + '"></span>' + col.label + ' <span class="col-count">' + colTasks.length + '</span></div>';
     html += '<div style="display:flex;align-items:center;gap:4px;">';
-    if (kanbanGroupBy === 'status') html += '<button class="col-add" onclick="openNewTaskModal(\'' + col.key + '\')" title="' + (currentLang === 'fr' ? 'Nouvelle tâche' : 'New task') + '">+</button>';
+    if (kanbanGroupBy === 'status') html += '<button class="col-add" onclick="openNewTaskModal(\'' + col.key + '\')" title="' + (currentLang === 'fr' ? 'Nouveau dossier' : 'New task') + '">+</button>';
     var collapseColor = col.color ? 'color:' + col.color + ';background:white;' : '';
     html += '<button class="col-add" onclick="toggleKanbanCol(\'' + sanitize(col.key) + '\')" title="' + (currentLang === 'fr' ? 'Réduire' : 'Collapse') + '" style="' + collapseColor + '">⇄</button>';
     html += '</div>';
@@ -6635,7 +6635,7 @@ function renderTaskCard(task) {
       html += '<div class="tcd-desc">' + sanitize(task.Description) + '</div></div>';
     }
     if (taskSubtasks.length > 0) {
-      html += '<div class="tcd-section"><div class="tcd-label">' + (_fr ? 'Sous-tâches' : 'Subtasks') + ' (' + completedCount + '/' + taskSubtasks.length + ')</div>';
+      html += '<div class="tcd-section"><div class="tcd-label">' + (_fr ? 'Actions' : 'Subtasks') + ' (' + completedCount + '/' + taskSubtasks.length + ')</div>';
       taskSubtasks.forEach(function(st) {
         html += '<label class="tcd-subtask"><input type="checkbox" ' + (st.Completed ? 'checked' : '') + ' onclick="event.stopPropagation();toggleSubtaskFromCard(' + st.id + ', this.checked)">';
         html += '<span' + (st.Completed ? ' style="text-decoration:line-through;color:#94a3b8;"' : '') + '>' + sanitize(st.Title) + '</span>';
@@ -6656,7 +6656,7 @@ function renderTaskCard(task) {
     if (!task.Description && taskSubtasks.length === 0 && taskComments.length === 0) {
       html += '<div style="color:#94a3b8;font-size:12px;padding:4px 0;">' + (_fr ? 'Aucun détail pour le moment' : 'No details yet') + '</div>';
     }
-    html += '<button class="btn btn-sm" style="margin-top:8px;font-size:11px;padding:3px 10px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;" onclick="event.stopPropagation();openEditTaskModal(' + task.id + ')">✏️ ' + (_fr ? 'Éditer la tâche' : 'Edit task') + '</button>';
+    html += '<button class="btn btn-sm" style="margin-top:8px;font-size:11px;padding:3px 10px;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;cursor:pointer;" onclick="event.stopPropagation();openEditTaskModal(' + task.id + ')">✏️ ' + (_fr ? 'Éditer le dossier' : 'Edit task') + '</button>';
     html += '</div>';
   }
 
@@ -6673,7 +6673,7 @@ async function archiveTask(taskId) {
     stampStatusChange(archRec, oldStatus, 'archived');
     await grist.docApi.applyUserActions([['UpdateRecord', TASKS_TABLE, taskId, archRec]]);
     if (task) { task.Status = 'archived'; task.Status_Since = Math.floor(Date.now() / 1000); task.Archived_At = task.Status_Since; }
-    showToast(currentLang === 'fr' ? 'Tâche archivée' : 'Task archived', 'success');
+    showToast(currentLang === 'fr' ? 'Dossier archivé' : 'Task archived', 'success');
     logActivity('task_archived', taskId, task ? task.Title : '', '');
     if (task && oldStatus !== 'archived') {
       await evaluateAutomationRules(Object.assign({}, task, { Status: 'archived' }), { status: { from: oldStatus, to: 'archived' } });
@@ -6693,7 +6693,7 @@ async function restoreTask(taskId) {
     stampStatusChange(restRec, oldStatus, 'todo');
     await grist.docApi.applyUserActions([['UpdateRecord', TASKS_TABLE, taskId, restRec]]);
     if (task) { task.Status = 'todo'; task.Status_Since = Math.floor(Date.now() / 1000); task.Archived_At = null; }
-    showToast(currentLang === 'fr' ? 'Tâche restaurée' : 'Task restored', 'success');
+    showToast(currentLang === 'fr' ? 'Dossier restauré' : 'Task restored', 'success');
     logActivity('task_restored', taskId, task ? task.Title : '', '');
     if (task && oldStatus !== 'todo') {
       await evaluateAutomationRules(Object.assign({}, task, { Status: 'todo' }), { status: { from: oldStatus, to: 'todo' } });
@@ -6716,7 +6716,7 @@ function updateArchiveButton() {
   var archivedCount = tasks.filter(function(t) { return t.Status === 'archived'; }).length;
   btn.classList.toggle('active', showArchivedTasks);
   if (showArchivedTasks) {
-    btn.innerHTML = (currentLang === 'fr' ? '← Retour aux tâches' : '← Back to tasks');
+    btn.innerHTML = (currentLang === 'fr' ? '← Retour aux dossiers' : '← Back to tasks');
     btn.style.background = '#3b82f6';
     btn.style.color = 'white';
     btn.style.borderColor = '#3b82f6';
@@ -6770,7 +6770,7 @@ async function onDrop(e) {
     if (field === 'Status' && newValue === 'done' && isTaskBlocked(draggedTaskId)) {
       var blockers = getTaskDependencies(draggedTaskId).filter(function(b) { return b && b.Status !== 'done'; });
       var blockerNames = blockers.map(function(b) { return b.Title; }).join(', ');
-      showToast((currentLang === 'fr' ? 'Impossible : tâche bloquée par ' : 'Cannot move: blocked by ') + blockerNames, 'error');
+      showToast((currentLang === 'fr' ? 'Impossible : dossier bloqué par ' : 'Cannot move: blocked by ') + blockerNames, 'error');
       draggedTaskId = null;
       return;
     }
@@ -7137,7 +7137,7 @@ function ganttChevron(task) {
   }
   var expanded = !!expandedGanttTasks[task.id];
   var icon = expanded ? '▼' : '▶';
-  return '<button type="button" class="gantt-toggle' + (expanded ? ' gantt-toggle-open' : '') + '" onclick="event.stopPropagation();toggleGanttSubtasks(' + task.id + ')" title="' + (currentLang === 'fr' ? 'Sous-tâches' : 'Subtasks') + '">' + icon + '</button>';
+  return '<button type="button" class="gantt-toggle' + (expanded ? ' gantt-toggle-open' : '') + '" onclick="event.stopPropagation();toggleGanttSubtasks(' + task.id + ')" title="' + (currentLang === 'fr' ? 'Actions' : 'Subtasks') + '">' + icon + '</button>';
 }
 
 function getTaskExtensionEnd(task) {
@@ -7283,7 +7283,7 @@ function renderGanttView() {
       return da - db;
     });
   }
-  document.getElementById('gantt-task-count').textContent = '(' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'tâches' : 'tasks') + ')';
+  document.getElementById('gantt-task-count').textContent = '(' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'dossiers' : 'tasks') + ')';
 
   var today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -7416,7 +7416,7 @@ function renderGanttView() {
     var viewEndMonth = monthNames[weeks[weeks.length - 1].start.getMonth()];
     html += '</tbody></table>';
     html += '<div class="gantt-footer">';
-    html += '<span>🌟 ' + t('ganttFullYear') + ' • ' + t('ganttNavInfo') + ' • ' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'tâches' : 'tasks') + '</span>';
+    html += '<span>🌟 ' + t('ganttFullYear') + ' • ' + t('ganttNavInfo') + ' • ' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'dossiers' : 'tasks') + '</span>';
     html += '<span>' + t('ganttViewRange') + ' ' + viewStartMonth + ' - ' + viewEndMonth + ' ' + ganttYear + '</span>';
     html += '</div></div>';
 
@@ -7541,7 +7541,7 @@ function renderGanttView() {
     html += '</tbody></table>';
     html += '<div class="gantt-footer">';
     var rangeLabel = ganttMode === 'twoyears' ? (startYr + ' - ' + (startYr + 1)) : String(startYr);
-    html += '<span>🌟 ' + t('ganttFullYear') + ' • ' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'tâches' : 'tasks') + '</span>';
+    html += '<span>🌟 ' + t('ganttFullYear') + ' • ' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'dossiers' : 'tasks') + '</span>';
     html += '<span>' + t('ganttViewRange') + ' ' + rangeLabel + '</span>';
     html += '</div></div>';
 
@@ -7638,7 +7638,7 @@ function renderGanttView() {
 
     html += '</tbody></table>';
     html += '<div class="gantt-footer">';
-    html += '<span>🌟 ' + t('ganttFullYear') + ' • ' + t('ganttNavInfo') + ' • ' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'tâches' : 'tasks') + '</span>';
+    html += '<span>🌟 ' + t('ganttFullYear') + ' • ' + t('ganttNavInfo') + ' • ' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'dossiers' : 'tasks') + '</span>';
     html += '<span>' + t('ganttViewRange') + ' ' + monthNames[0] + ' - ' + monthNames[11] + ' ' + ganttYear + '</span>';
     html += '</div></div>';
 
@@ -7802,7 +7802,7 @@ function renderGanttView() {
   var viewStart = monthNames[startDate.getMonth()];
   var viewEnd = monthNames[endDate.getMonth()];
   html += '<div class="gantt-footer">';
-  html += '<span>🌟 ' + t('ganttFullYear') + ' • ' + t('ganttNavInfo') + ' • ' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'tâches' : 'tasks') + '</span>';
+  html += '<span>🌟 ' + t('ganttFullYear') + ' • ' + t('ganttNavInfo') + ' • ' + tasksWithDates.length + ' ' + (currentLang === 'fr' ? 'dossiers' : 'tasks') + '</span>';
   html += '<span>' + t('ganttViewRange') + ' ' + viewStart + ' - ' + viewEnd + ' ' + ganttYear + '</span>';
   html += '</div></div>';
 
@@ -9080,14 +9080,14 @@ function openEditTaskModal(taskId, preserveAssignees) {
       var prLbl = { high: t('priorityHigh'), medium: t('priorityMedium'), low: t('priorityLow') };
       html += '<div class="subtask-edit-form" id="st-edit-' + st.id + '">';
       // Title
-      html += '<input type="text" class="subtask-edit-title" id="st-title-' + st.id + '" value="' + sanitize(st.Title) + '" placeholder="' + (currentLang === 'fr' ? 'Titre de la sous-tâche...' : 'Subtask title...') + '">';
+      html += '<input type="text" class="subtask-edit-title" id="st-title-' + st.id + '" value="' + sanitize(st.Title) + '" placeholder="' + (currentLang === 'fr' ? 'Intitulé de l\'action...' : 'Subtask title...') + '">';
       // Description
       html += '<textarea class="subtask-edit-title" id="st-desc-' + st.id + '" rows="2" placeholder="' + (currentLang === 'fr' ? 'Description (optionnel)...' : 'Description (optional)...') + '" style="resize:vertical;">' + sanitize(st.Description || '') + '</textarea>';
       // B2 : type (sous-tâche / jalon)
       var stType = st.Type || 'subtask';
       html += '<div><div class="st-pill-label">' + (currentLang === 'fr' ? 'Type' : 'Type') + '</div>';
       html += '<div class="st-pill-group">';
-      html += '<button type="button" class="st-pill' + (stType !== 'milestone' ? ' active-progress' : '') + '" onclick="setStType(' + st.id + ',\'subtask\',this)">' + (currentLang === 'fr' ? '↳ Sous-tâche' : '↳ Subtask') + '</button>';
+      html += '<button type="button" class="st-pill' + (stType !== 'milestone' ? ' active-progress' : '') + '" onclick="setStType(' + st.id + ',\'subtask\',this)">' + (currentLang === 'fr' ? '↳ Action' : '↳ Subtask') + '</button>';
       html += '<button type="button" class="st-pill' + (stType === 'milestone' ? ' active-progress' : '') + '" onclick="setStType(' + st.id + ',\'milestone\',this)">' + (currentLang === 'fr' ? '◆ Jalon (1 date)' : '◆ Milestone (1 date)') + '</button>';
       html += '</div>';
       html += '<input type="hidden" id="st-type-' + st.id + '" value="' + stType + '">';
@@ -10569,7 +10569,7 @@ async function updateTask(taskId) {
   if (newStatus === 'done' && isTaskBlocked(taskId)) {
     var blockers = getTaskDependencies(taskId).filter(function(b) { return b && b.Status !== 'done'; });
     var blockerNames = blockers.map(function(b) { return b.Title; }).join(', ');
-    showToast((currentLang === 'fr' ? 'Impossible : tâche bloquée par ' : 'Cannot complete: blocked by ') + blockerNames, 'error');
+    showToast((currentLang === 'fr' ? 'Impossible : dossier bloqué par ' : 'Cannot complete: blocked by ') + blockerNames, 'error');
     return;
   }
 
@@ -10658,7 +10658,7 @@ async function updateTask(taskId) {
 
 async function deleteTask(taskId) {
   if (!isOwner) return;
-  var confirmed = await showConfirmModal(t('confirmDelete'), currentLang === 'fr' ? 'Supprimer la tâche' : 'Delete task');
+  var confirmed = await showConfirmModal(t('confirmDelete'), currentLang === 'fr' ? 'Supprimer le dossier' : 'Delete task');
   if (!confirmed) return;
   try {
     await grist.docApi.applyUserActions([
@@ -11051,7 +11051,7 @@ function renderWorkloadChart() {
 
   var html = '';
   if (workloadEntries.length === 0) {
-    html = '<div style="text-align:center;color:#94a3b8;padding:20px;">' + (currentLang === 'fr' ? 'Aucune tâche assignée' : 'No assigned tasks') + '</div>';
+    html = '<div style="text-align:center;color:#94a3b8;padding:20px;">' + (currentLang === 'fr' ? 'Aucun dossier assigné' : 'No assigned tasks') + '</div>';
   } else {
     workloadEntries.forEach(function(entry) {
       var barWidth = Math.min((entry.score / maxScore) * 100, 100);
@@ -11062,7 +11062,7 @@ function renderWorkloadChart() {
       html += '</div>';
       html += '<div class="workload-stats">';
       html += '<span class="workload-badge ' + entry.level + '">' + entry.levelLabel + '</span>';
-      html += '<span class="workload-detail">' + entry.total + ' ' + (currentLang === 'fr' ? 'tâches' : 'tasks');
+      html += '<span class="workload-detail">' + entry.total + ' ' + (currentLang === 'fr' ? 'dossiers' : 'tasks');
       if (entry.overdue > 0) {
         html += ' • <span style="color:#ef4444;">' + entry.overdue + ' ' + (currentLang === 'fr' ? 'en retard' : 'overdue') + '</span>';
       }
@@ -11455,7 +11455,7 @@ function renderProjectList() {
     html += '<div class="project-item" style="border-left: 4px solid ' + (proj.Color || '#6366f1') + ';">';
     html += '<div class="project-item-info">';
     html += '<strong>' + sanitize(proj.Name) + '</strong>';
-    var metaTxt = taskCount + ' ' + (currentLang === 'fr' ? 'tâches' : 'tasks');
+    var metaTxt = taskCount + ' ' + (currentLang === 'fr' ? 'dossiers' : 'tasks');
     if (proj.Lead) metaTxt += ' · 👤 ' + (currentLang === 'fr' ? 'resp. ' : 'lead ') + sanitize(getUserDisplayName(proj.Lead));
     if (proj.CreatedBy) metaTxt += ' · ' + (currentLang === 'fr' ? 'créé par ' : 'created by ') + sanitize(getUserDisplayName(proj.CreatedBy));
     html += '<span class="project-item-meta">' + metaTxt + '</span>';
@@ -11740,7 +11740,7 @@ function renderCardDisplaySettings() {
     { key: 'tags',        label: 'Tags' },
     { key: 'category',    label: currentLang === 'fr' ? 'Catégorie' : 'Category' },
     { key: 'time',        label: currentLang === 'fr' ? 'Temps passé' : 'Time spent' },
-    { key: 'subtasks',    label: currentLang === 'fr' ? 'Sous-tâches' : 'Subtasks' },
+    { key: 'subtasks',    label: currentLang === 'fr' ? 'Actions' : 'Subtasks' },
     { key: 'comments',    label: currentLang === 'fr' ? 'Commentaires' : 'Comments' }
   ];
   var html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">';
@@ -11845,7 +11845,7 @@ async function applySecurityRules() {
 
   var confirmed = await showConfirmModal(
     currentLang === 'fr'
-      ? 'Cela va créer des règles d\'accès (ACL) pour protéger les tables PM_*. Les owners garderont tous les droits. Les éditeurs pourront créer et modifier les tâches mais pas les supprimer ni modifier les paramètres. Le document sera rechargé automatiquement.'
+      ? 'Cela va créer des règles d\'accès (ACL) pour protéger les tables PM_*. Les owners garderont tous les droits. Les éditeurs pourront créer et modifier les dossiers mais pas les supprimer ni modifier les paramètres. Le document sera rechargé automatiquement.'
       : 'This will create access rules (ACL) to protect PM_* tables. Owners keep full rights. Editors can create and edit tasks but cannot delete them or modify settings. The document will reload automatically.',
     currentLang === 'fr' ? 'Sécuriser le document' : 'Secure document',
     currentLang === 'fr' ? 'Confirmer' : 'Confirm'
@@ -12017,7 +12017,7 @@ function renderNotifyConcernedToggle() {
   var L = currentLang === 'fr';
   var html = '<div style="display:flex;align-items:center;justify-content:space-between;padding:4px 0;">';
   html += '<div><span style="font-size:13px;font-weight:600;">' + (L ? 'Notifier les utilisateurs concernés' : 'Notify concerned users') + '</span>';
-  html += '<p style="font-size:12px;color:#94a3b8;margin:2px 0 0;">' + (L ? 'À la création et à la modification d\'une tâche (R/A/C/I), une notification est créée pour chaque personne concernée.' : 'On task creation and update, a notification is created for each concerned person (R/A/C/I).') + '</p></div>';
+  html += '<p style="font-size:12px;color:#94a3b8;margin:2px 0 0;">' + (L ? 'À la création et à la modification d\'un dossier (R/A/C/I), une notification est créée pour chaque personne concernée.' : 'On task creation and update, a notification is created for each concerned person (R/A/C/I).') + '</p></div>';
   html += '<label class="toggle-switch"><input type="checkbox" ' + (notifyConcernedEnabled ? 'checked' : '') + ' onchange="toggleNotifyConcerned(this.checked)"><span class="toggle-slider"></span></label>';
   html += '</div>';
   container.innerHTML = html;
@@ -12181,7 +12181,7 @@ async function saveAutomationRuleFromModal() {
   if (toVal) rule.condition.to = toVal;
 
   if (!rule.message_fr && !rule.message_en) {
-    rule.message_fr = 'La tâche "{title}" a changé';
+    rule.message_fr = 'Le dossier "{title}" a changé';
     rule.message_en = 'Task "{title}" changed';
   }
 
@@ -12214,17 +12214,17 @@ async function addDefaultAutomationRules() {
     {
       id: 'rule_default_1', enabled: true, trigger: 'status_change',
       condition: { to: 'done' }, action: 'notify_assignee',
-      message_fr: 'La tâche "{title}" est terminée', message_en: 'Task "{title}" is completed'
+      message_fr: 'Le dossier "{title}" est terminé', message_en: 'Task "{title}" is completed'
     },
     {
       id: 'rule_default_2', enabled: true, trigger: 'priority_change',
       condition: { to: 'high' }, action: 'notify_project_lead',
-      message_fr: 'La tâche "{title}" est passée en priorité haute', message_en: 'Task "{title}" priority changed to high'
+      message_fr: 'Le dossier "{title}" est passé en priorité haute', message_en: 'Task "{title}" priority changed to high'
     },
     {
       id: 'rule_default_3', enabled: true, trigger: 'overdue',
       condition: {}, action: 'notify_assignee',
-      message_fr: 'La tâche "{title}" est en retard !', message_en: 'Task "{title}" is overdue!'
+      message_fr: 'Le dossier "{title}" est en retard !', message_en: 'Task "{title}" is overdue!'
     }
   ];
   await saveSetting('automation_rules', JSON.stringify(automationRules));
@@ -12335,7 +12335,7 @@ function renderSettingsProjectsList(searchOverride) {
       html += '<span class="settings-item-dot" style="background:' + dotColor + ';"></span>';
       html += '<div class="settings-item-info">';
       html += '<strong>' + sanitize(proj.Name) + '</strong>';
-      html += '<span class="settings-item-meta">' + taskCount + ' ' + (currentLang === 'fr' ? 'tâches' : 'tasks') + '</span>';
+      html += '<span class="settings-item-meta">' + taskCount + ' ' + (currentLang === 'fr' ? 'dossiers' : 'tasks') + '</span>';
       html += '</div>';
       html += '<div class="settings-item-actions">';
       html += '<button class="btn-icon" onclick="openProjectModalForEdit(' + proj.id + ')" title="' + t('editProject') + '">✏️</button>';
@@ -12485,7 +12485,7 @@ async function openColumnMappingModal() {
   
   // Tasks mapping section
   html += '<div class="form-section" style="margin-bottom:25px;">';
-  html += '<h4 style="margin-bottom:15px;color:#1e293b;">📋 Table des Tâches</h4>';
+  html += '<h4 style="margin-bottom:15px;color:#1e293b;">📋 Table des dossiers</h4>';
   html += '<div class="form-group">';
   html += '<label>Nom de la table</label>';
   html += '<select id="mapping-tasks-table" onchange="detectTaskColumns()">';
@@ -13036,8 +13036,8 @@ async function notifyConcernedUsers(taskId, emails, eventType, title) {
   });
   if (!recipients.length) return;
   var msg = (eventType === 'task_created')
-    ? (currentLang === 'fr' ? 'Nouvelle tâche vous concernant : ' : 'New task involving you: ') + title
-    : (currentLang === 'fr' ? 'Tâche modifiée : ' : 'Task updated: ') + title;
+    ? (currentLang === 'fr' ? 'Nouveau dossier vous concernant : ' : 'New task involving you: ') + title
+    : (currentLang === 'fr' ? 'Dossier modifié : ' : 'Task updated: ') + title;
   var now = Math.floor(Date.now() / 1000);
   var actions = recipients.map(function(email) {
     return ['AddRecord', NOTIFICATIONS_TABLE, null, { Task_Id: taskId, User_Email: email, Type: eventType, Message: msg, Is_Read: false, Created_At: now, Rule_Id: 'builtin' }];

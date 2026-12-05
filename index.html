@@ -4186,7 +4186,7 @@
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
         <div>
           <h1>📋 <span data-i18n="appTitle">Gestion de Projet</span></h1>
-          <p data-i18n="appSubtitle">Organisez et suivez vos tâches avec le tableau Kanban ou la vue tableau</p>
+          <p data-i18n="appSubtitle">Organisez et suivez vos dossiers avec le tableau Kanban ou la vue tableau</p>
         </div>
         <div style="display:flex;align-items:center;gap:10px;">
           <input type="text" id="global-search" class="global-search" placeholder="Rechercher..." data-i18n-placeholder="globalSearchPlaceholder" oninput="globalSearch(this.value)" />
@@ -4216,7 +4216,7 @@
         <div style="display:flex;align-items:center;gap:10px;">
           <div id="project-selector" class="project-selector"></div>
           <button class="btn-new-project" onclick="openProjectModal()">+ <span data-i18n="newProject">Nouveau projet</span></button>
-          <button class="btn-new-task" onclick="openNewTaskModal()">+ <span data-i18n="newTask">Nouvelle tâche</span></button>
+          <button class="btn-new-task" onclick="openNewTaskModal()">+ <span data-i18n="newTask">Nouveau dossier</span></button>
         </div>
       </div>
     </div>
@@ -4271,12 +4271,12 @@
     <div class="tab-content" id="tab-table">
       <div class="section-title">
         <h2 data-i18n="tableTitle">Tableau de Gestion</h2>
-        <p data-i18n="tableSubtitle">Gérez vos tâches avec édition inline avancée</p>
+        <p data-i18n="tableSubtitle">Gérez vos dossiers avec édition inline avancée</p>
       </div>
       <div class="table-filters">
         <button class="btn-secondary btn-sm" onclick="expandAllSubtasks()" title="Tout déplier">⊞</button>
         <button class="btn-secondary btn-sm" onclick="collapseAllSubtasks()" title="Tout replier">⊟</button>
-        <input type="text" id="table-search" placeholder="Rechercher une tâche..." data-i18n-placeholder="taskSearchPlaceholder" oninput="renderTableView()" />
+        <input type="text" id="table-search" placeholder="Rechercher un dossier..." data-i18n-placeholder="taskSearchPlaceholder" oninput="renderTableView()" />
         <div id="ms-status" class="filter-combo"></div>
         <div id="ms-priority" class="filter-combo"></div>
       </div>
@@ -4370,11 +4370,11 @@
         </div>
         <div class="stats-charts-row">
           <div class="stats-chart-card">
-            <h3>👥 <span data-i18n="chartAssignee">Tâches par assigné</span></h3>
+            <h3>👥 <span data-i18n="chartAssignee">Dossiers par assigné</span></h3>
             <div class="chart-container" id="chart-assignee"></div>
           </div>
           <div class="stats-chart-card">
-            <h3>📅 <span data-i18n="chartWeek">Tâches cette semaine</span></h3>
+            <h3>📅 <span data-i18n="chartWeek">Dossiers cette semaine</span></h3>
             <div class="chart-container" id="chart-week"></div>
           </div>
         </div>
@@ -4425,7 +4425,7 @@
           </div>
           <div class="stats-summary-item">
             <span class="stats-summary-value" id="stats-avg-time">0h</span>
-            <span class="stats-summary-label" data-i18n="avgTimePerTask">Temps moyen/tâche</span>
+            <span class="stats-summary-label" data-i18n="avgTimePerTask">Temps moyen/dossier</span>
           </div>
           <div class="stats-summary-item">
             <span class="stats-summary-value" id="stats-total-time">0h</span>
@@ -4445,8 +4445,8 @@
     <div class="tab-content" id="tab-templates">
       <div class="templates-header">
         <div class="section-title">
-          <h2 data-i18n="templatesTitle">Tâches Préformatées</h2>
-          <p data-i18n="templatesSubtitle">Gérez les modèles de tâches disponibles pour tous les utilisateurs</p>
+          <h2 data-i18n="templatesTitle">Dossiers préformatés</h2>
+          <p data-i18n="templatesSubtitle">Gérez les modèles de dossiers disponibles pour tous les utilisateurs</p>
         </div>
         <button class="btn-new-task" onclick="openNewTemplateModal()">+ <span data-i18n="newTemplate">Nouveau modèle</span></button>
       </div>
@@ -4521,7 +4521,7 @@
           <div class="settings-section-header">
             <div>
               <h3 data-i18n="categories">Catégories</h3>
-              <p data-i18n="categoriesSubtitle">Gérez les catégories de tâches</p>
+              <p data-i18n="categoriesSubtitle">Gérez les catégories de dossiers</p>
             </div>
             <button class="btn btn-primary btn-sm" onclick="openCategoriesModal()">+ <span data-i18n="addCategory">Ajouter</span></button>
           </div>
@@ -4533,7 +4533,7 @@
           <div class="settings-section-header">
             <div>
               <h3 data-i18n="tags">Tags</h3>
-              <p data-i18n="tagsSubtitle">Gérez les tags pour vos tâches</p>
+              <p data-i18n="tagsSubtitle">Gérez les tags pour vos dossiers</p>
             </div>
             <button class="btn btn-primary btn-sm" onclick="openTagsModal()">+ <span data-i18n="addTag">Ajouter</span></button>
           </div>
@@ -4568,7 +4568,7 @@
           <div class="settings-section-header">
             <div>
               <h3>📋 <span data-i18n="raciMode">Mode RACI</span></h3>
-              <p data-i18n="raciSubtitle">Activez la matrice RACI pour définir les rôles sur chaque tâche</p>
+              <p data-i18n="raciSubtitle">Activez la matrice RACI pour définir les rôles sur chaque dossier</p>
             </div>
           </div>
           <div class="settings-content">
@@ -4581,7 +4581,7 @@
           <div class="settings-section-header" style="display:flex;justify-content:space-between;align-items:center;">
             <div>
               <h3>⚡ <span data-i18n="automationTitle">Automatisations</span></h3>
-              <p data-i18n="automationSubtitle">Actions automatiques quand les tâches changent</p>
+              <p data-i18n="automationSubtitle">Actions automatiques quand les dossiers changent</p>
             </div>
             <button class="btn btn-primary btn-sm" onclick="openAddAutomationRuleModal()">+ <span data-i18n="addRule">Ajouter une règle</span></button>
           </div>
@@ -4610,7 +4610,7 @@
             <div id="notify-concerned-toggle"></div>
             <div style="background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:14px 16px;margin-top:14px;font-size:13px;line-height:1.6;color:#334155;">
               <div style="font-weight:800;color:#3730a3;margin-bottom:8px;">📧 Recevoir un e-mail à chaque notification (webhook Grist → n8n)</div>
-              <p style="margin-bottom:8px;">Le widget enregistre une ligne dans la table <strong>PM_Notifications</strong> pour chaque personne concernée par une tâche (création ou modification). Un <strong>webhook Grist</strong> posé sur cette table peut transformer chaque notification en <strong>e-mail</strong>, via <strong>n8n</strong> (gratuit / auto-hébergeable).</p>
+              <p style="margin-bottom:8px;">Le widget enregistre une ligne dans la table <strong>PM_Notifications</strong> pour chaque personne concernée par un dossier (création ou modification). Un <strong>webhook Grist</strong> posé sur cette table peut transformer chaque notification en <strong>e-mail</strong>, via <strong>n8n</strong> (gratuit / auto-hébergeable).</p>
               <div style="margin-bottom:10px;padding:8px 12px;background:#dcfce7;border:1px solid #86efac;border-radius:8px;">⬇️ <strong>Le plus simple :</strong> téléchargez un workflow prêt à l'emploi et importez-le dans n8n (<em>Menu → Import from File</em>), selon votre messagerie :
                 <div style="margin-top:6px;display:flex;gap:14px;flex-wrap:wrap;">
                   <a href="n8n-grist-pm-email-gmail.json" download style="font-weight:700;color:#15803d;">📧 Gmail</a>
@@ -4632,7 +4632,7 @@
                     <li>Colonnes (optionnel) : <em>User_Email, Message, Type, Task_Id</em></li>
                   </ul>
                 </li>
-                <li><strong>Teste</strong> : crée ou modifie une tâche concernant un utilisateur → une ligne PM_Notifications est créée → Grist appelle n8n → l'e-mail part. ✅</li>
+                <li><strong>Teste</strong> : crée ou modifie un dossier concernant un utilisateur → une ligne PM_Notifications est créée → Grist appelle n8n → l'e-mail part. ✅</li>
               </ol>
               <p style="font-size:12px;color:#64748b;margin-top:8px;">ℹ️ Les webhooks Grist nécessitent un plan/instance qui les autorise (sur Grist auto-hébergé : variable <code>GRIST_ALLOWED_WEBHOOK_DOMAINS</code>). Le widget ne peut pas envoyer d'e-mail directement (bac à sable navigateur) — c'est pour cela qu'on passe par un webhook.</p>
             </div>
@@ -4736,7 +4736,7 @@
             <option value="status_change" data-i18n="triggerStatusChange">Changement de statut</option>
             <option value="priority_change" data-i18n="triggerPriorityChange">Changement de priorité</option>
             <option value="assignment_change" data-i18n="triggerAssignmentChange">Changement d'assignation</option>
-            <option value="overdue" data-i18n="triggerOverdue">Tâche en retard</option>
+            <option value="overdue" data-i18n="triggerOverdue">Dossier en retard</option>
             <option value="approaching_deadline" data-i18n="triggerApproachingDeadline">Échéance proche (3j)</option>
           </select>
         </div>
@@ -4765,7 +4765,7 @@
         </div>
         <div class="form-group" style="margin-bottom:14px;">
           <label data-i18n="messageTemplate">Message</label>
-          <input type="text" id="auto-msg-fr" placeholder="FR: La tâche &quot;{title}&quot; a changé" style="width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:6px;">
+          <input type="text" id="auto-msg-fr" placeholder="FR: Le dossier &quot;{title}&quot; a changé" style="width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:6px;">
           <input type="text" id="auto-msg-en" placeholder="EN: Task &quot;{title}&quot; changed" style="width:100%;padding:8px;border:1px solid #e2e8f0;border-radius:8px;">
           <div style="font-size:10px;color:#94a3b8;margin-top:4px;">{title} {status} {priority} {assignee}</div>
         </div>
