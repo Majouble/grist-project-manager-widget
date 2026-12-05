@@ -343,11 +343,14 @@ var i18n = {
     alertWaiting: 'en attente depuis',
     alertValidation: 'en validation depuis',
     alertNoDueDate: 'commande sans échéance',
-    alertUrgentPoint: 'point urgent ouvert depuis',
+    alertUrgentPoint: 'point urgent à évoquer depuis',
+    alertNoFollowUp: 'à évoquer, resté sans suite après {n} séance(s)',
+    pilotageEscalated: 'Remontés en attente',
+    pilotageNoEscalated: 'Aucun point remonté en attente.',
     alertSnooze: 'Mettre en veille',
     alertSnoozed: 'Alerte mise en veille 7 jours',
     alertSnoozedCount: 'en veille',
-    pilotagePoints: 'Points en attente de décision',
+    pilotagePoints: 'À évoquer',
     pilotagePointsCount: 'point(s)',
     pilotageUrgent: 'urgent(s)',
     pilotageNoPoint: 'Aucun point en attente.',
@@ -980,11 +983,14 @@ var i18n = {
     alertWaiting: 'waiting for',
     alertValidation: 'awaiting validation for',
     alertNoDueDate: 'request without due date',
-    alertUrgentPoint: 'urgent point open for',
+    alertUrgentPoint: 'urgent point to raise for',
+    alertNoFollowUp: 'to raise, no follow-up after {n} meeting(s)',
+    pilotageEscalated: 'Escalated, pending',
+    pilotageNoEscalated: 'No escalated point pending.',
     alertSnooze: 'Snooze',
     alertSnoozed: 'Alert snoozed for 7 days',
     alertSnoozedCount: 'snoozed',
-    pilotagePoints: 'Points awaiting a decision',
+    pilotagePoints: 'To raise',
     pilotagePointsCount: 'point(s)',
     pilotageUrgent: 'urgent',
     pilotageNoPoint: 'No pending point.',
@@ -4830,7 +4836,7 @@ async function generateMeetingsNow() {
 // =============================================================================
 
 var DEFAULT_PILOTAGE = {
-  rules: { C1: true, C2: true, C3: false, C4: true, C5: false, C6: false, C7: false, C8: false, C9: false, C10: false, C11: false },
+  rules: { C1: true, C2: true, C3: false, C4: true, C5: false, C6: false, C7: false, C8: false, C9: false, C10: false, C11: false, C12: true },
   thresholds: { attente: 21, validation: 7, urgent: 7 },
   chargeMode: 'count',          // count | hours
   suiviTag: 'Suivi SD',
@@ -4848,14 +4854,15 @@ var PILOTAGE_RULES = {
   C1:  { fr: 'Marqué « suivi SD »',                 en: 'Manually flagged' },
   C2:  { fr: 'Commande transmise par le SD',        en: 'Request sent by the deputy director' },
   C3:  { fr: 'Toute commande',                      en: 'Any request' },
-  C4:  { fr: 'Point en attente de décision',        en: 'Point awaiting a decision' },
+  C4:  { fr: 'Point à évoquer en bilatérale SD, ou remonté en attente', en: 'Point to raise at the deputy director 1:1, or escalated' },
   C5:  { fr: 'En validation sous-dir',              en: 'Awaiting my validation' },
   C6:  { fr: 'Échéance dans les 7 jours',           en: 'Due within 7 days' },
   C7:  { fr: 'En retard',                           en: 'Late' },
   C8:  { fr: 'Transverse à plusieurs bureaux',      en: 'Cross-bureau' },
   C9:  { fr: 'Sensible',                            en: 'Sensitive' },
   C10: { fr: 'En attente depuis plus de 21 jours',  en: 'Waiting for over 21 days' },
-  C11: { fr: 'Jalon dans les 30 jours',             en: 'Milestone within 30 days' }
+  C11: { fr: 'Jalon dans les 30 jours',             en: 'Milestone within 30 days' },
+  C12: { fr: 'Action issue d\'une séance, en retard', en: 'Overdue action from a meeting' }
 };
 
 function ruleLabelPilotage(code) {
@@ -4889,7 +4896,8 @@ function matchedRules(tk) {
   if (r.C2 && taskIsCommande(tk) && String(tk.Origine || '').indexOf('sd') !== -1) out.push('C2');
   if (r.C2 && taskIsCommande(tk) && !tk.Origine) out.push('C2'); // origine non saisie : commande suivie par défaut
   if (r.C3 && taskIsCommande(tk)) out.push('C3');
-  if (r.C4 && openPointsOfTask(tk.id).some(function(p) { return p.Destinataire !== 'bureau'; })) out.push('C4');
+  // Lot D : point à évoquer en bilatérale SD (ou plus haut), ou point remonté en attente
+  if (r.C4 && (toEvokePointsOfTask(tk.id).some(function(p) { return pointTargetInstance(p) !== 'bureau'; }) || escalatedPendingOfTask(tk.id).length)) out.push('C4');
   if (r.C5 && tk.Status === 'valid_sd') out.push('C5');
   if (r.C6 && tk.Due_Date && Number(tk.Due_Date) <= todayStart() + 7 * 86400 && Number(tk.Due_Date) >= todayStart()) out.push('C6');
   if (r.C7 && taskIsLate(tk)) out.push('C7');
@@ -4897,6 +4905,10 @@ function matchedRules(tk) {
   if (r.C9 && taskHasTag(tk, 'Sensible')) out.push('C9');
   if (r.C10 && tk.Status === 'attente' && statusAgeDays(tk) !== null && statusAgeDays(tk) >= Number(pilotage.thresholds.attente)) out.push('C10');
   if (r.C11 && hasNearMilestone(tk)) out.push('C11');
+  if (r.C12 && lateActionsOfTask(tk.id).some(function(st) {
+    var p = st.Point_Id ? pmPoints.find(function(x) { return Number(x.id) === Number(st.Point_Id); }) : null;
+    return p && MEETING_TYPES[pointOrigin(p)];
+  })) out.push('C12');
   return out.filter(function(v, i, a) { return a.indexOf(v) === i; });
 }
 
@@ -5082,8 +5094,8 @@ function pilotageAlerts() {
     if (taskIsCommande(tk) && !tk.Due_Date)
       out.push({ key: 'nodue-' + tk.id, sev: 'grey', label: tk.Title, detail: tk.Group_Name + ' · ' + t('alertNoDueDate'), taskId: tk.id });
   });
-  pmPoints.filter(function(p) { return p.Statut !== 'traite'; }).forEach(function(p) {
-    if (p.Nb_Reports) out.push({ key: 'post-' + p.id, sev: 'amber', label: p.Intitule, detail: p.Bureau + ' · ' + t('pointPostponed') + ' ×' + p.Nb_Reports, taskId: p.Task_Id });
+  pmPoints.filter(pointIsToEvoke).forEach(function(p) {
+    if (p.Nb_Reports) out.push({ key: 'post-' + p.id, sev: 'amber', label: p.Intitule, detail: p.Bureau + ' · ' + t('alertNoFollowUp').replace('{n}', p.Nb_Reports), taskId: p.Task_Id });
     var ageP = p.Cree_Le ? Math.floor((Date.now() / 1000 - Number(p.Cree_Le)) / 86400) : null;
     if (p.Importance === 'urgent' && ageP !== null && ageP >= Number(th.urgent))
       out.push({ key: 'urg-' + p.id, sev: 'red', label: p.Intitule, detail: p.Bureau + ' · ' + t('alertUrgentPoint') + ' ' + ageP + ' ' + t('meetingDays'), taskId: p.Task_Id });
@@ -5277,11 +5289,20 @@ function renderAlertsPanel() {
   return h;
 }
 
+// Lot D : « À évoquer » groupé par séance à venir (niveaux SD et chef de
+// service), puis les points remontés en attente.
+function pointNextMeeting(p) {
+  var m = meetingById(p.Meeting_Id);
+  if (m && m.Statut !== 'cloturee' && !isMeetingPast(m)) return m;
+  var tk = taskById(p.Task_Id);
+  return upcomingMeetingsFor(pointTargetInstance(p), tk ? tk.Group_Name : p.Bureau)[0] || null;
+}
 function renderPilotagePoints() {
-  var mine = pmPoints.filter(function(p) { return p.Statut !== 'traite' && p.Destinataire !== 'bureau'; });
+  var mine = pmPoints.filter(function(p) { return pointIsToEvoke(p) && pointTargetInstance(p) !== 'bureau'; });
   var groups = {};
   mine.forEach(function(p) {
-    var key = p.Meeting_Id ? String(p.Meeting_Id) : 'none';
+    var m = pointNextMeeting(p);
+    var key = m ? String(m.id) : 'none';
     (groups[key] = groups[key] || []).push(p);
   });
   var keys = Object.keys(groups).sort(function(a, b) {
@@ -5291,10 +5312,10 @@ function renderPilotagePoints() {
     return Number(ma ? ma.Date : 0) - Number(mb ? mb.Date : 0);
   });
 
-  var h = '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('pilotagePoints') + '</div>';
+  var h = '<div class="points-group"><div class="points-group-head"><div class="points-group-title">📌 ' + t('pilotagePoints') + '</div>';
   h += '<div class="points-group-sub">' + mine.length + '</div></div>';
   if (!keys.length) {
-    h += '<div class="points-empty" style="border:0;padding:16px;">' + t('pilotageNoPoint') + '</div>';
+    h += '<div class="points-empty" style="border:0;padding:16px;">' + t('pilToEvokeNone') + '</div>';
   } else {
     keys.forEach(function(k) {
       var m = k === 'none' ? null : meetingById(k);
@@ -5306,6 +5327,21 @@ function renderPilotagePoints() {
       h += '</div>';
     });
   }
+  h += '</div>';
+
+  var ups = pmPoints.filter(pointEscalationPending).sort(function(a, b) { return Number(pointDate(a) || 0) - Number(pointDate(b) || 0); });
+  h += '<div class="points-group"><div class="points-group-head"><div class="points-group-title">⬆ ' + t('pilotageEscalated') + '</div>';
+  h += '<div class="points-group-sub">' + ups.length + '</div></div>';
+  if (!ups.length) h += '<div class="points-empty" style="border:0;padding:16px;">' + t('pilotageNoEscalated') + '</div>';
+  ups.forEach(function(p) {
+    var tk = taskById(p.Task_Id);
+    var tg = pointEscalationTarget(p);
+    h += '<div class="point-row" style="grid-template-columns:minmax(0,1fr) 150px;">';
+    h += '<div class="point-row-main"><div class="point-label">' + sanitize(p.Intitule) + '</div>';
+    h += '<div class="point-ctx">' + (tk ? sanitize(tk.Title) + ' · ' : '') + sanitize(p.Bureau || '--') + ' · ' + sanitize(originShort(pointOrigin(p))) + ' ' + formatMeetingDate(pointDate(p)) + (tg ? ' → ' + sanitize(instanceLabel(tg)) : '') + '</div></div>';
+    h += '<div class="point-row-actions">' + (tk ? '<button class="btn btn-secondary btn-sm" onclick="openEditTaskModal(' + tk.id + ')">' + t('meetingOpenTask') + '</button>' : '') + '</div>';
+    h += '</div>';
+  });
   h += '</div>';
   return h;
 }
