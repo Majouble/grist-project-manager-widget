@@ -444,6 +444,25 @@
     .point-seg { flex: 1; min-width: 90px; border: 1px solid #cbd5e1; background: #fff; border-radius: 8px;
       padding: 7px; font-size: 12px; cursor: pointer; color: #1e293b; }
     .point-seg.on { background: #e0e7ff; border-color: #6366f1; color: #3730a3; font-weight: 700; }
+    /* ---- Lot B : carte Pilotage, saisie des points, pastilles de suivi ---- */
+    .pil-sec { padding: 7px 10px 3px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #64748b; border-top: 1px solid #f1f5f9; }
+    .pil-card .point-card-head + .pil-sec { border-top: 0; }
+    .pil-item { padding: 6px 10px 8px; border-top: 1px solid #f8fafc; }
+    .pil-item:hover { background: #f8fafc; }
+    .pil-meta { font-size: 11px; color: #64748b; margin-bottom: 3px; }
+    .pil-meta.dest-sd { color: #3730a3; font-weight: 700; }
+    .pil-meta.dest-cs { color: #5b21b6; font-weight: 700; }
+    .pil-meta.dest-bureau { color: #166534; font-weight: 700; }
+    .pil-acted .point-label { font-weight: 500; }
+    .pil-up { color: #b45309; font-weight: 700; }
+    .point-pill.point-up { background: #ffedd5; color: #9a3412; }
+    .fiche-chip.up { background: #ffedd5; color: #9a3412; }
+    .point-hint { font-size: 11px; color: #94a3b8; margin: 2px 0 10px; }
+    .point-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin: 10px 0 2px; cursor: pointer; }
+    .point-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .st-origin { font-size: 10.5px; color: #6366f1; background: #eef2ff; border-radius: 5px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; }
+    body.dark-mode .pil-item:hover { background: #0f172a; }
+    body.dark-mode .pil-sec { border-color: #334155; }
     body.dark-mode .point-card { background: #1e293b; border-color: #4338ca; }
     body.dark-mode .point-card-head { background: #312e81; color: #e0e7ff; border-color: #4338ca; }
     body.dark-mode .point-body, body.dark-mode .point-done { background: transparent; color: #e2e8f0; }
@@ -4886,7 +4905,7 @@
     </div>
   </div>
 
-  <script src="widget.js?v=151-fiche-suivi"></script>
+  <script src="widget.js?v=152-points-fiche"></script>
   <footer style="position: fixed; bottom: 0; left: 0; right: 0; background: #f8fafc; border-top: 1px solid #e2e8f0; padding: 4px 12px; font-size: 0.7em; color: #94a3b8; display: flex; justify-content: space-between; z-index: 1000;">
     <span>© 2026 isaytoo</span>
     <a href="https://gristup.fr" target="_blank" style="color: #3b82f6; text-decoration: none;">gristup.fr</a>

@@ -74,6 +74,48 @@ var i18n = {
     fieldGroup: 'Bureau menant',
     fieldContributors: 'Concourants',
     fieldLivrable: 'Lien vers le livrable',
+    pilToEvoke: 'À évoquer',
+    pilToEvokeNone: 'Aucun point à évoquer.',
+    pilEscalated: 'Remontés, en attente',
+    pilFeed: 'Fil du dossier',
+    pilFeedNone: 'Aucun point acté pour l\'instant.',
+    pilFeedMore: 'Voir tout le fil',
+    pilFeedLess: 'Réduire le fil',
+    pointModeEvoke: '📌 À évoquer',
+    pointModeActed: '✓ Acté',
+    pointModeHint: 'À évoquer : préparé pour une prochaine séance. Acté : déjà dit ou décidé, en séance ou hors instance.',
+    pointText: 'Texte du point',
+    pointTextPlaceholder: 'Ce qu\'il faut évoquer, ou ce qui a été dit ou décidé',
+    pointInstance: 'Instance visée',
+    pointOrigin: 'Origine',
+    pointOriginHors: 'Hors instance (mail, échange)',
+    pointOriginHorsShort: 'Hors instance',
+    pointOriginUnknown: 'Origine non précisée',
+    pointDateLabel: 'Date',
+    pointSuite: 'Ce qui a été dit ou décidé',
+    pointEscalateSd: 'À remonter en bilatérale SD',
+    pointEscalateCs: 'À remonter au chef de service',
+    pilEscalateTo: 'à remonter vers',
+    pointEscalatedDone: 'remonté, traité',
+    pointCreateAction: 'Créer une action',
+    pointActionOwner: 'Porteur',
+    pointActionDue: 'Échéance',
+    pointActionLabel: 'Action',
+    pointLegacyContext: 'Contexte',
+    pointActedDeleteDenied: 'Seuls le sous-directeur et son adjoint peuvent supprimer un point acté.',
+    pointAddTitle: 'Ajouter un point',
+    pointEditTitle: 'Modifier le point',
+    cardToEvoke: 'à évoquer',
+    cardEscalated: 'Remonté, en attente',
+    cardLateActions: 'action(s) en retard',
+    filterSuivi: '— Suivi —',
+    suiviToEvoke: 'Points à évoquer',
+    suiviRecent: 'Point depuis moins de 15 jours',
+    suiviEscalated: 'Remontés en attente',
+    suiviLateActions: 'Actions en retard',
+    actionFromPoint: 'Action issue d\'un point',
+    ficheLastPoint: 'Dernier point',
+    ficheEscalatedPending: 'remonté(s) en attente',
     livrablePlaceholder: '\\\\serveur\\partage\\… ou https://…',
     livrableOpen: 'Ouvrir le lien',
     livrableCopy: 'Copier le chemin',
@@ -605,6 +647,48 @@ var i18n = {
     fieldGroup: 'Lead bureau',
     fieldContributors: 'Contributing bureaus',
     fieldLivrable: 'Deliverable link',
+    pilToEvoke: 'To raise',
+    pilToEvokeNone: 'Nothing to raise.',
+    pilEscalated: 'Escalated, pending',
+    pilFeed: 'File history',
+    pilFeedNone: 'No recorded point yet.',
+    pilFeedMore: 'Show full history',
+    pilFeedLess: 'Collapse history',
+    pointModeEvoke: '📌 To raise',
+    pointModeActed: '✓ Recorded',
+    pointModeHint: 'To raise: prepared for an upcoming meeting. Recorded: already said or decided, in a meeting or outside one.',
+    pointText: 'Point',
+    pointTextPlaceholder: 'What to raise, or what was said or decided',
+    pointInstance: 'Target meeting',
+    pointOrigin: 'Origin',
+    pointOriginHors: 'Outside meetings (mail, talk)',
+    pointOriginHorsShort: 'Outside meetings',
+    pointOriginUnknown: 'Unknown origin',
+    pointDateLabel: 'Date',
+    pointSuite: 'What was said or decided',
+    pointEscalateSd: 'Escalate to the deputy director 1:1',
+    pointEscalateCs: 'Escalate to the service head',
+    pilEscalateTo: 'to escalate to',
+    pointEscalatedDone: 'escalated, handled',
+    pointCreateAction: 'Create an action',
+    pointActionOwner: 'Owner',
+    pointActionDue: 'Due date',
+    pointActionLabel: 'Action',
+    pointLegacyContext: 'Context',
+    pointActedDeleteDenied: 'Only the deputy director and deputy can delete a recorded point.',
+    pointAddTitle: 'Add a point',
+    pointEditTitle: 'Edit point',
+    cardToEvoke: 'to raise',
+    cardEscalated: 'Escalated, pending',
+    cardLateActions: 'overdue action(s)',
+    filterSuivi: '— Follow-up —',
+    suiviToEvoke: 'Points to raise',
+    suiviRecent: 'Point in the last 15 days',
+    suiviEscalated: 'Escalated, pending',
+    suiviLateActions: 'Overdue actions',
+    actionFromPoint: 'Action from a point',
+    ficheLastPoint: 'Last point',
+    ficheEscalatedPending: 'escalated, pending',
     livrablePlaceholder: '\\\\server\\share\\… or https://…',
     livrableOpen: 'Open link',
     livrableCopy: 'Copy path',
@@ -1123,6 +1207,7 @@ var currentFilterCategory = null;
 var currentFilterBureau = null;   // lot 1 : filtre bureau pilote
 var includeContrib = false;       // lot 1 : inclure les tâches où ce bureau contribue
 var currentFilterTag = null;
+var currentFilterSuivi = null;   // lot B : à évoquer, récent, remonté, actions en retard
 var mineOnly = false; // "Mes projets" : projets créés par moi OU où je suis assigné
 var activeTimers = {}; // taskId -> startTime (for running timers)
 var kanbanGroupBy = 'status'; // 'status' | 'priority' | 'project'
@@ -2537,10 +2622,27 @@ async function ensureTables() {
           { id: 'Reunion_Initiale', type: 'Int' },
           { id: 'Nb_Reports', type: 'Int' },
           { id: 'Cree_Par', type: 'Text' },
-          { id: 'Cree_Le', type: 'Date' }
+          { id: 'Cree_Le', type: 'Date' },
+          { id: 'Origine', type: 'Text' },
+          { id: 'Date_Point', type: 'Date' },
+          { id: 'A_Remonter', type: 'Bool' },
+          { id: 'Action_Id', type: 'Int' }
         ]]
       ]);
       console.log('[GristPM] PM_Points créée');
+    }
+    // Migration lot B : origine, date et remontée des points ; lien action -> point
+    try {
+      var ptColsB = Object.keys(await grist.docApi.fetchTable('PM_Points'));
+      var migB = [];
+      [['Origine', 'Text'], ['Date_Point', 'Date'], ['A_Remonter', 'Bool'], ['Action_Id', 'Int']].forEach(function(c) {
+        if (ptColsB.indexOf(c[0]) === -1) migB.push(['AddColumn', 'PM_Points', c[0], { type: c[1] }]);
+      });
+      var stColsB = Object.keys(await grist.docApi.fetchTable(SUBTASKS_TABLE));
+      if (stColsB.indexOf('Point_Id') === -1) migB.push(['AddColumn', SUBTASKS_TABLE, 'Point_Id', { type: 'Int' }]);
+      if (migB.length) { await grist.docApi.applyUserActions(migB); console.log('[GristPM] Colonnes lot B ajoutées'); }
+    } catch (e) {
+      console.log('[GristPM] Migration lot B ignorée :', e.message);
     }
 
     // Create PM_Settings table for widget preferences (shared across users)
@@ -2849,6 +2951,7 @@ async function loadAllData() {
   try {
     var subtaskData = _fetch(SUBTASKS_TABLE);
     subtasks = [];
+    hasSubtaskPointCol = !!(subtaskData && subtaskData.Point_Id);
     if (subtaskData && subtaskData.id) {
       for (var i = 0; i < subtaskData.id.length; i++) {
         subtasks.push({
@@ -2867,7 +2970,8 @@ async function loadAllData() {
           Estimated_Hours: subtaskData.Estimated_Hours ? subtaskData.Estimated_Hours[i] : null,
           Recurrence: subtaskData.Recurrence ? subtaskData.Recurrence[i] : 'none',
           Type: subtaskData.Type ? subtaskData.Type[i] : 'subtask',
-          Created_At: subtaskData.Created_At ? subtaskData.Created_At[i] : null
+          Created_At: subtaskData.Created_At ? subtaskData.Created_At[i] : null,
+          Point_Id: subtaskData.Point_Id ? (subtaskData.Point_Id[i] || null) : null
         });
       }
     }
@@ -3184,6 +3288,15 @@ function renderProjectSelector() {
   var tagOptions = tags.map(function(tag) { return { value: tag.Name, label: tag.Name }; });
   html += buildFilterCombo('tag', '— Tag —', tagOptions, currentFilterTag, filterByTag);
 
+  // Filtre Suivi (lot B)
+  var suiviOptions = [
+    { value: 'a_evoquer', label: '📌 ' + t('suiviToEvoke') },
+    { value: 'recent', label: '🗣 ' + t('suiviRecent') },
+    { value: 'remonte', label: '⬆ ' + t('suiviEscalated') },
+    { value: 'actions_retard', label: '⏰ ' + t('suiviLateActions') }
+  ];
+  html += buildFilterCombo('suivi', t('filterSuivi'), suiviOptions, currentFilterSuivi, filterBySuivi);
+
   // Filtre Projet — combobox moderne avec recherche intégrée
   var selProj = currentProjectId ? projects.find(function(p) { return p.id === currentProjectId; }) : null;
   var btnLabel = selProj ? sanitize(selProj.Name) : (currentLang === 'fr' ? 'Tous les projets' : 'All projects');
@@ -3234,7 +3347,7 @@ function renderProjectSelector() {
     html += '<button class="btn-icon" onclick="toggleMyProjects()" title="' + (currentLang === 'fr' ? 'Mes projets : créés par moi ou qui me sont assignés' : 'My projects: created by or assigned to me') + '" style="width:auto;padding:0 12px;font-size:12px;font-weight:600;' + (mineOnly ? 'background:#6366f1;color:#fff;border-color:#6366f1;' : '') + '">👤 ' + (currentLang === 'fr' ? 'Mes projets' : 'My projects') + '</button>';
   }
 
-  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentProjectId || mineOnly) {
+  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentFilterSuivi || currentProjectId || mineOnly) {
     html += '<button class="btn-icon" onclick="resetFilters()" title="' + (currentLang === 'fr' ? 'Réinitialiser les filtres' : 'Reset filters') + '" style="color:#ef4444;">✕</button>';
   }
 
@@ -3249,7 +3362,7 @@ function renderProjectSelector() {
     var appEl = document.querySelector('.app-container') || document.body;
     appEl.insertBefore(banner, appEl.firstChild);
   }
-  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentProjectId || mineOnly) {
+  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentFilterSuivi || currentProjectId || mineOnly) {
     var proj2 = currentProjectId ? projects.find(function(p) { return p.id === currentProjectId; }) : null;
     var c2 = (proj2 && proj2.Color) ? proj2.Color : '#6366f1';
     var bits = [];
@@ -3263,6 +3376,7 @@ function renderProjectSelector() {
     if (currentFilterBureau) bits.push('👥 ' + sanitize(currentFilterBureau) + (includeContrib ? ' + contributions' : ''));
     if (currentFilterCategory) bits.push('📁 ' + sanitize(currentFilterCategory));
     if (currentFilterTag) bits.push('🏷️ ' + sanitize(currentFilterTag));
+    if (currentFilterSuivi) bits.push('🧭 ' + sanitize(suiviFilterLabel(currentFilterSuivi)));
     if (proj2) bits.push('🎯 ' + sanitize(proj2.Name));
     banner.innerHTML = (currentLang === 'fr' ? 'Filtres actifs : ' : 'Active filters: ') + '<strong>' + bits.join(' › ') + '</strong> — <a href="#" onclick="resetFilters();return false;" style="color:inherit;text-decoration:underline;">' + (currentLang === 'fr' ? 'Tout effacer' : 'Clear all') + '</a>';
     banner.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 16px;background:' + c2 + '15;border-bottom:2px solid' + c2 + ';color:' + c2 + ';font-size:12px;font-weight:600;';
@@ -3567,7 +3681,7 @@ function persistFilters() {
   try {
     localStorage.setItem(filtersStorageKey(), JSON.stringify({
       role: currentFilterRole, assignee: currentFilterAssignee,
-      category: currentFilterCategory, tag: currentFilterTag, mineOnly: mineOnly,
+      category: currentFilterCategory, tag: currentFilterTag, suivi: currentFilterSuivi, mineOnly: mineOnly,
       bureau: currentFilterBureau, contrib: includeContrib
     }));
   } catch (e) {}
@@ -3610,6 +3724,7 @@ function restoreFilters() {
     currentFilterAssignee = s.assignee || null;
     currentFilterCategory = s.category || null;
     currentFilterTag = s.tag || null;
+    currentFilterSuivi = SUIVI_FILTERS.indexOf(s.suivi) !== -1 ? s.suivi : null;
     mineOnly = !!s.mineOnly;
     currentFilterBureau = s.bureau || null;
     includeContrib = !!s.contrib;
@@ -3890,6 +4005,7 @@ function loadPointsAndMeetingsFrom(md, pd) {
     }
   }
   pmPoints = [];
+  hasPointColsB = !!(pd && pd.Origine && pd.Date_Point && pd.A_Remonter && pd.Action_Id);
   if (pd && pd.id) {
     for (var j = 0; j < pd.id.length; j++) {
       pmPoints.push({
@@ -3908,7 +4024,11 @@ function loadPointsAndMeetingsFrom(md, pd) {
         Reunion_Initiale: pd.Reunion_Initiale ? pd.Reunion_Initiale[j] : null,
         Nb_Reports: pd.Nb_Reports ? (Number(pd.Nb_Reports[j]) || 0) : 0,
         Cree_Par: pd.Cree_Par ? (pd.Cree_Par[j] || '') : '',
-        Cree_Le: pd.Cree_Le ? pd.Cree_Le[j] : null
+        Cree_Le: pd.Cree_Le ? pd.Cree_Le[j] : null,
+        Origine: pd.Origine ? (pd.Origine[j] || '') : '',
+        Date_Point: pd.Date_Point ? (pd.Date_Point[j] || null) : null,
+        A_Remonter: pd.A_Remonter ? !!pd.A_Remonter[j] : false,
+        Action_Id: pd.Action_Id ? (pd.Action_Id[j] || null) : null
       });
     }
   }
@@ -3925,21 +4045,127 @@ async function loadPointsAndMeetings() {
   } catch (e) { pmMeetings = []; pmPoints = []; }
 }
 
-// --- Création d'un point ----------------------------------------------------
+// =============================================================================
+// LOT B : POINTS DANS LA FICHE
+// Un point est « à évoquer » (préparé pour une instance) ou « acté » (dit ou
+// décidé, en séance ou hors instance). Il n'a pas de type. C'est le point qui
+// remonte, pas le dossier. Lecture tolérante des points existants :
+//   ouvert, reporte -> à évoquer, à l'instance de Destinataire
+//   remonte_cs      -> à évoquer avec le chef de service, marqué remonté
+//   traite          -> acté, à la date Decide_Le ; origine déduite de Meeting_Id
+// =============================================================================
+var hasPointColsB = false;        // colonnes Origine, Date_Point, A_Remonter, Action_Id
+var hasSubtaskPointCol = false;   // colonne PM_Subtasks.Point_Id
+var ORIGIN_HORS_INSTANCE = 'hors_instance';
+// Remontée possible depuis une bilatérale de bureau (vers la bilatérale SD)
+// ou depuis la bilatérale SD (vers le chef de service)
+var ESCALATE_TO = { reunion_bureau: 'sd', bilat_bureau: 'sd', bilat_sd: 'cs' };
+var INSTANCE_LABELS = {
+  bureau: { fr: 'Bilatérale de bureau', en: 'Bureau meeting' },
+  sd:     { fr: 'Bilatérale SD',        en: 'Deputy director 1:1' },
+  cs:     { fr: 'Chef de service',      en: 'Service head' }
+};
+var ORIGIN_SHORT = {
+  reunion_bureau:  { fr: 'Bureau',       en: 'Bureau' },
+  bilat_bureau:    { fr: 'Bureau',       en: 'Bureau' },
+  bilat_sd:        { fr: 'Bilat. SD',    en: 'DD 1:1' },
+  reunion_sd:      { fr: 'Réu. SD',      en: 'Sub-dir.' },
+  bilat_cs:        { fr: 'CS',           en: 'Service head' },
+  reunion_service: { fr: 'Réu. service', en: 'Service' }
+};
+
+function instanceLabel(dest) {
+  var l = INSTANCE_LABELS[dest];
+  return l ? (currentLang === 'fr' ? l.fr : l.en) : (dest || '');
+}
+function originLabel(origin) {
+  if (origin === ORIGIN_HORS_INSTANCE) return t('pointOriginHorsShort');
+  if (!origin) return t('pointOriginUnknown');
+  return meetingTypeLabel(origin);
+}
+function originShort(origin) {
+  if (origin === ORIGIN_HORS_INSTANCE) return t('pointOriginHorsShort');
+  var o = ORIGIN_SHORT[origin];
+  return o ? (currentLang === 'fr' ? o.fr : o.en) : t('pointOriginUnknown');
+}
+function originLevel(origin) { var mt = MEETING_TYPES[origin]; return mt ? mt.dest : null; }
+
+function pointIsActed(p) { return p.Statut === 'traite'; }
+function pointIsToEvoke(p) { return !pointIsActed(p); }
+function pointTargetInstance(p) { return p.Statut === 'remonte_cs' ? 'cs' : (p.Destinataire || 'sd'); }
+function pointOrigin(p) {
+  if (p.Origine) return p.Origine;
+  var m = meetingById(p.Meeting_Id);
+  return m ? m.Type : '';
+}
+function pointDate(p) {
+  if (pointIsActed(p)) return p.Date_Point || p.Decide_Le || p.Cree_Le || null;
+  return p.Cree_Le || null;
+}
+function pointIsEscalated(p) { return !!p.A_Remonter || p.Statut === 'remonte_cs'; }
+function pointEscalationTarget(p) { return p.Statut === 'remonte_cs' ? 'cs' : (ESCALATE_TO[pointOrigin(p)] || null); }
+
+// Un point remonté reste en attente tant qu'aucun point acté de l'échelon visé
+// n'existe sur le même dossier à une date égale ou postérieure.
+function pointEscalationPending(p) {
+  if (!pointIsActed(p) || !p.A_Remonter) return false;
+  var target = pointEscalationTarget(p);
+  if (!target) return false;
+  var d = dayStart(pointDate(p) || 0);
+  return !pointsOfTask(p.Task_Id).some(function(q) {
+    return q.id !== p.id && pointIsActed(q) && originLevel(pointOrigin(q)) === target && dayStart(pointDate(q) || 0) >= d;
+  });
+}
+function toEvokePointsOfTask(taskId) { return pointsOfTask(taskId).filter(pointIsToEvoke); }
+function escalatedPendingOfTask(taskId) { return pointsOfTask(taskId).filter(pointEscalationPending); }
+function actedPointsOfTask(taskId) {
+  return pointsOfTask(taskId).filter(pointIsActed)
+    .sort(function(a, b) { return Number(pointDate(b) || 0) - Number(pointDate(a) || 0) || b.id - a.id; });
+}
+function lastActedPoint(taskId) { return actedPointsOfTask(taskId)[0] || null; }
+function lateActionsOfTask(taskId) {
+  var today = todayStart();
+  return getTaskSubtasks(taskId).filter(function(st) { return !st.Completed && st.Due_Date && Number(st.Due_Date) < today; });
+}
+// Réunion d'un type donné, tenue le jour donné (pour rattacher un point acté)
+function findMeetingOn(type, bureau, sec) {
+  var mt = MEETING_TYPES[type];
+  if (!mt || !sec) return null;
+  var d = dayStart(sec);
+  return pmMeetings.find(function(m) {
+    if (m.Type !== type || dayStart(m.Date || 0) !== d) return false;
+    return !mt.needsBureau || !bureau || String(m.Bureau || '') === String(bureau);
+  }) || null;
+}
+// Supprimer un point acté : sous-directeur et adjoint (rôle admin) ou propriétaire
+function canDeleteActedPoint() { return canSeePilotage(); }
+// Origines proposées pour un point acté : hors instance, puis les instances actives
+function pointOriginChoices() {
+  var types = ['reunion_bureau', 'bilat_sd', 'bilat_cs', 'reunion_sd', 'reunion_service'];
+  var rec = (meetingRecurrence && meetingRecurrence.types) || {};
+  if (rec.bilat_bureau && rec.bilat_bureau.enabled) types.splice(1, 0, 'bilat_bureau');
+  return [ORIGIN_HORS_INSTANCE].concat(types);
+}
+function isoDay(sec) { return sec ? new Date(Number(sec) * 1000).toISOString().split('T')[0] : ''; }
+
+// --- Saisie d'un point ------------------------------------------------------
 var pointDraft = null;
 
-function openPointModal(taskId) {
+function openPointModal(taskId, mode) {
   var task = tasks.find(function(t) { return t.id === taskId; });
   if (!task) return;
   pointDraft = {
-    pointId: null,
-    taskId: taskId,
-    type: 'arbitrage',
+    pointId: null, taskId: taskId,
+    mode: mode === 'acte' ? 'acte' : 'evoquer',
+    wasActed: false,
+    type: 'point',
     importance: 'moyen',
-    dest: 'sd',
-    meetingId: null,
-    intitule: '',
-    contexte: ''
+    dest: 'sd', meetingId: null,
+    intitule: '', contexte: '', suite: '',
+    origin: ORIGIN_HORS_INSTANCE, date: isoDay(todayStart()),
+    remonter: false,
+    createAction: false, actionOwner: '', actionDue: '', actionId: null,
+    auteur: currentUserEmail || ''
   };
   var firstMeeting = upcomingMeetingsFor('sd', task.Group_Name)[0];
   pointDraft.meetingId = firstMeeting ? firstMeeting.id : null;
@@ -3950,104 +4176,161 @@ function openPointModal(taskId) {
 function editPoint(pointId) {
   var p = pmPoints.find(function(x) { return x.id === Number(pointId); });
   if (!p) return;
+  var acted = pointIsActed(p);
   pointDraft = {
-    pointId: p.id,
-    taskId: Number(p.Task_Id),
+    pointId: p.id, taskId: Number(p.Task_Id),
+    mode: acted ? 'acte' : 'evoquer',
+    wasActed: acted,
     type: p.Type,
     importance: p.Importance,
-    dest: p.Destinataire,
+    dest: pointTargetInstance(p),
     meetingId: p.Meeting_Id || null,
-    intitule: p.Intitule || '',
-    contexte: p.Contexte || ''
+    intitule: p.Intitule || '', contexte: p.Contexte || '', suite: p.Suite_Donnee || '',
+    origin: pointOrigin(p) || ORIGIN_HORS_INSTANCE,
+    date: isoDay(pointDate(p) || todayStart()),
+    remonter: !!p.A_Remonter,
+    createAction: false, actionOwner: '', actionDue: '', actionId: p.Action_Id || null,
+    auteur: p.Cree_Par || ''
   };
   drawPointModal();
 }
 
 async function deletePoint(pointId) {
+  var p = pmPoints.find(function(x) { return x.id === Number(pointId); });
+  if (p && pointIsActed(p) && !canDeleteActedPoint()) { showToast(t('pointActedDeleteDenied'), 'error'); return; }
   if (!confirm(t('pointDeleteConfirm'))) return;
   try {
     await grist.docApi.applyUserActions([['RemoveRecord', POINTS_TABLE, Number(pointId)]]);
+    var taskId = p ? Number(p.Task_Id) : null;
     closePointModal(null, true);
     await loadPointsAndMeetings();
     showToast(t('pointDeleted'), 'success');
     refreshAllViews();
     if (typeof renderMeetingView === 'function') renderMeetingView();
     if (typeof renderPointsView === 'function') renderPointsView();
+    if (taskId && document.getElementById('task-detail-points')) refreshTaskPointsCard(taskId);
   } catch (e) { showToast('Error: ' + e.message, 'error'); }
 }
 
 function setPointDraft(key, value) {
   if (!pointDraft) return;
+  syncPointDraftFields();
   pointDraft[key] = value;
   if (key === 'dest') {
     var task = tasks.find(function(t) { return t.id === pointDraft.taskId; });
     var list = upcomingMeetingsFor(value, task ? task.Group_Name : '');
     pointDraft.meetingId = list.length ? list[0].id : null;
   }
-  drawPointModal();
+  if (key === 'origin' && !ESCALATE_TO[value]) pointDraft.remonter = false;
+  drawPointModal(true);
 }
 
 function syncPointDraftFields() {
-  var el = document.getElementById('point-intitule');
-  if (el) pointDraft.intitule = el.value;
-  var ctx = document.getElementById('point-contexte');
-  if (ctx) pointDraft.contexte = ctx.value;
-  var sel = document.getElementById('point-meeting');
-  if (sel) pointDraft.meetingId = sel.value ? parseInt(sel.value) : null;
+  if (!pointDraft) return;
+  var v = function(id) { var el = document.getElementById(id); return el ? el : null; };
+  var el;
+  if ((el = v('point-intitule'))) pointDraft.intitule = el.value;
+  if ((el = v('point-meeting'))) pointDraft.meetingId = el.value ? parseInt(el.value) : null;
+  if ((el = v('point-origin'))) pointDraft.origin = el.value;
+  if ((el = v('point-date'))) pointDraft.date = el.value;
+  if ((el = v('point-suite'))) pointDraft.suite = el.value;
+  if ((el = v('point-remonter'))) pointDraft.remonter = el.checked;
+  if ((el = v('point-create-action'))) pointDraft.createAction = el.checked;
+  if ((el = v('point-action-owner'))) pointDraft.actionOwner = el.value;
+  if ((el = v('point-action-due'))) pointDraft.actionDue = el.value;
 }
 
-function drawPointModal() {
+function drawPointModal(alreadySynced) {
   if (!pointDraft) return;
-  syncPointDraftFields();
-  var task = tasks.find(function(t) { return t.id === pointDraft.taskId; });
+  if (!alreadySynced) syncPointDraftFields();
+  var d = pointDraft;
+  var task = tasks.find(function(t) { return t.id === d.taskId; });
   if (!task) return;
-  var meetings = upcomingMeetingsFor(pointDraft.dest, task.Group_Name);
 
   var seg = function(field, value, label) {
-    var on = pointDraft[field] === value;
+    var on = d[field] === value;
     return '<button type="button" class="point-seg' + (on ? ' on' : '') + '" onclick="setPointDraft(\'' + field + '\',\'' + value + '\')">' + label + '</button>';
   };
 
   var html = '<div class="modal-overlay" onclick="closePointModal(event)">';
   html += '<div class="modal" style="max-width:560px;" onclick="event.stopPropagation()">';
-  html += '<div class="modal-header"><h3>⚖️ ' + (pointDraft.pointId ? t('pointEdit') : t('pointAdd')) + '</h3>';
+  html += '<div class="modal-header"><h3>🧭 ' + (d.pointId ? t('pointEditTitle') : t('pointAddTitle')) + '</h3>';
   html += '<button class="modal-close" onclick="closePointModal(null, true)">✕</button></div>';
   html += '<div class="modal-body">';
   html += '<p style="font-size:12px;color:#64748b;margin:0 0 12px;">' + sanitize(task.Title) + ' · ' + sanitize(task.Group_Name || '--') + '</p>';
 
-  html += '<label class="detail-block-label">' + t('pointType') + '</label><div class="point-seg-row">';
-  html += seg('type', 'arbitrage', t('pointArbitrage')) + seg('type', 'information', t('pointInformation')) + '</div>';
+  // À évoquer / Acté : choisi à la création ; un point acté le reste
+  if (!d.wasActed) {
+    html += '<div class="point-seg-row">' + seg('mode', 'evoquer', t('pointModeEvoke')) + seg('mode', 'acte', t('pointModeActed')) + '</div>';
+    html += '<p class="point-hint">' + t('pointModeHint') + '</p>';
+  }
+
+  html += '<label class="detail-block-label" for="point-intitule">' + t('pointText') + ' *</label>';
+  html += '<textarea id="point-intitule" class="form-control" rows="3" maxlength="1000" placeholder="' + sanitize(t('pointTextPlaceholder')) + '">' + sanitize(d.intitule) + '</textarea>';
+  if (d.contexte) html += '<div class="point-ctx" style="margin:4px 0 8px;"><b>' + t('pointLegacyContext') + ' :</b> ' + sanitize(d.contexte) + '</div>';
 
   html += '<label class="detail-block-label">' + t('pointImportance') + '</label><div class="point-seg-row">';
   html += seg('importance', 'faible', pointImportanceLabel('faible'));
   html += seg('importance', 'moyen', pointImportanceLabel('moyen'));
   html += seg('importance', 'urgent', pointImportanceLabel('urgent')) + '</div>';
 
-  html += '<label class="detail-block-label">' + t('pointDest') + '</label><div class="point-seg-row">';
-  html += seg('dest', 'bureau', destLabel('bureau')) + seg('dest', 'sd', destLabel('sd')) + seg('dest', 'cs', destLabel('cs')) + '</div>';
-
-  html += '<label class="detail-block-label">' + t('pointMeeting') + '</label>';
-  html += '<select id="point-meeting" class="form-control">';
-  if (!meetings.length) {
-    html += '<option value="">' + t('pointNoMeeting') + '</option>';
-  } else {
+  if (d.mode === 'evoquer') {
+    var meetings = upcomingMeetingsFor(d.dest, task.Group_Name);
+    html += '<label class="detail-block-label">' + t('pointInstance') + '</label><div class="point-seg-row">';
+    html += seg('dest', 'bureau', instanceLabel('bureau')) + seg('dest', 'sd', instanceLabel('sd')) + seg('dest', 'cs', instanceLabel('cs')) + '</div>';
+    html += '<label class="detail-block-label" for="point-meeting">' + t('pointMeeting') + '</label>';
+    html += '<select id="point-meeting" class="form-control">';
+    if (!meetings.length) html += '<option value="">' + t('pointNoMeeting') + '</option>';
     meetings.forEach(function(m) {
-      var sel = Number(pointDraft.meetingId) === Number(m.id) ? ' selected' : '';
+      var sel = Number(d.meetingId) === Number(m.id) ? ' selected' : '';
       html += '<option value="' + m.id + '"' + sel + '>' + sanitize(meetingLabel(m)) + '</option>';
     });
+    html += '</select>';
+  } else {
+    html += '<div class="point-row2">';
+    html += '<div><label class="detail-block-label" for="point-origin">' + t('pointOrigin') + '</label>';
+    html += '<select id="point-origin" class="form-control" onchange="setPointDraft(\'origin\', this.value)">';
+    var choices = pointOriginChoices();
+    if (d.origin && choices.indexOf(d.origin) === -1) choices.push(d.origin);
+    choices.forEach(function(o) {
+      html += '<option value="' + o + '"' + (o === d.origin ? ' selected' : '') + '>' + sanitize(o === ORIGIN_HORS_INSTANCE ? t('pointOriginHors') : meetingTypeLabel(o)) + '</option>';
+    });
+    html += '</select></div>';
+    html += '<div><label class="detail-block-label" for="point-date">' + t('pointDateLabel') + '</label>';
+    html += '<input type="date" id="point-date" class="form-control" value="' + sanitize(d.date) + '"></div>';
+    html += '</div>';
+    if (d.wasActed || d.suite) {
+      html += '<label class="detail-block-label" for="point-suite">' + t('pointSuite') + '</label>';
+      html += '<textarea id="point-suite" class="form-control" rows="2">' + sanitize(d.suite) + '</textarea>';
+    }
+    var target = ESCALATE_TO[d.origin];
+    if (target) {
+      html += '<label class="point-check"><input type="checkbox" id="point-remonter"' + (d.remonter ? ' checked' : '') + '> ⬆ ' + (target === 'cs' ? t('pointEscalateCs') : t('pointEscalateSd')) + '</label>';
+    }
+    if (d.actionId) {
+      var act = subtasks.find(function(st) { return Number(st.id) === Number(d.actionId); });
+      if (act) html += '<div class="point-ctx" style="margin-top:8px;">☑️ ' + t('pointActionLabel') + ' : ' + sanitize(act.Title) + '</div>';
+    } else {
+      html += '<label class="point-check"><input type="checkbox" id="point-create-action"' + (d.createAction ? ' checked' : '') + ' onchange="setPointDraft(\'createAction\', this.checked)"> ☑️ ' + t('pointCreateAction') + '</label>';
+      if (d.createAction) {
+        html += '<div class="point-row2">';
+        html += '<div><label class="detail-block-label" for="point-action-owner">' + t('pointActionOwner') + '</label><select id="point-action-owner" class="form-control"><option value="">--</option>';
+        users.forEach(function(u) {
+          var val = u.Email || u.Name;
+          if (!val) return;
+          html += '<option value="' + sanitize(val) + '"' + (val === d.actionOwner ? ' selected' : '') + '>' + sanitize(u.Name || u.Email) + '</option>';
+        });
+        html += '</select></div>';
+        html += '<div><label class="detail-block-label" for="point-action-due">' + t('pointActionDue') + '</label><input type="date" id="point-action-due" class="form-control" value="' + sanitize(d.actionDue) + '"></div>';
+        html += '</div>';
+      }
+    }
   }
-  html += '</select>';
-
-  html += '<label class="detail-block-label">' + t('pointTitle') + ' *</label>';
-  html += '<input type="text" id="point-intitule" class="form-control" maxlength="200" value="' + sanitize(pointDraft.intitule) + '" placeholder="' + t('pointTitlePlaceholder') + '">';
-
-  html += '<label class="detail-block-label">' + t('pointContext') + '</label>';
-  html += '<textarea id="point-contexte" class="form-control" rows="4" placeholder="' + t('pointContextPlaceholder') + '">' + sanitize(pointDraft.contexte) + '</textarea>';
 
   html += '</div><div class="modal-footer">';
-  if (pointDraft.pointId) html += '<button class="btn btn-secondary" style="margin-right:auto;color:#dc2626;" onclick="deletePoint(' + pointDraft.pointId + ')">' + t('delete') + '</button>';
+  if (d.pointId && (!d.wasActed || canDeleteActedPoint())) html += '<button class="btn btn-secondary" style="margin-right:auto;color:#dc2626;" onclick="deletePoint(' + d.pointId + ')">' + t('delete') + '</button>';
   html += '<button class="btn btn-secondary" onclick="closePointModal(null, true)">' + t('cancel') + '</button>';
-  html += '<button class="btn btn-primary" onclick="savePoint()">' + (pointDraft.pointId ? t('save') : t('pointCreate')) + '</button>';
+  html += '<button class="btn btn-primary" onclick="savePoint()">' + (d.pointId ? t('save') : t('pointCreate')) + '</button>';
   html += '</div></div></div>';
 
   ensurePointModalContainer();
@@ -4062,47 +4345,84 @@ function closePointModal(e, force) {
   if (c) c.innerHTML = '';
 }
 
+// Rafraîchit la carte Pilotage de la fiche ouverte sans perdre la saisie en cours
+function refreshTaskPointsCard(taskId) {
+  var host = document.getElementById('task-detail-points');
+  if (host) host.innerHTML = renderTaskPointsBlockInner(taskId);
+}
+
 async function savePoint() {
   if (!pointDraft) return;
   syncPointDraftFields();
-  var task = tasks.find(function(t) { return t.id === pointDraft.taskId; });
+  var d = pointDraft;
+  var task = tasks.find(function(t) { return t.id === d.taskId; });
   if (!task) return;
-  var intitule = String(pointDraft.intitule || '').trim();
+  var intitule = String(d.intitule || '').trim();
   if (!intitule) { showToast(t('pointTitleRequired'), 'error'); return; }
   try {
     var now = Math.floor(Date.now() / 1000);
-    var rec = {
-      Task_Id: task.id,
-      Bureau: task.Group_Name || '',
-      Type: pointDraft.type,
-      Importance: pointDraft.importance,
-      Destinataire: pointDraft.dest,
-      Meeting_Id: pointDraft.meetingId || null,
-      Intitule: intitule,
-      Contexte: String(pointDraft.contexte || '').trim(),
-      Statut: 'ouvert',
-      Suite_Donnee: '',
-      Reunion_Initiale: pointDraft.meetingId || null,
-      Nb_Reports: 0,
-      Cree_Par: currentUserEmail || '',
-      Cree_Le: now
-    };
-    if (pointDraft.pointId) {
-      delete rec.Cree_Par; delete rec.Cree_Le; delete rec.Statut; delete rec.Reunion_Initiale; delete rec.Nb_Reports;
-      await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, pointDraft.pointId, rec]]);
+    var rec = { Task_Id: task.id, Bureau: task.Group_Name || '', Importance: d.importance, Intitule: intitule };
+    if (!d.pointId) { rec.Type = 'point'; rec.Contexte = ''; rec.Cree_Par = currentUserEmail || ''; rec.Cree_Le = now; rec.Nb_Reports = 0; }
+    if (d.mode === 'evoquer') {
+      rec.Destinataire = d.dest;
+      rec.Meeting_Id = d.meetingId || null;
+      if (!d.pointId) { rec.Statut = 'ouvert'; rec.Suite_Donnee = ''; rec.Reunion_Initiale = d.meetingId || null; }
     } else {
-      await grist.docApi.applyUserActions([['AddRecord', POINTS_TABLE, null, rec]]);
-      await notifyPoint(rec, 'created', '');
+      var dateSec = toEpoch(d.date) || todayStart();
+      var origin = d.origin || ORIGIN_HORS_INSTANCE;
+      var meeting = origin !== ORIGIN_HORS_INSTANCE ? findMeetingOn(origin, task.Group_Name, dateSec) : null;
+      rec.Statut = 'traite';
+      rec.Decide_Le = dateSec;
+      rec.Meeting_Id = meeting ? meeting.id : null;
+      rec.Destinataire = originLevel(origin) || 'bureau';
+      if (d.wasActed || d.suite) rec.Suite_Donnee = String(d.suite || '').trim();
+      else if (!d.pointId) rec.Suite_Donnee = '';
+      if (hasPointColsB) {
+        rec.Origine = origin;
+        rec.Date_Point = dateSec;
+        rec.A_Remonter = !!(ESCALATE_TO[origin] && d.remonter);
+      }
+    }
+    var pointId = d.pointId;
+    if (pointId) {
+      await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, pointId, rec]]);
+    } else {
+      var res = await grist.docApi.applyUserActions([['AddRecord', POINTS_TABLE, null, rec]]);
+      pointId = res && res.retValues ? res.retValues[0] : null;
+      if (d.mode === 'evoquer') await notifyPoint(rec, 'created', '');
       logActivity('point_created', task.id, task.Title, intitule);
     }
-    var wasEdit = !!pointDraft.pointId;
+    // « Créer une action » : une action du dossier, reliée au point
+    var actionCreated = false;
+    if (d.mode === 'acte' && d.createAction && !d.actionId) {
+      var sts = getTaskSubtasks(task.id);
+      var maxOrder = sts.length ? Math.max.apply(null, sts.map(function(st) { return st.Order || 0; })) : 0;
+      var act = { Parent_Task_Id: task.id, Title: intitule.slice(0, 200), Completed: false, Order: maxOrder + 1, Created_At: now };
+      if (d.actionOwner) act.Assignee = d.actionOwner;
+      if (d.actionDue) act.Due_Date = toEpoch(d.actionDue);
+      if (hasSubtaskPointCol && pointId) act.Point_Id = pointId;
+      var res2 = await grist.docApi.applyUserActions([['AddRecord', SUBTASKS_TABLE, null, act]]);
+      var actionId = res2 && res2.retValues ? res2.retValues[0] : null;
+      if (hasPointColsB && pointId && actionId) await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, pointId, { Action_Id: actionId }]]);
+      actionCreated = true;
+    }
+    var wasEdit = !!d.pointId;
     closePointModal(null, true);
-    await loadPointsAndMeetings();
+    if (actionCreated) {
+      // l'action apparaît dans la liste : on fige la saisie de la fiche puis on la rouvre
+      if (document.getElementById('task-title') && typeof persistTaskFormFields === 'function') await persistTaskFormFields(task.id);
+      await loadAllData();
+    } else {
+      await loadPointsAndMeetings();
+    }
     showToast(wasEdit ? t('pointUpdated') : t('pointCreated'), 'success');
     refreshAllViews();
     if (typeof renderMeetingView === 'function') renderMeetingView();
     if (typeof renderPointsView === 'function') renderPointsView();
-    if (document.getElementById('task-detail-points')) openEditTaskModal(task.id, true);
+    if (document.getElementById('task-detail-points')) {
+      if (actionCreated) openEditTaskModal(task.id, true);
+      else refreshTaskPointsCard(task.id);
+    }
   } catch (e) {
     showToast('Error: ' + e.message, 'error');
   }
@@ -4128,44 +4448,108 @@ function pointDestBand(p) {
   return '<div class="point-band ' + cls + '">' + sanitize(txt) + extra + '</div>';
 }
 
-function renderTaskPointsBlockInner(taskId) {
-  var all = pointsOfTask(taskId);
-  var open = all.filter(function(p) { return p.Statut !== 'traite'; })
-                .sort(function(a, b) { return (a.Destinataire === 'cs' ? 1 : 0) - (b.Destinataire === 'cs' ? 1 : 0); });
-  var done = all.filter(function(p) { return p.Statut === 'traite'; });
+// Carte Pilotage de la fiche : points à évoquer, points remontés en attente,
+// puis le fil du dossier (points actés et notes de séance), du plus récent au
+// plus ancien. Elle remplace les cartes « Point » et « Notes de séance ».
+var PIL_FEED_PREVIEW = 4;
 
-  var h = '<div class="point-card">';
-  h += '<div class="point-card-head"><span>⚖️ ' + (open.length > 1 ? t('pointsTitle') : t('pointTitleBlock')) + '</span>';
-  h += '<span class="point-card-count">' + open.length + ' ' + (open.length > 1 ? t('pointOpenPlural') : t('pointOpenSingular'));
-  if (done.length) h += ' · ' + done.length + ' ' + (done.length > 1 ? t('pointDonePlural') : t('pointDoneSingular'));
-  h += '</span></div>';
+function taskFeedItems(taskId) {
+  var items = actedPointsOfTask(taskId).map(function(p) { return { kind: 'point', date: Number(pointDate(p) || 0), p: p }; });
+  notesOfTask(taskId).forEach(function(n) {
+    if (n.Objet === 'evoque') return;   // trace « Évoqué » : lue par le compte rendu (lot C)
+    if (!n.Note && !n.Suite && !n.Objet) return;
+    var m = meetingById(n.Meeting_Id);
+    items.push({ kind: 'note', date: Number((m && m.Date) || n.Created_At || 0), n: n, m: m });
+  });
+  return items.sort(function(a, b) { return b.date - a.date; });
+}
 
-  if (!open.length) {
-    h += '<div class="point-empty">' + t('pointNoneOpen') + '</div>';
-  } else {
-    open.forEach(function(p) {
-      h += pointDestBand(p);
-      h += '<div class="point-body point-clickable" onclick="editPoint(' + p.id + ')" title="' + sanitize(t('pointEdit')) + '">';
-      h += '<span class="point-pill imp-' + p.Importance + '">' + pointImportanceLabel(p.Importance) + '</span>';
-      h += '<span class="point-pill point-kind">' + (p.Type === 'arbitrage' ? t('pointArbitrage') : t('pointInformation')) + '</span>';
-      h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
-      if (p.Contexte) h += '<div class="point-ctx">' + sanitize(p.Contexte) + '</div>';
+function renderPointToEvoke(p) {
+  var task = tasks.find(function(tk) { return tk.id === Number(p.Task_Id); });
+  var dest = pointTargetInstance(p);
+  var m = meetingById(p.Meeting_Id);
+  if (!m || isMeetingPast(m) || m.Statut === 'cloturee') m = upcomingMeetingsFor(dest, task ? task.Group_Name : '')[0] || m;
+  var cls = dest === 'bureau' ? 'dest-bureau' : (dest === 'cs' ? 'dest-cs' : 'dest-sd');
+  var h = '<div class="pil-item point-clickable" onclick="editPoint(' + p.id + ')" title="' + sanitize(t('pointEdit')) + '">';
+  h += '<div class="pil-meta ' + cls + '">➜ ' + sanitize(instanceLabel(dest)) + ' · ' + (m ? formatMeetingDate(m.Date) : sanitize(t('pointNoMeetingShort')));
+  if (p.Statut === 'remonte_cs') h += ' · ⬆ ' + sanitize(t('pointEscalated'));
+  if (p.Nb_Reports) h += ' · ' + sanitize(t('pointPostponed')) + ' ×' + p.Nb_Reports;
+  h += '</div>';
+  h += '<span class="point-pill imp-' + sanitize(p.Importance) + '">' + pointImportanceLabel(p.Importance) + '</span>';
+  h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
+  if (p.Contexte) h += '<div class="point-ctx">' + sanitize(p.Contexte) + '</div>';
+  h += '</div>';
+  return h;
+}
+
+function renderActedPoint(p) {
+  var origin = pointOrigin(p);
+  var h = '<div class="pil-item pil-acted point-clickable" onclick="editPoint(' + p.id + ')" title="' + sanitize(t('pointEdit')) + '">';
+  h += '<div class="pil-meta"><b>' + sanitize(originLabel(origin)) + '</b> · ' + formatMeetingDate(pointDate(p));
+  if (p.A_Remonter) {
+    var tg = pointEscalationTarget(p);
+    if (tg) h += pointEscalationPending(p)
+      ? ' · <span class="pil-up">⬆ ' + sanitize(t('pilEscalateTo')) + ' ' + sanitize(instanceLabel(tg)) + '</span>'
+      : ' · ⬆ ' + sanitize(t('pointEscalatedDone'));
+  }
+  h += '</div>';
+  if (p.Importance && p.Importance !== 'moyen') h += '<span class="point-pill imp-' + sanitize(p.Importance) + '">' + pointImportanceLabel(p.Importance) + '</span>';
+  h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
+  if (p.Contexte) h += '<div class="point-ctx">' + sanitize(p.Contexte) + '</div>';
+  if (p.Suite_Donnee) h += '<div class="point-ctx"><b>' + t('pointOutcome') + ' :</b> ' + sanitize(p.Suite_Donnee) + '</div>';
+  if (p.Action_Id) {
+    var act = subtasks.find(function(st) { return Number(st.id) === Number(p.Action_Id); });
+    if (act) {
+      h += '<div class="point-ctx">☑️ ' + sanitize(act.Title);
+      if (act.Assignee) h += ' · 👤 ' + sanitize(getUserDisplayName(String(act.Assignee).split(',')[0].trim()));
+      if (act.Due_Date) h += ' · 📅 ' + formatMeetingDate(act.Due_Date);
+      if (act.Completed) h += ' · ✓';
       h += '</div>';
-    });
+    }
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderNoteItem(it) {
+  var n = it.n;
+  var h = '<div class="pil-item pil-acted">';
+  h += '<div class="pil-meta"><b>' + (it.m ? sanitize(meetingTypeLabel(it.m.Type)) : sanitize(t('meetingUnknown'))) + '</b> · ' + formatMeetingDate(it.date) + '</div>';
+  if (n.Objet) h += '<div class="point-label">' + sanitize(n.Objet) + '</div>';
+  if (n.Note) h += '<div class="point-ctx">' + sanitize(n.Note) + '</div>';
+  if (n.Suite) h += '<div class="point-ctx"><b>' + t('pointOutcome') + ' :</b> ' + sanitize(n.Suite) + '</div>';
+  h += '</div>';
+  return h;
+}
+
+function renderTaskPointsBlockInner(taskId) {
+  var toEvoke = toEvokePointsOfTask(taskId).sort(function(a, b) {
+    var ia = a.Importance === 'urgent' ? 0 : 1, ib = b.Importance === 'urgent' ? 0 : 1;
+    return ia - ib || (Number(a.Cree_Le || 0) - Number(b.Cree_Le || 0));
+  });
+  var pending = escalatedPendingOfTask(taskId);
+  var feed = taskFeedItems(taskId);
+
+  var h = '<div class="point-card pil-card">';
+  h += '<div class="point-card-head"><span>🧭 ' + t('fichePilotage') + '</span>';
+  h += '<span class="point-card-count">📌 ' + toEvoke.length + (pending.length ? ' · ⬆ ' + pending.length : '') + ' · 🗂 ' + feed.length + '</span></div>';
+
+  h += '<div class="pil-sec">📌 ' + t('pilToEvoke') + '</div>';
+  if (!toEvoke.length) h += '<div class="point-empty">' + t('pilToEvokeNone') + '</div>';
+  toEvoke.forEach(function(p) { h += renderPointToEvoke(p); });
+
+  if (pending.length) {
+    h += '<div class="pil-sec">⬆ ' + t('pilEscalated') + '</div>';
+    pending.forEach(function(p) { h += renderActedPoint(p); });
   }
 
-  if (done.length) {
+  h += '<div class="pil-sec">🗂 ' + t('pilFeed') + '</div>';
+  if (!feed.length) h += '<div class="point-empty">' + t('pilFeedNone') + '</div>';
+  var shown = pointsHistoryOpen ? feed : feed.slice(0, PIL_FEED_PREVIEW);
+  shown.forEach(function(it) { h += it.kind === 'point' ? renderActedPoint(it.p) : renderNoteItem(it); });
+  if (feed.length > PIL_FEED_PREVIEW) {
     h += '<div class="point-fold" onclick="togglePointsHistory(' + taskId + ')">';
-    h += '<span>' + t('pointDoneFold') + ' (' + done.length + ')</span><span>' + (pointsHistoryOpen ? '⌃' : '⌄') + '</span></div>';
-    if (pointsHistoryOpen) {
-      done.sort(function(a, b) { return Number(b.Decide_Le || 0) - Number(a.Decide_Le || 0); }).forEach(function(p) {
-        h += '<div class="point-done point-clickable" onclick="editPoint(' + p.id + ')" title="' + sanitize(t('pointEdit')) + '">';
-        h += '<span class="point-pill imp-done">' + t('pointDoneBadge') + (p.Decide_Le ? ' · ' + formatMeetingDate(p.Decide_Le) : '') + '</span>';
-        h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
-        if (p.Suite_Donnee) h += '<div class="point-ctx"><b>' + t('pointOutcome') + ' :</b> ' + sanitize(p.Suite_Donnee) + '</div>';
-        h += '</div>';
-      });
-    }
+    h += '<span>' + (pointsHistoryOpen ? t('pilFeedLess') : t('pilFeedMore') + ' (' + feed.length + ')') + '</span><span>' + (pointsHistoryOpen ? '⌃' : '⌄') + '</span></div>';
   }
 
   h += '<button class="point-add-btn" onclick="openPointModal(' + taskId + ')">+ ' + t('pointAdd') + '</button>';
@@ -4179,18 +4563,27 @@ function renderTaskPointsBlock(taskId) {
 
 // --- Rendu : badges de carte ------------------------------------------------
 function renderCardPointBadges(task) {
-  var open = openPointsOfTask(task.id);
-  if (!open.length) return '';
   var h = '';
-  open.slice(0, 2).forEach(function(p) {
-    var cls = p.Importance === 'urgent' ? 'imp-urgent' : (p.Importance === 'moyen' ? 'imp-moyen' : 'imp-faible');
-    var label = (p.Type === 'arbitrage' ? '⚖️ ' + t('pointArbitrage') : 'ℹ️ ' + t('pointInformation'));
-    label += ' · ' + destLabel(p.Destinataire);
-    if (p.Nb_Reports) label += ' · ' + t('pointPostponed');
-    h += '<span class="point-pill ' + cls + '" title="' + sanitize(p.Intitule) + '">' + label + '</span>';
-  });
-  if (open.length > 2) h += '<span class="point-pill imp-faible">+' + (open.length - 2) + '</span>';
+  var ev = toEvokePointsOfTask(task.id);
+  if (ev.length) {
+    var urgent = ev.some(function(p) { return p.Importance === 'urgent'; });
+    h += '<span class="point-pill ' + (urgent ? 'imp-urgent' : 'imp-moyen') + '" title="' + sanitize(ev.map(function(p) { return '• ' + p.Intitule; }).join('\n')) + '">📌 ' + ev.length + ' ' + sanitize(t('cardToEvoke')) + '</span>';
+  }
+  var up = escalatedPendingOfTask(task.id).length + ev.filter(function(p) { return p.Statut === 'remonte_cs'; }).length;
+  if (up) h += '<span class="point-pill point-up">⬆ ' + sanitize(t('cardEscalated')) + '</span>';
+  var late = lateActionsOfTask(task.id).length;
+  if (late) h += '<span class="point-pill imp-urgent">⏰ ' + late + ' ' + sanitize(t('cardLateActions')) + '</span>';
+  var last = lastActedPoint(task.id);
+  if (last) h += '<span class="point-pill imp-faible" title="' + sanitize(last.Intitule) + '">🗣 ' + sanitize(originShort(pointOrigin(last))) + ' ' + formatMeetingDate(pointDate(last)).slice(0, 5) + '</span>';
   return h;
+}
+
+// Origine d'une action créée depuis un point (liste des actions de la fiche)
+function actionOriginTag(st) {
+  if (!st || !st.Point_Id) return '';
+  var p = pmPoints.find(function(x) { return Number(x.id) === Number(st.Point_Id); });
+  if (!p) return '';
+  return '<span class="st-origin" title="' + sanitize(t('actionFromPoint') + ' : ' + p.Intitule) + '">↳ ' + sanitize(originShort(pointOrigin(p))) + ' · ' + formatMeetingDate(pointDate(p)) + '</span>';
 }
 
 // --- Paramètres : récurrence des réunions ----------------------------------
@@ -5681,6 +6074,27 @@ function filterByCategory(val) {
   refreshAllViews();
 }
 
+var SUIVI_FILTERS = ['a_evoquer', 'recent', 'remonte', 'actions_retard'];
+function suiviFilterLabel(v) {
+  return v === 'a_evoquer' ? t('suiviToEvoke') : v === 'recent' ? t('suiviRecent') : v === 'remonte' ? t('suiviEscalated') : v === 'actions_retard' ? t('suiviLateActions') : '';
+}
+function taskMatchesSuivi(tk, v) {
+  if (v === 'a_evoquer') return toEvokePointsOfTask(tk.id).length > 0;
+  if (v === 'remonte') return escalatedPendingOfTask(tk.id).length > 0 || toEvokePointsOfTask(tk.id).some(pointIsEscalated);
+  if (v === 'actions_retard') return lateActionsOfTask(tk.id).length > 0;
+  if (v === 'recent') {
+    var last = lastActedPoint(tk.id);
+    return !!(last && Number(pointDate(last)) >= addDays(todayStart(), -15));
+  }
+  return true;
+}
+function filterBySuivi(val) {
+  currentFilterSuivi = val || null;
+  persistFilters();
+  renderProjectSelector();
+  refreshAllViews();
+}
+
 function filterByTag(val) {
   currentFilterTag = val || null;
   persistFilters();
@@ -5695,6 +6109,7 @@ function resetFilters() {
   currentFilterAssignee = null;
   currentFilterCategory = null;
   currentFilterTag = null;
+  currentFilterSuivi = null;
   mineOnly = false;
   currentProjectId = null;
   localStorage.setItem(projectStorageKey(), '');
@@ -5739,6 +6154,9 @@ function getFilteredTasks() {
   if (currentFilterTag) {
     var tagKey = String(currentFilterTag).trim();
     result = result.filter(function(t) { return String(t.Tag || '').trim() === tagKey; });
+  }
+  if (currentFilterSuivi) {
+    result = result.filter(function(t) { return taskMatchesSuivi(t, currentFilterSuivi); });
   }
   if (mineOnly && !currentProjectId) {
     var myIds = myProjectIdSet();
@@ -6652,10 +7070,9 @@ function renderTaskCard(task) {
     html += '</div>';
   }
 
-  // Lot 2 : badges des points ouverts + ajout direct depuis la carte
+  // Lot B : pastilles de suivi (à évoquer, remonté, actions en retard, dernier point)
   var _pointBadges = renderCardPointBadges(task);
   if (_pointBadges) html += '<div class="task-card-row" style="gap:6px;flex-wrap:wrap;">' + _pointBadges + '</div>';
-  html += '<div class="task-card-row"><button class="card-point-btn" onclick="event.stopPropagation();openPointModal(' + task.id + ')" title="' + sanitize(t('pointAdd')) + '">+ ' + sanitize(t('pointAdd')) + '</button></div>';
 
   if ((cd.category && task.Category) || (cd.tags && task.Tag)) {
     html += '<div class="task-card-row" style="gap:6px;flex-wrap:wrap;">';
@@ -8956,9 +9373,13 @@ function ficheSummaryChips(task) {
   if (late) h += '<span class="fiche-chip late">⏰ ' + late + ' ' + t('ficheActionsLate') + '</span>';
   var dueOver = task.Due_Date && task.Due_Date < now && task.Status !== 'done' && task.Status !== 'archived';
   if (dueOver) h += '<span class="fiche-chip late">📅 ' + t('ficheDueOver') + '</span>';
-  var open = (typeof openPointsOfTask === 'function') ? openPointsOfTask(task.id) : [];
-  h += open.length ? '<span class="fiche-chip pt">⚖️ ' + open.length + ' ' + t('fichePointsOpen') + '</span>'
-                   : '<span class="fiche-chip">⚖️ ' + t('ficheNoPoint') + '</span>';
+  var ev = toEvokePointsOfTask(task.id).length;
+  if (ev) h += '<span class="fiche-chip pt">📌 ' + ev + ' ' + t('cardToEvoke') + '</span>';
+  var last = lastActedPoint(task.id);
+  h += last ? '<span class="fiche-chip pt" title="' + sanitize(last.Intitule) + '">🗣 ' + t('ficheLastPoint') + ' : ' + sanitize(originShort(pointOrigin(last))) + ', ' + formatMeetingDate(pointDate(last)) + '</span>'
+            : '<span class="fiche-chip">🗣 ' + t('pilFeedNone') + '</span>';
+  var pend = escalatedPendingOfTask(task.id).length;
+  if (pend) h += '<span class="fiche-chip up">⬆ ' + pend + ' ' + t('ficheEscalatedPending') + '</span>';
   h += '</div>';
   return h;
 }
@@ -9005,7 +9426,6 @@ function assembleFicheSuivi(task, S) {
   h += '</div></details>';
   h += '</div>'; // left
   h += '<div class="modal-detail-right">';
-  h += '<div class="fiche-pil-head">🧭 ' + t('fichePilotage') + '</div>';
   h += S.points;
   h += '<details class="fiche-fold"' + (ficheUi.planOpen ? ' open' : '') + ' ontoggle="ficheUi.planOpen=this.open"><summary>⚙️ ' + t('fichePlanning') + '</summary><div>';
   h += S.time + S.ext + S.recur;
@@ -9219,6 +9639,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
       html += '<div class="subtask-view" id="st-view-' + st.id + '">';
       html += '<input type="checkbox" class="subtask-checkbox" ' + (st.Completed ? 'checked' : '') + (stBlocked ? ' disabled' : '') + ' onchange="toggleSubtask(' + st.id + ', this.checked)" />';
       html += '<span class="subtask-title">' + sanitize(st.Title) + '</span>';
+      html += actionOriginTag(st);
       if (stBlocked && stBlocker) {
         html += '<span class="subtask-blocked-badge" title="' + t('blockedBy') + ' ' + sanitize(stBlocker.Title) + '">🔒</span>';
       }
@@ -9504,7 +9925,6 @@ function openEditTaskModal(taskId, preserveAssignees) {
   S.rightOpen = html; html = '';
   // Lot 2 : points de bilatérale
   html += renderTaskPointsBlock(task.id);
-  html += renderTaskMeetingNotes(task.id);
 
   S.points = html; html = '';
   // Time Tracking card
