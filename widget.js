@@ -73,6 +73,27 @@ var i18n = {
     fieldAssignee: 'Assigné à',
     fieldGroup: 'Bureau menant',
     fieldContributors: 'Concourants',
+    fieldLivrable: 'Lien vers le livrable',
+    livrablePlaceholder: '\\\\serveur\\partage\\… ou https://…',
+    livrableOpen: 'Ouvrir le lien',
+    livrableCopy: 'Copier le chemin',
+    livrableCopied: 'Chemin copié',
+    ficheEditInfo: 'Modifier les informations',
+    ficheFoldInfo: 'Replier',
+    ficheNoDesc: 'Aucune description.',
+    ficheAddDesc: 'Ajouter',
+    ficheSeeMore: 'voir plus',
+    ficheNoProject: 'Sans projet',
+    ficheNoTag: 'aucun tag',
+    ficheSince: 'depuis le',
+    ficheActions: 'actions',
+    ficheActionsLate: 'en retard',
+    ficheDueOver: 'Échéance dépassée',
+    fichePointsOpen: 'point(s) en attente',
+    ficheNoPoint: 'Aucun point en attente',
+    fichePilotage: 'Pilotage',
+    ficheMoreOptions: 'Plus d\'options : dépendances, champs personnalisés, pièces jointes',
+    fichePlanning: 'Planification : temps, prolongation, récurrence',
     filterBureau: '— Bureau menant —',
     addContributor: 'Ajouter',
     pointAdd: 'Ajouter un point',
@@ -583,6 +604,27 @@ var i18n = {
     fieldAssignee: 'Assigned to',
     fieldGroup: 'Lead bureau',
     fieldContributors: 'Contributing bureaus',
+    fieldLivrable: 'Deliverable link',
+    livrablePlaceholder: '\\\\server\\share\\… or https://…',
+    livrableOpen: 'Open link',
+    livrableCopy: 'Copy path',
+    livrableCopied: 'Path copied',
+    ficheEditInfo: 'Edit details',
+    ficheFoldInfo: 'Collapse',
+    ficheNoDesc: 'No description.',
+    ficheAddDesc: 'Add',
+    ficheSeeMore: 'see more',
+    ficheNoProject: 'No project',
+    ficheNoTag: 'no tag',
+    ficheSince: 'since',
+    ficheActions: 'actions',
+    ficheActionsLate: 'overdue',
+    ficheDueOver: 'Past due date',
+    fichePointsOpen: 'pending point(s)',
+    ficheNoPoint: 'No pending point',
+    fichePilotage: 'Follow-up',
+    ficheMoreOptions: 'More options: dependencies, custom fields, attachments',
+    fichePlanning: 'Planning: time, extension, recurrence',
     filterBureau: '— Lead bureau —',
     addContributor: 'Add',
     pointAdd: 'Add a point',
@@ -2137,6 +2179,7 @@ async function ensureTables() {
           { id: 'Assignee', type: 'Text' },
           { id: 'Group_Name', type: 'Text' },
           { id: 'Contributors', type: 'Text' },
+          { id: 'Lien_Livrable', type: 'Text' },
           { id: 'Status_Since', type: 'Date' },
           { id: 'Archived_At', type: 'Date' },
           { id: 'Start_Date', type: 'Date' },
@@ -2344,6 +2387,17 @@ async function ensureTables() {
       if (lot1Mig.length) { await grist.docApi.applyUserActions(lot1Mig); console.log('[GristPM] Colonnes lot 1 ajoutées à PM_Tasks'); }
     } catch (e) {
       console.log('[GristPM] Migration lot 1 ignorée :', e.message);
+    }
+
+    // Migration lot A : lien vers le livrable (chemin réseau ou URL)
+    try {
+      var taskColsLotA = Object.keys(await grist.docApi.fetchTable(TASKS_TABLE));
+      if (taskColsLotA.indexOf('Lien_Livrable') === -1) {
+        await grist.docApi.applyUserActions([['AddColumn', TASKS_TABLE, 'Lien_Livrable', { type: 'Text' }]]);
+        console.log('[GristPM] Colonne Lien_Livrable ajoutée à PM_Tasks');
+      }
+    } catch (e) {
+      console.log('[GristPM] Migration lot A ignorée :', e.message);
     }
 
     // Migration Group_Name / Tag / Recurrence sur PM_Templates
@@ -2718,6 +2772,8 @@ async function loadAllData() {
         task.Informed = taskData.Informed ? taskData.Informed[i] || '' : '';
         task.Extension_Date = taskData.Extension_Date ? taskData.Extension_Date[i] : null;
         task.Auto_Extend = taskData.Auto_Extend ? !!taskData.Auto_Extend[i] : false;
+        hasLivrableCol = !!taskData.Lien_Livrable;
+        task.Lien_Livrable = taskData.Lien_Livrable ? (taskData.Lien_Livrable[i] || '') : '';
 
         tasks.push(task);
       }
@@ -8839,6 +8895,126 @@ function ensurePointModalContainer() {
   } catch (e) {}
 }
 
+// =============================================================================
+// LOT A : FICHE DE SUIVI D'UN DOSSIER
+// La création garde le formulaire complet. Une fois le dossier créé, la fiche
+// s'ouvre en mode suivi : ligne d'identité figée (modifiable sur demande), champs
+// vivants en haut, actions en tête, options secondaires et planification repliées.
+// Les champs gardent leurs identifiants : updateTask() les lit comme avant.
+// =============================================================================
+var hasLivrableCol = false;
+var ficheUi = { taskId: null, identOpen: false, moreOpen: false, planOpen: false };
+
+function buildLivrableField(task) {
+  if (!hasLivrableCol) return '';
+  var v = task.Lien_Livrable || '';
+  var h = '<div class="detail-field">';
+  h += '<span class="detail-field-icon">🔗</span>';
+  h += '<span class="detail-field-label">' + t('fieldLivrable') + '</span>';
+  h += '<div class="detail-field-value livrable-row">';
+  h += '<input type="text" id="task-livrable" value="' + sanitize(v) + '" placeholder="' + sanitize(t('livrablePlaceholder')) + '" />';
+  if (v && /^https?:\/\//i.test(v)) {
+    h += '<a class="livrable-btn" href="' + sanitize(v) + '" target="_blank" rel="noopener" title="' + sanitize(t('livrableOpen')) + '">↗</a>';
+  } else if (v) {
+    h += '<button type="button" class="livrable-btn" onclick="copyLivrable()" title="' + sanitize(t('livrableCopy')) + '">📋</button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+function readLivrableField(record) {
+  var el = document.getElementById('task-livrable');
+  if (el && hasLivrableCol) record.Lien_Livrable = el.value.trim();
+}
+
+function copyLivrable() {
+  var el = document.getElementById('task-livrable');
+  if (!el || !el.value) return;
+  var done = function() { showToast(t('livrableCopied'), 'success'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(el.value).then(done, function() { el.select(); document.execCommand('copy'); done(); }); }
+    else { el.select(); document.execCommand('copy'); done(); }
+  } catch (e) {}
+}
+
+function toggleFicheIdentity() {
+  ficheUi.identOpen = !ficheUi.identOpen;
+  var box = document.getElementById('fiche-ident-edit');
+  if (box) box.style.display = ficheUi.identOpen ? '' : 'none';
+  var btn = document.getElementById('fiche-ident-btn');
+  if (btn) btn.textContent = ficheUi.identOpen ? ('▴ ' + t('ficheFoldInfo')) : ('✏️ ' + t('ficheEditInfo'));
+  if (ficheUi.identOpen) { var d = document.getElementById('task-desc'); if (d) d.focus(); }
+}
+
+function ficheSummaryChips(task) {
+  var now = Math.floor(Date.now() / 1000);
+  var sts = getTaskSubtasks(task.id);
+  var done = sts.filter(function(st) { return st.Completed; }).length;
+  var late = sts.filter(function(st) { return !st.Completed && st.Due_Date && st.Due_Date < now; }).length;
+  var h = '<div class="fiche-chips">';
+  h += '<span class="fiche-chip">☑️ ' + done + '/' + sts.length + ' ' + t('ficheActions') + '</span>';
+  if (late) h += '<span class="fiche-chip late">⏰ ' + late + ' ' + t('ficheActionsLate') + '</span>';
+  var dueOver = task.Due_Date && task.Due_Date < now && task.Status !== 'done' && task.Status !== 'archived';
+  if (dueOver) h += '<span class="fiche-chip late">📅 ' + t('ficheDueOver') + '</span>';
+  var open = (typeof openPointsOfTask === 'function') ? openPointsOfTask(task.id) : [];
+  h += open.length ? '<span class="fiche-chip pt">⚖️ ' + open.length + ' ' + t('fichePointsOpen') + '</span>'
+                   : '<span class="fiche-chip">⚖️ ' + t('ficheNoPoint') + '</span>';
+  h += '</div>';
+  return h;
+}
+
+function assembleFicheSuivi(task, S) {
+  if (ficheUi.taskId !== task.id) ficheUi = { taskId: task.id, identOpen: false, moreOpen: false, planOpen: false };
+  var proj = projects.find(function(p) { return p.id === task.Project_Id; });
+  var contrib = taskContributors(task);
+  var desc = String(task.Description || '');
+  var short = desc.length > 160 ? desc.slice(0, 158).replace(/\s+\S*$/, '') + '…' : desc;
+
+  var h = S.top.replace('class="modal modal-detail"', 'class="modal modal-detail fiche-mode"');
+  h += '<div class="fiche-suivi">';
+  // Titre (toujours modifiable) et description abrégée
+  h += S.title;
+  h += '<div class="fiche-desc">';
+  if (desc) h += sanitize(short).replace(/\n/g, '<br>') + (short !== desc ? ' <a href="#" onclick="event.preventDefault();if(!ficheUi.identOpen)toggleFicheIdentity();">' + t('ficheSeeMore') + '</a>' : '');
+  else h += '<span class="fiche-muted">' + t('ficheNoDesc') + '</span> <a href="#" onclick="event.preventDefault();if(!ficheUi.identOpen)toggleFicheIdentity();">' + t('ficheAddDesc') + '</a>';
+  h += '</div>';
+  // Ligne d'identité
+  h += '<div class="fiche-ident">';
+  h += '<span>📂 ' + (proj ? sanitize(proj.Name) : '<span class="fiche-muted">' + t('ficheNoProject') + '</span>') + '</span>';
+  h += '<span>👥 ' + (task.Group_Name ? sanitize(task.Group_Name) : '--') + (contrib.length ? ' <span class="fiche-muted">+ ' + sanitize(contrib.join(', ')) + '</span>' : '') + '</span>';
+  h += '<span>🏷️ ' + (task.Tag ? sanitize(task.Tag) : '<span class="fiche-muted">' + t('ficheNoTag') + '</span>') + '</span>';
+  if (task.Start_Date) h += '<span>📅 ' + t('ficheSince') + ' ' + new Date(task.Start_Date * 1000).toLocaleDateString(currentLang === 'fr' ? 'fr-FR' : 'en-GB') + '</span>';
+  h += '<button type="button" class="fiche-link" id="fiche-ident-btn" onclick="toggleFicheIdentity()">' + (ficheUi.identOpen ? '▴ ' + t('ficheFoldInfo') : '✏️ ' + t('ficheEditInfo')) + '</button>';
+  h += '</div>';
+  h += '<div class="fiche-ident-edit" id="fiche-ident-edit"' + (ficheUi.identOpen ? '' : ' style="display:none"') + '>';
+  h += S.desc + S.project + S.group + S.contrib + S.category + S.tag + S.start;
+  h += '</div>';
+  // Champs vivants
+  h += '<div class="fiche-live">';
+  h += S.status + S.due + S.prio + S.livrable;
+  h += '<div class="fiche-live-wide">' + S.assign + '</div>';
+  h += '<div class="fiche-live-wide">' + ficheSummaryChips(task) + '</div>';
+  h += '</div>';
+  h += '</div>'; // fiche-suivi
+
+  h += '<div class="modal-detail-content">';
+  h += '<div class="modal-detail-left">';
+  h += S.subtasks + S.comments;
+  h += '<details class="fiche-fold"' + (ficheUi.moreOpen ? ' open' : '') + ' ontoggle="ficheUi.moreOpen=this.open"><summary>' + t('ficheMoreOptions') + '</summary><div>';
+  h += S.deps + S.custom + S.attach;
+  h += '</div></details>';
+  h += '</div>'; // left
+  h += '<div class="modal-detail-right">';
+  h += '<div class="fiche-pil-head">🧭 ' + t('fichePilotage') + '</div>';
+  h += S.points;
+  h += '<details class="fiche-fold"' + (ficheUi.planOpen ? ' open' : '') + ' ontoggle="ficheUi.planOpen=this.open"><summary>⚙️ ' + t('fichePlanning') + '</summary><div>';
+  h += S.time + S.ext + S.recur;
+  h += '</div></details>';
+  h += '</div></div>'; // right + content
+  h += S.footer;
+  return h;
+}
+
 function openEditTaskModal(taskId, preserveAssignees) {
   var task = tasks.find(function(t) { return t.id === taskId; });
   if (!task) return;
@@ -8868,6 +9044,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   // Priority dot color
   var dotColor = task.Priority === 'high' ? '#ef4444' : (task.Priority === 'medium' ? '#f59e0b' : '#22c55e');
 
+  var S = {};   // lot A : segments de la fiche, assemblés selon le mode (création / suivi)
   var html = '<div class="modal-overlay" onclick="closeModal(event)">';
   html += '<div class="modal modal-detail" onclick="event.stopPropagation()">';
 
@@ -8883,19 +9060,23 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<button class="modal-close" onclick="closeModalForce()">✕</button>';
   html += '</div>';
 
+  S.top = html; html = '';
   // Content: left + right
   html += '<div class="modal-detail-content">';
 
   // === LEFT PANEL ===
   html += '<div class="modal-detail-left">';
+  S.open = html; html = '';
   html += '<label class="detail-block-label" for="task-title">' + t('fieldTitle') + '</label>';
   html += '<input class="detail-title-input" type="text" id="task-title" value="' + sanitize(task.Title) + '" placeholder="' + t('fieldTitle') + '" />';
 
+  S.title = html; html = '';
   // Description
   html += '<div class="detail-field">';
   html += '<div class="detail-field-value"><textarea id="task-desc" placeholder="' + t('fieldDescription') + '">' + sanitize(task.Description) + '</textarea></div>';
   html += '</div>';
 
+  S.desc = html; html = '';
   // Assignees (multi) — or RACI roles
   if (raciEnabled) {
     html += renderRaciField('R', t('raciResponsible'), 'assignee', 'editAssignees');
@@ -8922,6 +9103,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
     html += '</div></div>';
   }
 
+  S.assign = html; html = '';
   // Status
   html += '<div class="detail-field">';
   html += '<span class="detail-field-icon">📊</span>';
@@ -8935,6 +9117,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   }
   html += '</select></div></div>';
 
+  S.status = html; html = '';
   // Dates
   html += '<div class="detail-field">';
   html += '<span class="detail-field-icon">📅</span>';
@@ -8942,12 +9125,14 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<div class="detail-field-value"><input type="date" id="task-start" value="' + startVal + '" /></div>';
   html += '</div>';
 
+  S.start = html; html = '';
   html += '<div class="detail-field">';
   html += '<span class="detail-field-icon">⏰</span>';
   html += '<span class="detail-field-label">' + t('fieldDueDate') + '</span>';
   html += '<div class="detail-field-value"><input type="date" id="task-due" value="' + dueVal + '" /></div>';
   html += '</div>';
 
+  S.due = html; html = '';
   // Priority
   html += '<div class="detail-field">';
   html += '<span class="detail-field-icon">🔥</span>';
@@ -8958,6 +9143,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<option value="low"' + (task.Priority === 'low' ? ' selected' : '') + '>' + t('priorityLow') + '</option>';
   html += '</select></div></div>';
 
+  S.prio = html; html = '';
   // Group
   html += '<div class="detail-field">';
   html += '<span class="detail-field-icon">👥</span>';
@@ -8965,9 +9151,11 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<div class="detail-field-value"><select id="task-group" onchange="onLeadBureauChange()">' + groupOptions + '</select></div>';
   html += '</div>';
 
+  S.group = html; html = '';
   // Concourants (lot 1) — pastilles, comme l'assignation
   html += buildContributorsField(task);
 
+  S.contrib = html; html = '';
   // Project
   var projectOptions = '<option value="">' + t('noProject') + '</option>';
   for (var pi = 0; pi < projects.length; pi++) {
@@ -8980,6 +9168,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<div class="detail-field-value"><select id="task-project">' + projectOptions + '</select></div>';
   html += '</div>';
 
+  S.project = html; html = '';
   // Category
   var categoryOptions = '<option value="">--</option>';
   for (var ci = 0; ci < categories.length; ci++) {
@@ -8992,6 +9181,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<div class="detail-field-value"><select id="task-category">' + categoryOptions + '</select></div>';
   html += '</div>';
 
+  S.category = html; html = '';
   // Tag
   var tagOptions = '<option value="">--</option>';
   for (var ti = 0; ti < tags.length; ti++) {
@@ -9004,6 +9194,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<div class="detail-field-value"><select id="task-tag">' + tagOptions + '</select></div>';
   html += '</div>';
 
+  S.tag = html; html = '';
   // === SUBTASKS SECTION ===
   var taskSubtasks = getTaskSubtasks(task.id);
   html += '<div class="subtasks-section">';
@@ -9161,6 +9352,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '</div>';
   html += '</div>';
 
+  S.subtasks = html; html = '';
   // === DEPENDENCIES SECTION ===
   var taskDeps = getTaskDependencies(task.id);
   var taskBlocks = getTasksDependingOn(task.id);
@@ -9220,6 +9412,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '</div>';
   html += '</div>';
 
+  S.deps = html; html = '';
   // === CUSTOM FIELDS SECTION ===
   if (customFields.length > 0) {
     html += '<div class="custom-fields-section">';
@@ -9250,6 +9443,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
     html += '</div>';
   }
 
+  S.custom = html; html = '';
   // === ATTACHMENTS SECTION (D2) ===
   html += '<div class="attachments-section">';
   html += '<div class="comments-header">';
@@ -9265,6 +9459,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<div class="attach-hint">' + (currentLang === 'fr' ? 'Tous formats · max 5 Mo par fichier (images compressées automatiquement)' : 'All formats · max 5MB per file (images auto-compressed)') + '</div>';
   html += '</div>';
 
+  S.attach = html; html = '';
   // === COMMENTS SECTION ===
   var taskComments = getTaskComments(task.id);
   html += '<div class="comments-section">';
@@ -9299,15 +9494,19 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '</div>';
   html += '</div>';
 
+  S.comments = html; html = '';
   html += '</div>'; // end left
 
+  S.closeLeft = html; html = '';
   // === RIGHT PANEL ===
   html += '<div class="modal-detail-right">';
 
+  S.rightOpen = html; html = '';
   // Lot 2 : points de bilatérale
   html += renderTaskPointsBlock(task.id);
   html += renderTaskMeetingNotes(task.id);
 
+  S.points = html; html = '';
   // Time Tracking card
   var totalTime = getTaskTotalTime(task.id);
   var isTimerRunning = !!activeTimers[task.id];
@@ -9359,6 +9558,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   }
   html += '</div>';
 
+  S.time = html; html = '';
   // Extension card
   html += '<div class="detail-card">';
   html += '<h4>📏 ' + t('extensionDate') + '</h4>';
@@ -9370,6 +9570,7 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '</label>';
   html += '</div>';
 
+  S.ext = html; html = '';
   // Recurrence card
   var hasRecurrence = task.Recurrence && task.Recurrence !== 'none';
   html += '<div class="detail-card">';
@@ -9392,9 +9593,11 @@ function openEditTaskModal(taskId, preserveAssignees) {
   }
   html += '</div>';
 
+  S.recur = html; html = '';
   html += '</div>'; // end right
   html += '</div>'; // end content
 
+  S.closeRight = html; html = '';
   // Footer
   html += '<div class="modal-detail-footer">';
   if (isOwner) html += '<button class="btn-danger" onclick="deleteTask(' + task.id + ')">' + t('delete') + '</button>';
@@ -9406,6 +9609,14 @@ function openEditTaskModal(taskId, preserveAssignees) {
 
   html += '</div></div>'; // end modal + overlay
 
+  S.footer = html; html = '';
+  S.livrable = buildLivrableField(task);
+  if (draftTaskId === task.id) {
+    // Création : formulaire actuel, inchangé (plus le lien vers le livrable)
+    html = S.top + S.open + S.title + S.desc + S.assign + S.status + S.start + S.due + S.prio + S.group + S.contrib + S.project + S.category + S.tag + S.livrable + S.subtasks + S.deps + S.custom + S.attach + S.comments + S.closeLeft + S.rightOpen + S.points + S.time + S.ext + S.recur + S.closeRight + S.footer;
+  } else {
+    html = assembleFicheSuivi(task, S);
+  }
   document.getElementById('modal-container').innerHTML = html;
   // D2 : remplir la liste des pièces jointes (token asynchrone à part)
   renderAttachmentsSection(task.id);
@@ -9614,6 +9825,7 @@ async function persistTaskFormFields(taskId) {
   if ((el = document.getElementById('task-tag'))) setField(record, 'tasks', 'tag', el.value.trim());
   if ((el = document.getElementById('task-extension-date'))) record.Extension_Date = toEpoch(el.value);
   if ((el = document.getElementById('task-auto-extend'))) record.Auto_Extend = el.checked;
+  readLivrableField(record);
   try { await grist.docApi.applyUserActions([['UpdateRecord', TASKS_TABLE, taskId, record]]); }
   catch (e) { console.error('persistTaskFormFields:', e); }
 }
@@ -10527,6 +10739,7 @@ async function createTask() {
   setField(record, 'tasks', 'createdAt', Math.floor(Date.now() / 1000));
   // B4 : prolongation auto activée par défaut sur les nouvelles tâches (modifiable ensuite)
   record.Auto_Extend = true;
+  readLivrableField(record);
 
   // Add Tag only if the element exists
   var tagEl = document.getElementById('task-tag');
@@ -10611,6 +10824,7 @@ async function updateTask(taskId) {
   if (extDateEl) record.Extension_Date = toEpoch(extDateEl.value);
   var autoExtEl = document.getElementById('task-auto-extend');
   if (autoExtEl) record.Auto_Extend = autoExtEl.checked;
+  readLivrableField(record);
 
   // Auto-freeze extension date when completing a task with auto-extend
   if (newStatus === 'done' && task && task.Auto_Extend && task.Status !== 'done') {
