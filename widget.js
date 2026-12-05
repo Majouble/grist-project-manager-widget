@@ -71,7 +71,175 @@ var i18n = {
     fieldStatus: 'Statut',
     fieldPriority: 'Priorité',
     fieldAssignee: 'Assigné à',
-    fieldGroup: 'Groupe',
+    fieldGroup: 'Bureau menant',
+    fieldContributors: 'Concourants',
+    filterBureau: '— Bureau menant —',
+    addContributor: 'Ajouter',
+    pointAdd: 'Ajouter un point',
+    pointTitleBlock: 'Point',
+    pointsTitle: 'Points',
+    pointType: 'Type',
+    pointArbitrage: 'Arbitrage',
+    pointInformation: 'Information',
+    pointImportance: 'Importance',
+    pointDest: 'Destinataire',
+    pointMeeting: 'Réunion visée',
+    pointNoMeeting: 'Aucune réunion planifiée',
+    pointNoMeetingShort: 'sans réunion',
+    pointTitle: 'Intitulé',
+    pointTitlePlaceholder: 'Formulation courte de la question ou de l\'information',
+    pointContext: 'Contexte',
+    pointContextPlaceholder: 'Exposé de la question, options, éléments de décision…',
+    pointTitleRequired: 'L\'intitulé est obligatoire',
+    pointCreate: 'Créer le point',
+    pointEdit: 'Modifier le point',
+    pointUpdated: 'Point mis à jour',
+    pointDeleteConfirm: 'Supprimer ce point ? Cette action est définitive.',
+    pointDeleted: 'Point supprimé',
+    pointCreated: 'Point créé',
+    pointOpenSingular: 'ouvert',
+    pointOpenPlural: 'ouverts',
+    pointDoneSingular: 'traité',
+    pointDonePlural: 'traités',
+    pointDoneFold: 'Points traités',
+    pointDoneBadge: 'Traité',
+    pointOutcome: 'Décision',
+    pointNoneOpen: 'Aucun point en attente pour cette tâche.',
+    pointEscalated: 'remonté',
+    pointPostponed: 'reporté',
+    meetingRecurrence: 'Réunions récurrentes',
+    meetingRecurrenceHint: 'Les occurrences sont créées à l\'avance. Une date peut être décalée ou supprimée à la main : la génération ne touche jamais aux réunions existantes.',
+    meetingType: 'Type de réunion',
+    meetingEnabled: 'Active',
+    meetingEvery: 'Tous les',
+    meetingWeekday: 'Jour imposé',
+    meetingNext: 'Prochaine',
+    meetingPerBureau: 'par bureau',
+    meetingDays: 'jours',
+    meetingAnyDay: 'aucun',
+    meetingHorizon: 'Générer jusqu\'à',
+    meetingGenerate: 'Générer les occurrences',
+    meetingCount: 'réunion(s) enregistrée(s)',
+    meetingCreated: 'occurrence(s) créée(s)',
+    meetingNothingToCreate: 'Aucune occurrence à créer',
+    tabPoints: 'Points',
+    pointsTitleView: 'Points de réunion',
+    pointsSubtitle: 'Arbitrages et informations portés devant la hiérarchie, groupés par séance',
+    pointAll: 'Tous',
+    pointStatus: 'Statut',
+    pointOpenFilter: 'Ouverts',
+    pointDoneFilter: 'Traités',
+    pointNoneFound: 'Aucun point ne correspond à ces filtres.',
+    pointNoMeetingGroup: 'Sans réunion planifiée',
+    pointArbitragePlural: 'arbitrages',
+    pointInformationPlural: 'informations',
+    pointDecide: 'Décider',
+    pointAcknowledge: 'Pris connaissance',
+    pointDecideTitle: 'Consigner la décision',
+    pointAcknowledgeTitle: 'Prise de connaissance',
+    pointDecisionLabel: 'Décision et conditions',
+    pointAckLabel: 'Consigne ou mention',
+    pointAckDefault: 'Pris connaissance.',
+    pointDecided: 'Décision consignée · le bureau est notifié',
+    pointPostpone: 'Reporter',
+    pointPostponedTo: 'Point reporté à la séance du',
+    pointPostponedNoMeeting: 'Point reporté · aucune séance suivante planifiée',
+    pointPostponedPlural: 'point(s) reporté(s)',
+    pointEscalate: 'Remonter',
+    pointEscalatedTo: 'Point remonté au niveau',
+    pointReopen: 'Rouvrir',
+    pointReopened: 'Point rouvert',
+    meetingClose: 'Clôturer la séance',
+    meetingClosed: 'Séance clôturée',
+    meetingCloseEmpty: 'Clôturer cette séance ?',
+    meetingCloseWithOpen: 'Clôturer cette séance ? {n} point(s) non traité(s) seront reportés sur : {m}',
+    meetingPastWarn: 'séance passée',
+    validate: 'Valider',
+    notifPointCreated: 'Nouveau point',
+    notifPointDecided: 'Décision rendue',
+    notifPointPostponed: 'Point reporté',
+    notifPointEscalated: 'Point remonté',
+    tabMeetings: 'Réunions',
+    meetingsTitleView: 'Réunions',
+    meetingsSubtitle: 'Ordres du jour, notes de séance et archives',
+    meetingUpcoming: 'À venir',
+    meetingPrevious: 'Séances précédentes',
+    meetingNoneScheduled: 'Aucune séance à afficher. Générez les occurrences depuis les paramètres.',
+    meetingAgendaAuto: "L'ordre du jour se compose des points rattachés à cette séance.",
+    meetingSaveClose: 'Enregistrer et clôturer la séance',
+    meetingClosedOn: 'Séance clôturée',
+    meetingReadOnly: 'lecture seule',
+    meetingCsBanner: "Le chef de service n'accède pas à l'outil : ses décisions sont consignées ici après la séance.",
+    meetingMisc: 'Points divers',
+    meetingMiscPlaceholder: 'Notes libres de la séance…',
+    meetingNotePoint: 'Notes de séance sur ce point…',
+    meetingNoteTask: 'Notes de séance sur cette tâche…',
+    meetingOpenTask: 'Fiche',
+    meetingPeriod: 'Période couverte :',
+    meetingArchive: 'Ordre du jour archivé',
+    meetingNoArchive: 'Aucun ordre du jour enregistré pour cette séance.',
+    meetingNotes: 'Notes de séance',
+    meetingNotesEmpty: 'Les notes prises en réunion apparaîtront ici après la clôture de la séance.',
+    meetingUnknown: 'Séance inconnue',
+    sectionCommandes: 'Commandes reçues',
+    sectionEcheances: 'Échéances de la semaine',
+    sectionTransverses: 'Sujets inter-bureaux',
+    sectionDecisions: 'Décisions à redescendre',
+    sectionUrgents: 'Points urgents',
+    sectionEmpty: 'Rien sur la période',
+    taskLate: 'En retard',
+    settingCommandesAxis: 'Axe des commandes',
+    tabPilotage: 'Pilotage',
+    pilotageTitleView: 'Pilotage',
+    pilotageSubtitle: 'Vue d\'ensemble du sous-directeur et de son adjoint',
+    pilotageLocked: 'Cet onglet est réservé au sous-directeur et à son adjoint.',
+    pilotageComputedAt: 'Calculé à',
+    periodWeek: '7 jours', periodMonth: '30 jours', periodQuarter: 'Trimestre', periodYear: 'Année',
+    metricToValidate: 'À valider',
+    metricCommandsOpen: 'Commandes en cours',
+    metricTrackedLate: 'Dossiers suivis en retard',
+    metricCommandsClosed: 'Commandes clôturées',
+    pilotageFollowed: 'Dossiers suivis',
+    pilotageActiveRules: 'Règles actives',
+    pilotageTune: 'Régler les critères',
+    pilotageNoFollowed: 'Aucun dossier ne remplit les critères actifs.',
+    pilotageMore: 'autres dossiers non affichés',
+    pilotageCharge: 'Charge par bureau',
+    chargeByTask: 'Par tâche', chargeByHours: 'Par heures estimées',
+    chargeActive: 'actives', chargeCommands: 'commande(s)', chargeLate: 'en retard',
+    chargeContributions: 'contribution(s)',
+    chargeNoEstimate: 'estimations insuffisantes : comptage par tâche',
+    pilotageNothingToValidate: 'Rien à valider.',
+    pilotageAlerts: 'Alertes',
+    pilotageNoAlert: 'Aucune alerte.',
+    alertBadge: 'Alerte',
+    alertWaiting: 'en attente depuis',
+    alertValidation: 'en validation depuis',
+    alertNoDueDate: 'commande sans échéance',
+    alertUrgentPoint: 'point urgent ouvert depuis',
+    alertSnooze: 'Mettre en veille',
+    alertSnoozed: 'Alerte mise en veille 7 jours',
+    alertSnoozedCount: 'en veille',
+    pilotagePoints: 'Points en attente de décision',
+    pilotagePointsCount: 'point(s)',
+    pilotageUrgent: 'urgent(s)',
+    pilotageNoPoint: 'Aucun point en attente.',
+    pilotageOpenMeeting: 'Ouvrir la séance',
+    pilotageCommandStats: 'Commandes : statistiques de période',
+    pilotagePeriodLabel: 'Période :',
+    statCommandsReceived: 'Reçues', statCommandsClosed: 'Clôturées', statCommandsOpen: 'En cours',
+    statAvgDelay: 'Délai moyen', statTotal: 'Total',
+    pilotageSettings: 'Pilotage : dossiers suivis et alertes',
+    pilotageSettingsHint: 'Un dossier entre dans le fil dès qu\'il remplit une règle active. La colonne de droite indique combien de dossiers remplissent chaque règle aujourd\'hui.',
+    pilotageRule: 'Critère', pilotageMatching: 'Dossiers concernés',
+    pilotageSuiviTag: 'Tag de suivi',
+    pilotageMaxFil: 'Dossiers affichés au plus',
+    thresholdWaiting: 'Attente prolongée (jours)',
+    thresholdValidation: 'Validation qui traîne (jours)',
+    thresholdUrgent: 'Point urgent non traité (jours)',
+    searchContributor: 'Choisir un bureau',
+    contribInclude: '+ mes contributions',
+    contribIncludeTitle: 'Inclure les tâches pilotées par un autre bureau auxquelles celui-ci contribue',
     fieldStartDate: 'Date de début',
     fieldDueDate: 'Échéance',
     fieldCategory: 'Catégorie',
@@ -413,7 +581,175 @@ var i18n = {
     fieldStatus: 'Status',
     fieldPriority: 'Priority',
     fieldAssignee: 'Assigned to',
-    fieldGroup: 'Group',
+    fieldGroup: 'Lead bureau',
+    fieldContributors: 'Contributing bureaus',
+    filterBureau: '— Lead bureau —',
+    addContributor: 'Add',
+    pointAdd: 'Add a point',
+    pointTitleBlock: 'Point',
+    pointsTitle: 'Points',
+    pointType: 'Type',
+    pointArbitrage: 'Decision',
+    pointInformation: 'Information',
+    pointImportance: 'Importance',
+    pointDest: 'Addressee',
+    pointMeeting: 'Target meeting',
+    pointNoMeeting: 'No meeting scheduled',
+    pointNoMeetingShort: 'no meeting',
+    pointTitle: 'Title',
+    pointTitlePlaceholder: 'Short wording of the question or information',
+    pointContext: 'Context',
+    pointContextPlaceholder: 'Question, options, decision elements…',
+    pointTitleRequired: 'Title is required',
+    pointCreate: 'Create point',
+    pointEdit: 'Edit point',
+    pointUpdated: 'Point updated',
+    pointDeleteConfirm: 'Delete this point? This cannot be undone.',
+    pointDeleted: 'Point deleted',
+    pointCreated: 'Point created',
+    pointOpenSingular: 'open',
+    pointOpenPlural: 'open',
+    pointDoneSingular: 'closed',
+    pointDonePlural: 'closed',
+    pointDoneFold: 'Closed points',
+    pointDoneBadge: 'Closed',
+    pointOutcome: 'Decision',
+    pointNoneOpen: 'No pending point for this task.',
+    pointEscalated: 'escalated',
+    pointPostponed: 'postponed',
+    meetingRecurrence: 'Recurring meetings',
+    meetingRecurrenceHint: 'Occurrences are created ahead of time; existing meetings are never modified.',
+    meetingType: 'Meeting type',
+    meetingEnabled: 'Active',
+    meetingEvery: 'Every',
+    meetingWeekday: 'Fixed weekday',
+    meetingNext: 'Next',
+    meetingPerBureau: 'per bureau',
+    meetingDays: 'days',
+    meetingAnyDay: 'none',
+    meetingHorizon: 'Generate up to',
+    meetingGenerate: 'Generate occurrences',
+    meetingCount: 'meeting(s) stored',
+    meetingCreated: 'occurrence(s) created',
+    meetingNothingToCreate: 'Nothing to create',
+    tabPoints: 'Points',
+    pointsTitleView: 'Meeting points',
+    pointsSubtitle: 'Decisions and information raised to management, grouped by meeting',
+    pointAll: 'All',
+    pointStatus: 'Status',
+    pointOpenFilter: 'Open',
+    pointDoneFilter: 'Closed',
+    pointNoneFound: 'No point matches these filters.',
+    pointNoMeetingGroup: 'No meeting scheduled',
+    pointArbitragePlural: 'decisions',
+    pointInformationPlural: 'information',
+    pointDecide: 'Decide',
+    pointAcknowledge: 'Acknowledge',
+    pointDecideTitle: 'Record the decision',
+    pointAcknowledgeTitle: 'Acknowledgement',
+    pointDecisionLabel: 'Decision and conditions',
+    pointAckLabel: 'Instruction or note',
+    pointAckDefault: 'Acknowledged.',
+    pointDecided: 'Decision recorded · bureau notified',
+    pointPostpone: 'Postpone',
+    pointPostponedTo: 'Point postponed to',
+    pointPostponedNoMeeting: 'Point postponed · no next meeting scheduled',
+    pointPostponedPlural: 'point(s) postponed',
+    pointEscalate: 'Escalate',
+    pointEscalatedTo: 'Point escalated to',
+    pointReopen: 'Reopen',
+    pointReopened: 'Point reopened',
+    meetingClose: 'Close meeting',
+    meetingClosed: 'Meeting closed',
+    meetingCloseEmpty: 'Close this meeting?',
+    meetingCloseWithOpen: 'Close this meeting? {n} open point(s) will be postponed to: {m}',
+    meetingPastWarn: 'past meeting',
+    validate: 'Confirm',
+    notifPointCreated: 'New point',
+    notifPointDecided: 'Decision made',
+    notifPointPostponed: 'Point postponed',
+    notifPointEscalated: 'Point escalated',
+    tabMeetings: 'Meetings',
+    meetingsTitleView: 'Meetings',
+    meetingsSubtitle: 'Agendas, meeting notes and archives',
+    meetingUpcoming: 'Upcoming',
+    meetingPrevious: 'Past meetings',
+    meetingNoneScheduled: 'No meeting to show. Generate occurrences from settings.',
+    meetingAgendaAuto: 'The agenda is made of the points targeting this meeting.',
+    meetingSaveClose: 'Save and close meeting',
+    meetingClosedOn: 'Meeting closed',
+    meetingReadOnly: 'read only',
+    meetingCsBanner: 'The service head does not use the tool: decisions are recorded here after the meeting.',
+    meetingMisc: 'Any other business',
+    meetingMiscPlaceholder: 'Free meeting notes…',
+    meetingNotePoint: 'Notes on this point…',
+    meetingNoteTask: 'Notes on this task…',
+    meetingOpenTask: 'Open task',
+    meetingPeriod: 'Period covered:',
+    meetingArchive: 'Archived agenda',
+    meetingNoArchive: 'No agenda stored for this meeting.',
+    meetingNotes: 'Meeting notes',
+    meetingNotesEmpty: 'Notes taken in meetings will appear here once the meeting is closed.',
+    meetingUnknown: 'Unknown meeting',
+    sectionCommandes: 'Incoming requests',
+    sectionEcheances: 'Due this week',
+    sectionTransverses: 'Cross-bureau topics',
+    sectionDecisions: 'Decisions to pass on',
+    sectionUrgents: 'Urgent points',
+    sectionEmpty: 'Nothing in this period',
+    taskLate: 'Late',
+    settingCommandesAxis: 'Requests axis',
+    tabPilotage: 'Overview',
+    pilotageTitleView: 'Overview',
+    pilotageSubtitle: 'Deputy director dashboard',
+    pilotageLocked: 'This tab is reserved for the deputy director and their assistant.',
+    pilotageComputedAt: 'Computed at',
+    periodWeek: '7 days', periodMonth: '30 days', periodQuarter: 'Quarter', periodYear: 'Year',
+    metricToValidate: 'To validate',
+    metricCommandsOpen: 'Open requests',
+    metricTrackedLate: 'Tracked items late',
+    metricCommandsClosed: 'Requests closed',
+    pilotageFollowed: 'Tracked items',
+    pilotageActiveRules: 'Active rules',
+    pilotageTune: 'Tune criteria',
+    pilotageNoFollowed: 'No item matches the active criteria.',
+    pilotageMore: 'more items not shown',
+    pilotageCharge: 'Workload by bureau',
+    chargeByTask: 'By task', chargeByHours: 'By estimated hours',
+    chargeActive: 'active', chargeCommands: 'request(s)', chargeLate: 'late',
+    chargeContributions: 'contribution(s)',
+    chargeNoEstimate: 'not enough estimates: counting tasks',
+    pilotageNothingToValidate: 'Nothing to validate.',
+    pilotageAlerts: 'Alerts',
+    pilotageNoAlert: 'No alert.',
+    alertBadge: 'Alert',
+    alertWaiting: 'waiting for',
+    alertValidation: 'awaiting validation for',
+    alertNoDueDate: 'request without due date',
+    alertUrgentPoint: 'urgent point open for',
+    alertSnooze: 'Snooze',
+    alertSnoozed: 'Alert snoozed for 7 days',
+    alertSnoozedCount: 'snoozed',
+    pilotagePoints: 'Points awaiting a decision',
+    pilotagePointsCount: 'point(s)',
+    pilotageUrgent: 'urgent',
+    pilotageNoPoint: 'No pending point.',
+    pilotageOpenMeeting: 'Open meeting',
+    pilotageCommandStats: 'Requests: period statistics',
+    pilotagePeriodLabel: 'Period:',
+    statCommandsReceived: 'Received', statCommandsClosed: 'Closed', statCommandsOpen: 'Open',
+    statAvgDelay: 'Average delay', statTotal: 'Total',
+    pilotageSettings: 'Overview: tracked items and alerts',
+    pilotageSettingsHint: 'An item joins the feed as soon as it matches an active rule.',
+    pilotageRule: 'Criterion', pilotageMatching: 'Matching items',
+    pilotageSuiviTag: 'Tracking tag',
+    pilotageMaxFil: 'Max items shown',
+    thresholdWaiting: 'Long wait (days)',
+    thresholdValidation: 'Stalled validation (days)',
+    thresholdUrgent: 'Untreated urgent point (days)',
+    searchContributor: 'Pick a bureau',
+    contribInclude: '+ my contributions',
+    contribIncludeTitle: 'Include tasks led by another bureau this one contributes to',
     fieldStartDate: 'Start date',
     fieldDueDate: 'Due date',
     fieldCategory: 'Category',
@@ -742,6 +1078,8 @@ var currentProjectId = null; // null = all projects
 var currentFilterRole = null;
 var currentFilterAssignee = null; // user Name
 var currentFilterCategory = null;
+var currentFilterBureau = null;   // lot 1 : filtre bureau pilote
+var includeContrib = false;       // lot 1 : inclure les tâches où ce bureau contribue
 var currentFilterTag = null;
 var mineOnly = false; // "Mes projets" : projets créés par moi OU où je suis assigné
 var activeTimers = {}; // taskId -> startTime (for running timers)
@@ -832,6 +1170,29 @@ async function loadSettings() {
     if (_settingsCache.automation_rules) {
       try { automationRules = JSON.parse(_settingsCache.automation_rules.value); } catch (e2) { automationRules = []; }
     }
+    if (_settingsCache.commandes_axis) commandesAxis = _settingsCache.commandes_axis.value || commandesAxis;
+    if (_settingsCache.pilotage) {
+      try {
+        var plSaved = JSON.parse(_settingsCache.pilotage.value);
+        pilotage = {
+          rules: Object.assign({}, DEFAULT_PILOTAGE.rules, plSaved.rules || {}),
+          thresholds: Object.assign({}, DEFAULT_PILOTAGE.thresholds, plSaved.thresholds || {}),
+          chargeMode: plSaved.chargeMode || DEFAULT_PILOTAGE.chargeMode,
+          suiviTag: plSaved.suiviTag || DEFAULT_PILOTAGE.suiviTag,
+          maxFil: plSaved.maxFil || DEFAULT_PILOTAGE.maxFil
+        };
+      } catch (e4) {}
+    }
+    restoreSnoozed();
+    if (_settingsCache.meeting_recurrence) {
+      try {
+        var mrSaved = JSON.parse(_settingsCache.meeting_recurrence.value);
+        meetingRecurrence = {
+          horizon_days: mrSaved.horizon_days || DEFAULT_MEETING_RECURRENCE.horizon_days,
+          types: Object.assign({}, DEFAULT_MEETING_RECURRENCE.types, mrSaved.types || {})
+        };
+      } catch (e3) {}
+    }
     if (_settingsCache.notify_concerned) {
       notifyConcernedEnabled = _settingsCache.notify_concerned.value !== 'false';
     }
@@ -906,6 +1267,9 @@ var columnMapping = {
     priority: 'Priority',
     assignee: 'Assignee',
     group: 'Group_Name',
+    contributors: 'Contributors',
+    statusSince: 'Status_Since',
+    archivedAt: 'Archived_At',
     startDate: 'Start_Date',
     dueDate: 'Due_Date',
     category: 'Category',
@@ -1731,6 +2095,9 @@ function switchTab(tabId) {
   if (tabId === 'table') renderTableView();
   if (tabId === 'gantt') renderGanttView();
   if (tabId === 'templates') renderTemplatesView();
+  if (tabId === 'points') renderPointsView();
+  if (tabId === 'meetings') renderMeetingView();
+  if (tabId === 'pilotage') renderPilotageView();
   if (tabId === 'stats') renderStatsView();
   if (tabId === 'team') renderTeamView();
   if (tabId === 'settings') renderSettingsView();
@@ -1769,6 +2136,9 @@ async function ensureTables() {
           { id: 'Priority', type: 'Choice', widgetOptions: JSON.stringify({ choices: ['high', 'medium', 'low'] }) },
           { id: 'Assignee', type: 'Text' },
           { id: 'Group_Name', type: 'Text' },
+          { id: 'Contributors', type: 'Text' },
+          { id: 'Status_Since', type: 'Date' },
+          { id: 'Archived_At', type: 'Date' },
           { id: 'Start_Date', type: 'Date' },
           { id: 'Due_Date', type: 'Date' },
           { id: 'Category', type: 'Text' },
@@ -1964,6 +2334,18 @@ async function ensureTables() {
       console.log('[GristPM] Migration Project_Id ignorée :', e.message);
     }
 
+    // Migration lot 1 : concourants, horodatage du statut, date d'archivage
+    try {
+      var taskColsLot1 = Object.keys(await grist.docApi.fetchTable(TASKS_TABLE));
+      var lot1Mig = [];
+      if (taskColsLot1.indexOf('Contributors') === -1) lot1Mig.push(['AddColumn', TASKS_TABLE, 'Contributors', { type: 'Text' }]);
+      if (taskColsLot1.indexOf('Status_Since') === -1) lot1Mig.push(['AddColumn', TASKS_TABLE, 'Status_Since', { type: 'Date' }]);
+      if (taskColsLot1.indexOf('Archived_At') === -1) lot1Mig.push(['AddColumn', TASKS_TABLE, 'Archived_At', { type: 'Date' }]);
+      if (lot1Mig.length) { await grist.docApi.applyUserActions(lot1Mig); console.log('[GristPM] Colonnes lot 1 ajoutées à PM_Tasks'); }
+    } catch (e) {
+      console.log('[GristPM] Migration lot 1 ignorée :', e.message);
+    }
+
     // Migration Group_Name / Tag / Recurrence sur PM_Templates
     try {
       var tplCols = Object.keys(await grist.docApi.fetchTable(TEMPLATES_TABLE));
@@ -2009,7 +2391,10 @@ async function ensureTables() {
         ['task_status', TASKS_TABLE, 'Status', 'Statut', true, 'Status'],
         ['task_priority', TASKS_TABLE, 'Priority', 'Priorité', true, 'Priority'],
         ['task_assignee', TASKS_TABLE, 'Assignee', 'Assigné à', false, 'Assignee'],
-        ['task_group', TASKS_TABLE, 'Group_Name', 'Groupe', false, 'Group_Name'],
+        ['task_group', TASKS_TABLE, 'Group_Name', 'Bureau menant', false, 'Group_Name'],
+        ['task_contributors', TASKS_TABLE, 'Contributors', 'Concourants', false, 'Contributors'],
+        ['task_status_since', TASKS_TABLE, 'Status_Since', 'Statut depuis', false, 'Status_Since'],
+        ['task_archived_at', TASKS_TABLE, 'Archived_At', 'Date d\'archivage', false, 'Archived_At'],
         ['task_start_date', TASKS_TABLE, 'Start_Date', 'Date début', false, 'Start_Date'],
         ['task_due_date', TASKS_TABLE, 'Due_Date', 'Échéance', false, 'Due_Date'],
         ['task_category', TASKS_TABLE, 'Category', 'Catégorie', false, 'Category'],
@@ -2052,6 +2437,56 @@ async function ensureTables() {
       await grist.docApi.applyUserActions([
         ['BulkAddRecord', CONFIG_TABLE, configRecords.map(function() { return null; }), configRecords]
       ]);
+    }
+
+    // Lot 2 : réunions et points
+    if (existingTables.indexOf('PM_Reunions') === -1) {
+      await grist.docApi.applyUserActions([
+        ['AddTable', 'PM_Reunions', [
+          { id: 'Type', type: 'Text' },
+          { id: 'Bureau', type: 'Text' },
+          { id: 'Date', type: 'Date' },
+          { id: 'Statut', type: 'Text' },
+          { id: 'Notes', type: 'Text' },
+          { id: 'Ordre_Du_Jour', type: 'Text' }
+        ]]
+      ]);
+      console.log('[GristPM] PM_Reunions créée');
+    }
+    if (existingTables.indexOf('PM_Meeting_Notes') === -1) {
+      await grist.docApi.applyUserActions([
+        ['AddTable', 'PM_Meeting_Notes', [
+          { id: 'Task_Id', type: 'Int' },
+          { id: 'Meeting_Id', type: 'Int' },
+          { id: 'Objet', type: 'Text' },
+          { id: 'Note', type: 'Text' },
+          { id: 'Suite', type: 'Text' },
+          { id: 'Created_At', type: 'Date' }
+        ]]
+      ]);
+      console.log('[GristPM] PM_Meeting_Notes créée');
+    }
+    if (existingTables.indexOf('PM_Points') === -1) {
+      await grist.docApi.applyUserActions([
+        ['AddTable', 'PM_Points', [
+          { id: 'Task_Id', type: 'Int' },
+          { id: 'Bureau', type: 'Text' },
+          { id: 'Type', type: 'Text' },
+          { id: 'Importance', type: 'Text' },
+          { id: 'Destinataire', type: 'Text' },
+          { id: 'Meeting_Id', type: 'Int' },
+          { id: 'Intitule', type: 'Text' },
+          { id: 'Contexte', type: 'Text' },
+          { id: 'Statut', type: 'Text' },
+          { id: 'Suite_Donnee', type: 'Text' },
+          { id: 'Decide_Le', type: 'Date' },
+          { id: 'Reunion_Initiale', type: 'Int' },
+          { id: 'Nb_Reports', type: 'Int' },
+          { id: 'Cree_Par', type: 'Text' },
+          { id: 'Cree_Le', type: 'Date' }
+        ]]
+      ]);
+      console.log('[GristPM] PM_Points créée');
     }
 
     // Create PM_Settings table for widget preferences (shared across users)
@@ -2213,11 +2648,29 @@ async function cleanupEmptyDraftTasks() {
 }
 
 async function loadAllData() {
+  // Perf : une seule salve de requêtes, en parallèle, plutôt que ~18 allers-retours
+  // séquentiels. Les erreurs par table restent isolées (table absente, droits).
+  if (_loadAllInFlight) return _loadAllInFlight;           // un chargement suffit
+  _loadAllInFlight = (async function() {
   // Load column mapping first
   await loadColumnMapping();
+
+  var _pre = {};
+  var _tablesToLoad = [TASKS_TABLE, USERS_TABLE, GROUPS_TABLE, TEMPLATES_TABLE, SUBTASKS_TABLE,
+    DEPENDENCIES_TABLE, COMMENTS_TABLE, ATTACHMENTS_TABLE, TIME_ENTRIES_TABLE, CUSTOM_FIELDS_TABLE,
+    CUSTOM_FIELD_VALUES_TABLE, CATEGORIES_TABLE, TAGS_TABLE, PROJECTS_TABLE, NOTIFICATIONS_TABLE,
+    ACTIVITY_LOG_TABLE, MEETINGS_TABLE, POINTS_TABLE, MEETING_NOTES_TABLE];
+  await Promise.all(_tablesToLoad.map(function(name) {
+    return grist.docApi.fetchTable(name).then(function(d) { _pre[name] = d; })
+      .catch(function() { _pre[name] = null; });
+  }));
+  var _fetch = function(name) {
+    if (_pre[name] === null || _pre[name] === undefined) throw new Error('table indisponible : ' + name);
+    return _pre[name];
+  };
   
   try {
-    var taskData = await grist.docApi.fetchTable(TASKS_TABLE);
+    var taskData = _fetch(TASKS_TABLE);
     tasks = [];
     if (taskData && taskData.id) {
       for (var i = 0; i < taskData.id.length; i++) {
@@ -2245,6 +2698,12 @@ async function loadAllData() {
         task.Priority = taskData[priorityCol] ? taskData[priorityCol][i] : 'medium';
         task.Assignee = taskData[assigneeCol] ? taskData[assigneeCol][i] : '';
         task.Group_Name = taskData[groupCol] ? taskData[groupCol][i] : '';
+        var contribCol = getColumnName('tasks', 'contributors');
+        task.Contributors = taskData[contribCol] ? (taskData[contribCol][i] || '') : '';
+        var sinceCol = resolveTaskCol(taskData, getColumnName('tasks', 'statusSince'), ['Status_Since', 'Statut_Since', 'Statut_depuis']);
+        var archCol = resolveTaskCol(taskData, getColumnName('tasks', 'archivedAt'), ['Archived_At', 'Date_Archivage', 'Archive_At']);
+        task.Status_Since = sinceCol && taskData[sinceCol] ? (taskData[sinceCol][i] || null) : null;
+        task.Archived_At = archCol && taskData[archCol] ? (taskData[archCol][i] || null) : null;
         task.Start_Date = taskData[startDateCol] ? taskData[startDateCol][i] : null;
         task.Due_Date = taskData[dueDateCol] ? taskData[dueDateCol][i] : null;
         task.Category = taskData[categoryCol] ? taskData[categoryCol][i] : '';
@@ -2269,7 +2728,7 @@ async function loadAllData() {
   }
 
   try {
-    var userData = await grist.docApi.fetchTable(USERS_TABLE);
+    var userData = _fetch(USERS_TABLE);
     users = [];
     if (userData && userData.id) {
       var nameCol = getColumnName('users', 'name');
@@ -2292,7 +2751,7 @@ async function loadAllData() {
   }
 
   try {
-    var groupData = await grist.docApi.fetchTable(GROUPS_TABLE);
+    var groupData = _fetch(GROUPS_TABLE);
     groups = [];
     if (groupData && groupData.id) {
       for (var i = 0; i < groupData.id.length; i++) {
@@ -2308,7 +2767,7 @@ async function loadAllData() {
   }
 
   try {
-    var tplData = await grist.docApi.fetchTable(TEMPLATES_TABLE);
+    var tplData = _fetch(TEMPLATES_TABLE);
     templates = [];
     if (tplData && tplData.id) {
       for (var i = 0; i < tplData.id.length; i++) {
@@ -2332,7 +2791,7 @@ async function loadAllData() {
   }
 
   try {
-    var subtaskData = await grist.docApi.fetchTable(SUBTASKS_TABLE);
+    var subtaskData = _fetch(SUBTASKS_TABLE);
     subtasks = [];
     if (subtaskData && subtaskData.id) {
       for (var i = 0; i < subtaskData.id.length; i++) {
@@ -2361,7 +2820,7 @@ async function loadAllData() {
   }
 
   try {
-    var depData = await grist.docApi.fetchTable(DEPENDENCIES_TABLE);
+    var depData = _fetch(DEPENDENCIES_TABLE);
     dependencies = [];
     if (depData && depData.id) {
       for (var i = 0; i < depData.id.length; i++) {
@@ -2378,7 +2837,7 @@ async function loadAllData() {
   }
 
   try {
-    var commentData = await grist.docApi.fetchTable(COMMENTS_TABLE);
+    var commentData = _fetch(COMMENTS_TABLE);
     comments = [];
     if (commentData && commentData.id) {
       for (var i = 0; i < commentData.id.length; i++) {
@@ -2396,7 +2855,7 @@ async function loadAllData() {
   }
 
   try {
-    var attData = await grist.docApi.fetchTable(ATTACHMENTS_TABLE);
+    var attData = _fetch(ATTACHMENTS_TABLE);
     attachments = [];
     if (attData && attData.id) {
       for (var i = 0; i < attData.id.length; i++) {
@@ -2416,7 +2875,7 @@ async function loadAllData() {
   }
 
   try {
-    var timeData = await grist.docApi.fetchTable(TIME_ENTRIES_TABLE);
+    var timeData = _fetch(TIME_ENTRIES_TABLE);
     timeEntries = [];
     if (timeData && timeData.id) {
       for (var i = 0; i < timeData.id.length; i++) {
@@ -2436,7 +2895,7 @@ async function loadAllData() {
   }
 
   try {
-    var cfData = await grist.docApi.fetchTable(CUSTOM_FIELDS_TABLE);
+    var cfData = _fetch(CUSTOM_FIELDS_TABLE);
     customFields = [];
     if (cfData && cfData.id) {
       for (var i = 0; i < cfData.id.length; i++) {
@@ -2456,7 +2915,7 @@ async function loadAllData() {
   }
 
   try {
-    var cfvData = await grist.docApi.fetchTable(CUSTOM_FIELD_VALUES_TABLE);
+    var cfvData = _fetch(CUSTOM_FIELD_VALUES_TABLE);
     customFieldValues = [];
     if (cfvData && cfvData.id) {
       for (var i = 0; i < cfvData.id.length; i++) {
@@ -2473,7 +2932,7 @@ async function loadAllData() {
   }
 
   try {
-    var catData = await grist.docApi.fetchTable(CATEGORIES_TABLE);
+    var catData = _fetch(CATEGORIES_TABLE);
     categories = [];
     if (catData && catData.id) {
       var nameCol = getColumnName('categories', 'name');
@@ -2495,7 +2954,7 @@ async function loadAllData() {
   }
 
   try {
-    var tagData = await grist.docApi.fetchTable(TAGS_TABLE);
+    var tagData = _fetch(TAGS_TABLE);
     tags = [];
     if (tagData && tagData.id) {
       var nameCol = getColumnName('tags', 'name');
@@ -2514,7 +2973,7 @@ async function loadAllData() {
   }
 
   try {
-    var projData = await grist.docApi.fetchTable(PROJECTS_TABLE);
+    var projData = _fetch(PROJECTS_TABLE);
     projects = [];
     if (projData && projData.id) {
       var nameCol = getColumnName('projects', 'name');
@@ -2541,8 +3000,11 @@ async function loadAllData() {
     projects = [];
   }
 
+  loadPointsAndMeetingsFrom(_pre[MEETINGS_TABLE], _pre[POINTS_TABLE]);
+  loadMeetingNotesFrom(_pre[MEETING_NOTES_TABLE]);
+
   try {
-    var notifData = await grist.docApi.fetchTable(NOTIFICATIONS_TABLE);
+    var notifData = _fetch(NOTIFICATIONS_TABLE);
     pmNotifications = [];
     if (notifData && notifData.id) {
       for (var ni = 0; ni < notifData.id.length; ni++) {
@@ -2563,7 +3025,7 @@ async function loadAllData() {
   }
 
   try {
-    var logData = await grist.docApi.fetchTable(ACTIVITY_LOG_TABLE);
+    var logData = _fetch(ACTIVITY_LOG_TABLE);
     activityLog = [];
     if (logData && logData.id) {
       for (var ai = 0; ai < logData.id.length; ai++) {
@@ -2585,7 +3047,12 @@ async function loadAllData() {
   await cleanupEmptyDraftTasks();
   renderProjectSelector();
   refreshAllViews();
+  updatePointsTabBadge();
+  if (document.querySelector('.tab-btn.active') && document.querySelector('.tab-btn.active').getAttribute('data-tab') === 'points') renderPointsView();
+  })();
+  try { await _loadAllInFlight; } finally { _loadAllInFlight = null; }
 }
+
 
 function roleLabel(role) {
   if (role === 'admin') return t('roleAdmin');
@@ -2640,6 +3107,15 @@ function renderProjectSelector() {
     if (val) personOptions.push({ value: val, label: label });
   });
   html += buildFilterCombo('person', currentLang === 'fr' ? '— Personne —' : '— Person —', personOptions, currentFilterAssignee, filterByAssignee);
+
+  // Filtre Bureau pilote (lot 1)
+  var bureauOptions = knownBureaus().map(function(b) { return { value: b, label: b }; });
+  html += buildFilterCombo('bureau', t('filterBureau'), bureauOptions, currentFilterBureau, filterByBureau);
+  if (currentFilterBureau) {
+    html += '<button type="button" class="filter-combo-btn' + (includeContrib ? ' active' : '') + '"';
+    html += ' style="width:auto;padding:0 10px;" title="' + sanitize(t('contribIncludeTitle')) + '"';
+    html += ' onclick="toggleIncludeContrib()">' + sanitize(t('contribInclude')) + '</button>';
+  }
 
   // Filtre Catégorie
   var allCategories = [];
@@ -2702,7 +3178,7 @@ function renderProjectSelector() {
     html += '<button class="btn-icon" onclick="toggleMyProjects()" title="' + (currentLang === 'fr' ? 'Mes projets : créés par moi ou qui me sont assignés' : 'My projects: created by or assigned to me') + '" style="width:auto;padding:0 12px;font-size:12px;font-weight:600;' + (mineOnly ? 'background:#6366f1;color:#fff;border-color:#6366f1;' : '') + '">👤 ' + (currentLang === 'fr' ? 'Mes projets' : 'My projects') + '</button>';
   }
 
-  if (currentFilterRole || currentFilterAssignee || currentFilterCategory || currentFilterTag || currentProjectId || mineOnly) {
+  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentProjectId || mineOnly) {
     html += '<button class="btn-icon" onclick="resetFilters()" title="' + (currentLang === 'fr' ? 'Réinitialiser les filtres' : 'Reset filters') + '" style="color:#ef4444;">✕</button>';
   }
 
@@ -2717,7 +3193,7 @@ function renderProjectSelector() {
     var appEl = document.querySelector('.app-container') || document.body;
     appEl.insertBefore(banner, appEl.firstChild);
   }
-  if (currentFilterRole || currentFilterAssignee || currentFilterCategory || currentFilterTag || currentProjectId || mineOnly) {
+  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentProjectId || mineOnly) {
     var proj2 = currentProjectId ? projects.find(function(p) { return p.id === currentProjectId; }) : null;
     var c2 = (proj2 && proj2.Color) ? proj2.Color : '#6366f1';
     var bits = [];
@@ -2728,6 +3204,7 @@ function renderProjectSelector() {
       var displayName = u ? (u.Name || u.Email) : currentFilterAssignee;
       bits.push('👤 ' + sanitize(displayName));
     }
+    if (currentFilterBureau) bits.push('👥 ' + sanitize(currentFilterBureau) + (includeContrib ? ' + contributions' : ''));
     if (currentFilterCategory) bits.push('📁 ' + sanitize(currentFilterCategory));
     if (currentFilterTag) bits.push('🏷️ ' + sanitize(currentFilterTag));
     if (proj2) bits.push('🎯 ' + sanitize(proj2.Name));
@@ -3034,7 +3511,8 @@ function persistFilters() {
   try {
     localStorage.setItem(filtersStorageKey(), JSON.stringify({
       role: currentFilterRole, assignee: currentFilterAssignee,
-      category: currentFilterCategory, tag: currentFilterTag, mineOnly: mineOnly
+      category: currentFilterCategory, tag: currentFilterTag, mineOnly: mineOnly,
+      bureau: currentFilterBureau, contrib: includeContrib
     }));
   } catch (e) {}
 }
@@ -3060,6 +3538,10 @@ function sanitizeRestoredFilters() {
     var tagFound = tags.some(function(tg) { return String(tg.Name || '').trim() === tagKey; });
     if (!tagFound) currentFilterTag = null;
   }
+  if (currentFilterBureau && knownBureaus().indexOf(String(currentFilterBureau).trim()) === -1) {
+    currentFilterBureau = null;
+    includeContrib = false;
+  }
   if (currentProjectId && !projects.some(function(pr) { return pr.id === currentProjectId; })) {
     currentProjectId = null;
   }
@@ -3073,6 +3555,8 @@ function restoreFilters() {
     currentFilterCategory = s.category || null;
     currentFilterTag = s.tag || null;
     mineOnly = !!s.mineOnly;
+    currentFilterBureau = s.bureau || null;
+    includeContrib = !!s.contrib;
   } catch (e) {}
   try { var sp = localStorage.getItem(projectStorageKey()); currentProjectId = sp ? (parseInt(sp) || null) : null; } catch (e) {}
   sanitizeRestoredFilters();
@@ -3112,6 +3596,2028 @@ function filterByAssignee(name) {
   refreshAllViews();
 }
 
+// ---- Lot 1 : bureau pilote -------------------------------------------------
+// Liste des bureaux connus : référentiel PM_Groups + valeurs présentes sur les tâches
+function knownBureaus() {
+  var set = {};
+  (groups || []).forEach(function(g) { if (g && g.Name) set[String(g.Name).trim()] = true; });
+  (tasks || []).forEach(function(t) { if (t.Group_Name) set[String(t.Group_Name).trim()] = true; });
+  return Object.keys(set).filter(Boolean).sort();
+}
+
+// Bureaux contributeurs d'une tâche (stockés en texte séparé par des virgules)
+function taskContributors(t) {
+  return String((t && t.Contributors) || '').split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+}
+
+// Bureau de l'utilisateur connecté (PM_Users.Group_Name), '' si inconnu
+function myBureau() {
+  var u = currentUserEmail ? findUserByIdent(currentUserEmail) : null;
+  return u && u.Group_Name ? String(u.Group_Name).trim() : '';
+}
+
+function filterByBureau(val) {
+  currentFilterBureau = val || null;
+  if (!currentFilterBureau) includeContrib = false;
+  persistFilters();
+  renderProjectSelector();
+  refreshAllViews();
+}
+
+function toggleIncludeContrib() {
+  includeContrib = !includeContrib;
+  persistFilters();
+  renderProjectSelector();
+  refreshAllViews();
+}
+
+// Retrouve une colonne dans les données chargées : nom mappé d'abord, puis
+// variantes connues, puis comparaison insensible à la casse et aux accents.
+// Évite qu'une colonne créée à la main sous un autre nom passe inaperçue.
+function resolveTaskCol(tableData, mappedName, candidates) {
+  if (!tableData) return null;
+  if (mappedName && tableData[mappedName]) return mappedName;
+  var list = candidates || [];
+  for (var i = 0; i < list.length; i++) if (tableData[list[i]]) return list[i];
+  var norm = function(x) { return String(x || '').toLowerCase().replace(/[^a-z]/g, ''); };
+  var wanted = {};
+  [mappedName].concat(list).forEach(function(c) { if (c) wanted[norm(c)] = true; });
+  var cols = Object.keys(tableData);
+  for (var j = 0; j < cols.length; j++) if (wanted[norm(cols[j])]) return cols[j];
+  return null;
+}
+
+// =============================================================================
+// LOT 2 — POINTS ET RÉUNIONS
+// Un « point » est un arbitrage ou une information porté devant le chef de
+// bureau, le sous-directeur ou le chef de service, à l'occasion d'une réunion.
+// =============================================================================
+
+var POINTS_TABLE = 'PM_Points';
+var MEETINGS_TABLE = 'PM_Reunions';
+
+var pmPoints = [];    // points chargés
+var pmMeetings = [];  // occurrences de réunion chargées
+var _loadAllInFlight = null; // chargement complet en cours, pour éviter les doublons
+
+// Types de réunion : libellé, bureau requis, destinataire correspondant
+var MEETING_TYPES = {
+  bilat_bureau:    { fr: 'Bilatérale chef de bureau', en: 'Bureau head 1:1',     needsBureau: true,  dest: 'bureau' },
+  reunion_bureau:  { fr: 'Réunion de bureau',         en: 'Bureau meeting',       needsBureau: true,  dest: 'bureau' },
+  bilat_sd:        { fr: 'Bilatérale sous-directeur', en: 'Deputy director 1:1',  needsBureau: true,  dest: 'sd' },
+  reunion_sd:      { fr: 'Réunion de sous-direction', en: 'Sub-directorate meet.',needsBureau: false, dest: 'sd' },
+  bilat_cs:        { fr: 'Bilatérale chef de service',en: 'Service head 1:1',     needsBureau: false, dest: 'cs' },
+  reunion_service: { fr: 'Réunion de service',        en: 'Service meeting',      needsBureau: false, dest: 'cs' }
+};
+
+var DEST_LABELS = {
+  bureau: { fr: 'Chef de bureau',  en: 'Bureau head' },
+  sd:     { fr: 'Sous-directeur',  en: 'Deputy director' },
+  cs:     { fr: 'Chef de service', en: 'Service head' }
+};
+
+// Récurrence par défaut : jours entre deux occurrences, jour de semaine imposé
+// (0 = dimanche … 6 = samedi ; null = pas de contrainte), activation.
+var DEFAULT_MEETING_RECURRENCE = {
+  horizon_days: 90,
+  types: {
+    bilat_bureau:    { enabled: false, every: 14, weekday: null },
+    reunion_bureau:  { enabled: false, every: 7,  weekday: 2 },
+    bilat_sd:        { enabled: true,  every: 14, weekday: null },
+    reunion_sd:      { enabled: true,  every: 7,  weekday: 1 },
+    bilat_cs:        { enabled: true,  every: 14, weekday: null },
+    reunion_service: { enabled: false, every: 7,  weekday: 1 }
+  }
+};
+var meetingRecurrence = JSON.parse(JSON.stringify(DEFAULT_MEETING_RECURRENCE));
+
+function meetingTypeLabel(type) {
+  var m = MEETING_TYPES[type];
+  if (!m) return type;
+  return currentLang === 'fr' ? m.fr : m.en;
+}
+function destLabel(dest) {
+  var d = DEST_LABELS[dest];
+  if (!d) return dest;
+  return currentLang === 'fr' ? d.fr : d.en;
+}
+function pointImportanceLabel(imp) {
+  if (currentLang !== 'fr') return imp;
+  return imp === 'urgent' ? 'Urgent' : (imp === 'moyen' ? 'Moyen' : 'Faible');
+}
+
+// --- Dates : helpers en secondes epoch, calés sur minuit UTC ----------------
+function dayStart(sec) { return Math.floor(Number(sec) / 86400) * 86400; }
+function todayStart() { return dayStart(Date.now() / 1000); }
+function addDays(sec, n) { return Number(sec) + n * 86400; }
+function weekdayOf(sec) { return new Date(Number(sec) * 1000).getUTCDay(); }
+
+// Avance une date jusqu'au prochain jour de semaine voulu (inclus)
+function alignToWeekday(sec, weekday) {
+  if (weekday === null || weekday === undefined) return sec;
+  var d = dayStart(sec);
+  for (var i = 0; i < 7; i++) {
+    if (weekdayOf(d) === Number(weekday)) return d;
+    d = addDays(d, 1);
+  }
+  return d;
+}
+
+function formatMeetingDate(sec) {
+  if (!sec) return '--';
+  var d = new Date(Number(sec) * 1000);
+  var j = String(d.getUTCDate()).padStart(2, '0');
+  var m = String(d.getUTCMonth() + 1).padStart(2, '0');
+  return j + '/' + m + '/' + d.getUTCFullYear();
+}
+
+function meetingLabel(meeting) {
+  if (!meeting) return '';
+  var lbl = meetingTypeLabel(meeting.Type);
+  if (meeting.Bureau) lbl += ' · ' + meeting.Bureau;
+  return lbl + ' · ' + formatMeetingDate(meeting.Date);
+}
+
+// --- Accès aux données ------------------------------------------------------
+function meetingById(id) {
+  return pmMeetings.find(function(m) { return Number(m.id) === Number(id); }) || null;
+}
+function pointsOfTask(taskId) {
+  return pmPoints.filter(function(p) { return Number(p.Task_Id) === Number(taskId); });
+}
+function openPointsOfTask(taskId) {
+  return pointsOfTask(taskId).filter(function(p) { return p.Statut !== 'traite'; });
+}
+function isMeetingPast(m) {
+  return m && Number(m.Date) < todayStart();
+}
+
+// Réunions à venir correspondant à un destinataire, pour un bureau donné
+function upcomingMeetingsFor(dest, bureau) {
+  return pmMeetings
+    .filter(function(m) {
+      var mt = MEETING_TYPES[m.Type];
+      if (!mt || mt.dest !== dest) return false;
+      if (m.Statut === 'cloturee') return false;
+      if (Number(m.Date) < todayStart()) return false;
+      if (mt.needsBureau && bureau && String(m.Bureau || '') !== String(bureau)) return false;
+      return true;
+    })
+    .sort(function(a, b) { return Number(a.Date) - Number(b.Date); });
+}
+
+// --- Génération des occurrences selon la récurrence paramétrée -------------
+// Crée les réunions manquantes jusqu'à l'horizon, sans jamais toucher aux
+// occurrences existantes : décaler une date à la main reste possible.
+async function ensureMeetingOccurrences() {
+  try {
+    var horizon = Number(meetingRecurrence.horizon_days || 90);
+    var limit = addDays(todayStart(), horizon);
+    var toCreate = [];
+
+    Object.keys(MEETING_TYPES).forEach(function(type) {
+      var cfg = (meetingRecurrence.types || {})[type];
+      if (!cfg || !cfg.enabled) return;
+      var every = Math.max(1, Number(cfg.every || 7));
+      var targets = MEETING_TYPES[type].needsBureau ? knownBureaus() : [''];
+
+      targets.forEach(function(bureau) {
+        var existing = pmMeetings.filter(function(m) {
+          return m.Type === type && String(m.Bureau || '') === String(bureau);
+        }).sort(function(a, b) { return Number(a.Date) - Number(b.Date); });
+
+        var last = existing.length ? Number(existing[existing.length - 1].Date) : null;
+        var next = last !== null ? addDays(last, every) : alignToWeekday(todayStart(), cfg.weekday);
+        if (last === null && next < todayStart()) next = addDays(next, 7);
+
+        var guard = 0;
+        while (next <= limit && guard < 60) {
+          guard++;
+          var aligned = cfg.weekday === null || cfg.weekday === undefined ? next : alignToWeekday(next, cfg.weekday);
+          var clash = pmMeetings.concat(toCreate).some(function(m) {
+            return m.Type === type && String(m.Bureau || '') === String(bureau) && Number(m.Date) === Number(aligned);
+          });
+          if (!clash && aligned >= todayStart()) {
+            toCreate.push({ Type: type, Bureau: bureau, Date: aligned, Statut: 'planifiee' });
+          }
+          next = addDays(aligned, every);
+        }
+      });
+    });
+
+    if (!toCreate.length) return 0;
+    var actions = toCreate.map(function(r) { return ['AddRecord', MEETINGS_TABLE, null, r]; });
+    await grist.docApi.applyUserActions(actions);
+    console.log('[GristPM] ' + toCreate.length + ' occurrence(s) de réunion créée(s)');
+    return toCreate.length;
+  } catch (e) {
+    console.log('[GristPM] Génération des réunions ignorée :', e.message);
+    return 0;
+  }
+}
+
+// --- Chargement -------------------------------------------------------------
+// Variante sans requête : exploite des tables déjà chargées (chargement groupé)
+function loadPointsAndMeetingsFrom(md, pd) {
+  pmMeetings = [];
+  if (md && md.id) {
+    for (var i = 0; i < md.id.length; i++) {
+      pmMeetings.push({
+        id: md.id[i],
+        Type: md.Type ? md.Type[i] : '',
+        Bureau: md.Bureau ? (md.Bureau[i] || '') : '',
+        Date: md.Date ? md.Date[i] : null,
+        Statut: md.Statut ? (md.Statut[i] || 'planifiee') : 'planifiee',
+        Notes: md.Notes ? (md.Notes[i] || '') : '',
+        Ordre_Du_Jour: md.Ordre_Du_Jour ? (md.Ordre_Du_Jour[i] || '') : ''
+      });
+    }
+  }
+  pmPoints = [];
+  if (pd && pd.id) {
+    for (var j = 0; j < pd.id.length; j++) {
+      pmPoints.push({
+        id: pd.id[j],
+        Task_Id: pd.Task_Id ? pd.Task_Id[j] : null,
+        Bureau: pd.Bureau ? (pd.Bureau[j] || '') : '',
+        Type: pd.Type ? (pd.Type[j] || 'arbitrage') : 'arbitrage',
+        Importance: pd.Importance ? (pd.Importance[j] || 'moyen') : 'moyen',
+        Destinataire: pd.Destinataire ? (pd.Destinataire[j] || 'sd') : 'sd',
+        Meeting_Id: pd.Meeting_Id ? pd.Meeting_Id[j] : null,
+        Intitule: pd.Intitule ? (pd.Intitule[j] || '') : '',
+        Contexte: pd.Contexte ? (pd.Contexte[j] || '') : '',
+        Statut: pd.Statut ? (pd.Statut[j] || 'ouvert') : 'ouvert',
+        Suite_Donnee: pd.Suite_Donnee ? (pd.Suite_Donnee[j] || '') : '',
+        Decide_Le: pd.Decide_Le ? pd.Decide_Le[j] : null,
+        Reunion_Initiale: pd.Reunion_Initiale ? pd.Reunion_Initiale[j] : null,
+        Nb_Reports: pd.Nb_Reports ? (Number(pd.Nb_Reports[j]) || 0) : 0,
+        Cree_Par: pd.Cree_Par ? (pd.Cree_Par[j] || '') : '',
+        Cree_Le: pd.Cree_Le ? pd.Cree_Le[j] : null
+      });
+    }
+  }
+}
+
+// Rechargement ciblé (après création ou modification d'un point)
+async function loadPointsAndMeetings() {
+  try {
+    var both = await Promise.all([
+      grist.docApi.fetchTable(MEETINGS_TABLE).catch(function() { return null; }),
+      grist.docApi.fetchTable(POINTS_TABLE).catch(function() { return null; })
+    ]);
+    loadPointsAndMeetingsFrom(both[0], both[1]);
+  } catch (e) { pmMeetings = []; pmPoints = []; }
+}
+
+// --- Création d'un point ----------------------------------------------------
+var pointDraft = null;
+
+function openPointModal(taskId) {
+  var task = tasks.find(function(t) { return t.id === taskId; });
+  if (!task) return;
+  pointDraft = {
+    pointId: null,
+    taskId: taskId,
+    type: 'arbitrage',
+    importance: 'moyen',
+    dest: 'sd',
+    meetingId: null,
+    intitule: '',
+    contexte: ''
+  };
+  var firstMeeting = upcomingMeetingsFor('sd', task.Group_Name)[0];
+  pointDraft.meetingId = firstMeeting ? firstMeeting.id : null;
+  drawPointModal();
+}
+
+// Ouvre un point existant pour le modifier
+function editPoint(pointId) {
+  var p = pmPoints.find(function(x) { return x.id === Number(pointId); });
+  if (!p) return;
+  pointDraft = {
+    pointId: p.id,
+    taskId: Number(p.Task_Id),
+    type: p.Type,
+    importance: p.Importance,
+    dest: p.Destinataire,
+    meetingId: p.Meeting_Id || null,
+    intitule: p.Intitule || '',
+    contexte: p.Contexte || ''
+  };
+  drawPointModal();
+}
+
+async function deletePoint(pointId) {
+  if (!confirm(t('pointDeleteConfirm'))) return;
+  try {
+    await grist.docApi.applyUserActions([['RemoveRecord', POINTS_TABLE, Number(pointId)]]);
+    closePointModal(null, true);
+    await loadPointsAndMeetings();
+    showToast(t('pointDeleted'), 'success');
+    refreshAllViews();
+    if (typeof renderMeetingView === 'function') renderMeetingView();
+    if (typeof renderPointsView === 'function') renderPointsView();
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+
+function setPointDraft(key, value) {
+  if (!pointDraft) return;
+  pointDraft[key] = value;
+  if (key === 'dest') {
+    var task = tasks.find(function(t) { return t.id === pointDraft.taskId; });
+    var list = upcomingMeetingsFor(value, task ? task.Group_Name : '');
+    pointDraft.meetingId = list.length ? list[0].id : null;
+  }
+  drawPointModal();
+}
+
+function syncPointDraftFields() {
+  var el = document.getElementById('point-intitule');
+  if (el) pointDraft.intitule = el.value;
+  var ctx = document.getElementById('point-contexte');
+  if (ctx) pointDraft.contexte = ctx.value;
+  var sel = document.getElementById('point-meeting');
+  if (sel) pointDraft.meetingId = sel.value ? parseInt(sel.value) : null;
+}
+
+function drawPointModal() {
+  if (!pointDraft) return;
+  syncPointDraftFields();
+  var task = tasks.find(function(t) { return t.id === pointDraft.taskId; });
+  if (!task) return;
+  var meetings = upcomingMeetingsFor(pointDraft.dest, task.Group_Name);
+
+  var seg = function(field, value, label) {
+    var on = pointDraft[field] === value;
+    return '<button type="button" class="point-seg' + (on ? ' on' : '') + '" onclick="setPointDraft(\'' + field + '\',\'' + value + '\')">' + label + '</button>';
+  };
+
+  var html = '<div class="modal-overlay" onclick="closePointModal(event)">';
+  html += '<div class="modal" style="max-width:560px;" onclick="event.stopPropagation()">';
+  html += '<div class="modal-header"><h3>⚖️ ' + (pointDraft.pointId ? t('pointEdit') : t('pointAdd')) + '</h3>';
+  html += '<button class="modal-close" onclick="closePointModal(null, true)">✕</button></div>';
+  html += '<div class="modal-body">';
+  html += '<p style="font-size:12px;color:#64748b;margin:0 0 12px;">' + sanitize(task.Title) + ' · ' + sanitize(task.Group_Name || '--') + '</p>';
+
+  html += '<label class="detail-block-label">' + t('pointType') + '</label><div class="point-seg-row">';
+  html += seg('type', 'arbitrage', t('pointArbitrage')) + seg('type', 'information', t('pointInformation')) + '</div>';
+
+  html += '<label class="detail-block-label">' + t('pointImportance') + '</label><div class="point-seg-row">';
+  html += seg('importance', 'faible', pointImportanceLabel('faible'));
+  html += seg('importance', 'moyen', pointImportanceLabel('moyen'));
+  html += seg('importance', 'urgent', pointImportanceLabel('urgent')) + '</div>';
+
+  html += '<label class="detail-block-label">' + t('pointDest') + '</label><div class="point-seg-row">';
+  html += seg('dest', 'bureau', destLabel('bureau')) + seg('dest', 'sd', destLabel('sd')) + seg('dest', 'cs', destLabel('cs')) + '</div>';
+
+  html += '<label class="detail-block-label">' + t('pointMeeting') + '</label>';
+  html += '<select id="point-meeting" class="form-control">';
+  if (!meetings.length) {
+    html += '<option value="">' + t('pointNoMeeting') + '</option>';
+  } else {
+    meetings.forEach(function(m) {
+      var sel = Number(pointDraft.meetingId) === Number(m.id) ? ' selected' : '';
+      html += '<option value="' + m.id + '"' + sel + '>' + sanitize(meetingLabel(m)) + '</option>';
+    });
+  }
+  html += '</select>';
+
+  html += '<label class="detail-block-label">' + t('pointTitle') + ' *</label>';
+  html += '<input type="text" id="point-intitule" class="form-control" maxlength="200" value="' + sanitize(pointDraft.intitule) + '" placeholder="' + t('pointTitlePlaceholder') + '">';
+
+  html += '<label class="detail-block-label">' + t('pointContext') + '</label>';
+  html += '<textarea id="point-contexte" class="form-control" rows="4" placeholder="' + t('pointContextPlaceholder') + '">' + sanitize(pointDraft.contexte) + '</textarea>';
+
+  html += '</div><div class="modal-footer">';
+  if (pointDraft.pointId) html += '<button class="btn btn-secondary" style="margin-right:auto;color:#dc2626;" onclick="deletePoint(' + pointDraft.pointId + ')">' + t('delete') + '</button>';
+  html += '<button class="btn btn-secondary" onclick="closePointModal(null, true)">' + t('cancel') + '</button>';
+  html += '<button class="btn btn-primary" onclick="savePoint()">' + (pointDraft.pointId ? t('save') : t('pointCreate')) + '</button>';
+  html += '</div></div></div>';
+
+  ensurePointModalContainer();
+  var host = document.getElementById('point-modal-container');
+  if (host) host.innerHTML = html;
+}
+
+function closePointModal(e, force) {
+  if (e && e.target !== e.currentTarget && !force) return;
+  pointDraft = null;
+  var c = document.getElementById('point-modal-container');
+  if (c) c.innerHTML = '';
+}
+
+async function savePoint() {
+  if (!pointDraft) return;
+  syncPointDraftFields();
+  var task = tasks.find(function(t) { return t.id === pointDraft.taskId; });
+  if (!task) return;
+  var intitule = String(pointDraft.intitule || '').trim();
+  if (!intitule) { showToast(t('pointTitleRequired'), 'error'); return; }
+  try {
+    var now = Math.floor(Date.now() / 1000);
+    var rec = {
+      Task_Id: task.id,
+      Bureau: task.Group_Name || '',
+      Type: pointDraft.type,
+      Importance: pointDraft.importance,
+      Destinataire: pointDraft.dest,
+      Meeting_Id: pointDraft.meetingId || null,
+      Intitule: intitule,
+      Contexte: String(pointDraft.contexte || '').trim(),
+      Statut: 'ouvert',
+      Suite_Donnee: '',
+      Reunion_Initiale: pointDraft.meetingId || null,
+      Nb_Reports: 0,
+      Cree_Par: currentUserEmail || '',
+      Cree_Le: now
+    };
+    if (pointDraft.pointId) {
+      delete rec.Cree_Par; delete rec.Cree_Le; delete rec.Statut; delete rec.Reunion_Initiale; delete rec.Nb_Reports;
+      await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, pointDraft.pointId, rec]]);
+    } else {
+      await grist.docApi.applyUserActions([['AddRecord', POINTS_TABLE, null, rec]]);
+      await notifyPoint(rec, 'created', '');
+      logActivity('point_created', task.id, task.Title, intitule);
+    }
+    var wasEdit = !!pointDraft.pointId;
+    closePointModal(null, true);
+    await loadPointsAndMeetings();
+    showToast(wasEdit ? t('pointUpdated') : t('pointCreated'), 'success');
+    refreshAllViews();
+    if (typeof renderMeetingView === 'function') renderMeetingView();
+    if (typeof renderPointsView === 'function') renderPointsView();
+    if (document.getElementById('task-detail-points')) openEditTaskModal(task.id, true);
+  } catch (e) {
+    showToast('Error: ' + e.message, 'error');
+  }
+}
+
+// --- Rendu : bloc Points de la fiche ---------------------------------------
+var pointsHistoryOpen = false;
+function togglePointsHistory(taskId) {
+  pointsHistoryOpen = !pointsHistoryOpen;
+  var host = document.getElementById('task-detail-points');
+  if (host) host.innerHTML = renderTaskPointsBlockInner(taskId);
+}
+
+function pointDestBand(p) {
+  var m = meetingById(p.Meeting_Id);
+  var isCs = p.Destinataire === 'cs';
+  var cls = p.Destinataire === 'bureau' ? 'dest-bureau' : (isCs ? 'dest-cs' : 'dest-sd');
+  var txt = '➜ ' + destLabel(p.Destinataire);
+  txt += ' · ' + (m ? meetingTypeLabel(m.Type).toLowerCase() + ' du ' + formatMeetingDate(m.Date) : t('pointNoMeetingShort'));
+  var extra = '';
+  if (p.Statut === 'remonte_cs') extra += ' <span class="point-band-note">· ' + t('pointEscalated') + '</span>';
+  if (p.Nb_Reports) extra += ' <span class="point-band-note">· ' + t('pointPostponed') + ' ×' + p.Nb_Reports + '</span>';
+  return '<div class="point-band ' + cls + '">' + sanitize(txt) + extra + '</div>';
+}
+
+function renderTaskPointsBlockInner(taskId) {
+  var all = pointsOfTask(taskId);
+  var open = all.filter(function(p) { return p.Statut !== 'traite'; })
+                .sort(function(a, b) { return (a.Destinataire === 'cs' ? 1 : 0) - (b.Destinataire === 'cs' ? 1 : 0); });
+  var done = all.filter(function(p) { return p.Statut === 'traite'; });
+
+  var h = '<div class="point-card">';
+  h += '<div class="point-card-head"><span>⚖️ ' + (open.length > 1 ? t('pointsTitle') : t('pointTitleBlock')) + '</span>';
+  h += '<span class="point-card-count">' + open.length + ' ' + (open.length > 1 ? t('pointOpenPlural') : t('pointOpenSingular'));
+  if (done.length) h += ' · ' + done.length + ' ' + (done.length > 1 ? t('pointDonePlural') : t('pointDoneSingular'));
+  h += '</span></div>';
+
+  if (!open.length) {
+    h += '<div class="point-empty">' + t('pointNoneOpen') + '</div>';
+  } else {
+    open.forEach(function(p) {
+      h += pointDestBand(p);
+      h += '<div class="point-body point-clickable" onclick="editPoint(' + p.id + ')" title="' + sanitize(t('pointEdit')) + '">';
+      h += '<span class="point-pill imp-' + p.Importance + '">' + pointImportanceLabel(p.Importance) + '</span>';
+      h += '<span class="point-pill point-kind">' + (p.Type === 'arbitrage' ? t('pointArbitrage') : t('pointInformation')) + '</span>';
+      h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
+      if (p.Contexte) h += '<div class="point-ctx">' + sanitize(p.Contexte) + '</div>';
+      h += '</div>';
+    });
+  }
+
+  if (done.length) {
+    h += '<div class="point-fold" onclick="togglePointsHistory(' + taskId + ')">';
+    h += '<span>' + t('pointDoneFold') + ' (' + done.length + ')</span><span>' + (pointsHistoryOpen ? '⌃' : '⌄') + '</span></div>';
+    if (pointsHistoryOpen) {
+      done.sort(function(a, b) { return Number(b.Decide_Le || 0) - Number(a.Decide_Le || 0); }).forEach(function(p) {
+        h += '<div class="point-done point-clickable" onclick="editPoint(' + p.id + ')" title="' + sanitize(t('pointEdit')) + '">';
+        h += '<span class="point-pill imp-done">' + t('pointDoneBadge') + (p.Decide_Le ? ' · ' + formatMeetingDate(p.Decide_Le) : '') + '</span>';
+        h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
+        if (p.Suite_Donnee) h += '<div class="point-ctx"><b>' + t('pointOutcome') + ' :</b> ' + sanitize(p.Suite_Donnee) + '</div>';
+        h += '</div>';
+      });
+    }
+  }
+
+  h += '<button class="point-add-btn" onclick="openPointModal(' + taskId + ')">+ ' + t('pointAdd') + '</button>';
+  h += '</div>';
+  return h;
+}
+
+function renderTaskPointsBlock(taskId) {
+  return '<div id="task-detail-points">' + renderTaskPointsBlockInner(taskId) + '</div>';
+}
+
+// --- Rendu : badges de carte ------------------------------------------------
+function renderCardPointBadges(task) {
+  var open = openPointsOfTask(task.id);
+  if (!open.length) return '';
+  var h = '';
+  open.slice(0, 2).forEach(function(p) {
+    var cls = p.Importance === 'urgent' ? 'imp-urgent' : (p.Importance === 'moyen' ? 'imp-moyen' : 'imp-faible');
+    var label = (p.Type === 'arbitrage' ? '⚖️ ' + t('pointArbitrage') : 'ℹ️ ' + t('pointInformation'));
+    label += ' · ' + destLabel(p.Destinataire);
+    if (p.Nb_Reports) label += ' · ' + t('pointPostponed');
+    h += '<span class="point-pill ' + cls + '" title="' + sanitize(p.Intitule) + '">' + label + '</span>';
+  });
+  if (open.length > 2) h += '<span class="point-pill imp-faible">+' + (open.length - 2) + '</span>';
+  return h;
+}
+
+// --- Paramètres : récurrence des réunions ----------------------------------
+function renderMeetingRecurrenceSettings() {
+  var cfg = meetingRecurrence.types || {};
+  var days = currentLang === 'fr'
+    ? ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi']
+    : ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  var h = '<div class="settings-section">';
+  h += '<h3>🗓️ ' + t('meetingRecurrence') + '</h3>';
+  h += '<p class="settings-hint">' + t('meetingRecurrenceHint') + '</p>';
+  h += '<table class="data-table"><thead><tr>';
+  h += '<th>' + t('meetingType') + '</th><th>' + t('meetingEnabled') + '</th><th>' + t('meetingEvery') + '</th><th>' + t('meetingWeekday') + '</th><th>' + t('meetingNext') + '</th>';
+  h += '</tr></thead><tbody>';
+
+  Object.keys(MEETING_TYPES).forEach(function(type) {
+    var c = cfg[type] || { enabled: false, every: 7, weekday: null };
+    var next = pmMeetings.filter(function(m) { return m.Type === type && Number(m.Date) >= todayStart(); })
+                         .sort(function(a, b) { return Number(a.Date) - Number(b.Date); })[0];
+    h += '<tr>';
+    h += '<td>' + meetingTypeLabel(type) + (MEETING_TYPES[type].needsBureau ? ' <span style="color:#94a3b8;font-size:11px;">(' + t('meetingPerBureau') + ')</span>' : '') + '</td>';
+    h += '<td><input type="checkbox" id="mr-en-' + type + '"' + (c.enabled ? ' checked' : '') + ' onchange="saveMeetingRecurrence()"></td>';
+    h += '<td><input type="number" min="1" max="365" id="mr-ev-' + type + '" value="' + (c.every || 7) + '" style="width:70px;" onchange="saveMeetingRecurrence()"> ' + t('meetingDays') + '</td>';
+    h += '<td><select id="mr-wd-' + type + '" onchange="saveMeetingRecurrence()">';
+    h += '<option value=""' + (c.weekday === null || c.weekday === undefined ? ' selected' : '') + '>' + t('meetingAnyDay') + '</option>';
+    for (var d = 0; d < 7; d++) {
+      h += '<option value="' + d + '"' + (Number(c.weekday) === d ? ' selected' : '') + '>' + days[d] + '</option>';
+    }
+    h += '</select></td>';
+    h += '<td>' + (next ? formatMeetingDate(next.Date) : '--') + '</td>';
+    h += '</tr>';
+  });
+  h += '</tbody></table>';
+
+  h += '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">';
+  h += '<label>' + t('meetingHorizon') + ' <input type="number" min="14" max="365" id="mr-horizon" value="' + (meetingRecurrence.horizon_days || 90) + '" style="width:80px;" onchange="saveMeetingRecurrence()"> ' + t('meetingDays') + '</label>';
+  h += '<label>' + t('settingCommandesAxis') + ' <input type="text" id="mr-cmd-axis" value="' + sanitize(commandesAxis) + '" style="width:200px;" onchange="saveCommandesAxis()"></label>';
+  h += '<button class="btn btn-primary" onclick="generateMeetingsNow()">' + t('meetingGenerate') + '</button>';
+  h += '<span style="color:#64748b;font-size:12px;">' + pmMeetings.length + ' ' + t('meetingCount') + '</span>';
+  h += '</div></div>';
+  return h;
+}
+
+function readMeetingRecurrenceForm() {
+  var cfg = { horizon_days: 90, types: {} };
+  var hz = document.getElementById('mr-horizon');
+  cfg.horizon_days = hz ? Math.max(14, parseInt(hz.value) || 90) : 90;
+  Object.keys(MEETING_TYPES).forEach(function(type) {
+    var en = document.getElementById('mr-en-' + type);
+    var ev = document.getElementById('mr-ev-' + type);
+    var wd = document.getElementById('mr-wd-' + type);
+    cfg.types[type] = {
+      enabled: en ? !!en.checked : false,
+      every: ev ? Math.max(1, parseInt(ev.value) || 7) : 7,
+      weekday: wd && wd.value !== '' ? parseInt(wd.value) : null
+    };
+  });
+  return cfg;
+}
+
+async function saveMeetingRecurrence() {
+  meetingRecurrence = readMeetingRecurrenceForm();
+  await saveSetting('meeting_recurrence', JSON.stringify(meetingRecurrence));
+  showToast(t('settingsSaved'), 'success');
+}
+
+async function saveCommandesAxis() {
+  var el = document.getElementById('mr-cmd-axis');
+  if (!el) return;
+  commandesAxis = String(el.value || '').trim() || 'Commandes ponctuelles';
+  await saveSetting('commandes_axis', commandesAxis);
+  showToast(t('settingsSaved'), 'success');
+}
+
+async function generateMeetingsNow() {
+  await saveMeetingRecurrence();
+  var n = await ensureMeetingOccurrences();
+  await loadPointsAndMeetings();
+  showToast(n ? (n + ' ' + t('meetingCreated')) : t('meetingNothingToCreate'), 'success');
+  if (typeof renderSettingsView === 'function') renderSettingsView();
+}
+
+// =============================================================================
+// LOT 5 — ONGLET PILOTAGE
+// Vue d'ensemble du sous-directeur : indicateurs, dossiers suivis, charge par
+// bureau, files d'action et statistiques de commandes. Aucune saisie propre :
+// tout est calculé à partir des tâches, des points et des réunions.
+// =============================================================================
+
+var DEFAULT_PILOTAGE = {
+  rules: { C1: true, C2: true, C3: false, C4: true, C5: false, C6: false, C7: false, C8: false, C9: false, C10: false, C11: false },
+  thresholds: { attente: 21, validation: 7, urgent: 7 },
+  chargeMode: 'count',          // count | hours
+  suiviTag: 'Suivi SD',
+  maxFil: 30
+};
+var pilotage = JSON.parse(JSON.stringify(DEFAULT_PILOTAGE));
+var pilotagePeriod = 'year';     // week | month | quarter | year
+var pilotageSnoozed = {};        // alertes mises en veille : clé -> date de fin
+var pilotageComputedAt = null;
+var pilotKanbanBureau = 'all';
+var pilotKanbanProject = 'all';
+var collapsedPilotKanbanCols = {}; // réduction de colonne, propre au mini-Kanban du pilotage
+
+var PILOTAGE_RULES = {
+  C1:  { fr: 'Marqué « suivi SD »',                 en: 'Manually flagged' },
+  C2:  { fr: 'Commande transmise par le SD',        en: 'Request sent by the deputy director' },
+  C3:  { fr: 'Toute commande',                      en: 'Any request' },
+  C4:  { fr: 'Point en attente de décision',        en: 'Point awaiting a decision' },
+  C5:  { fr: 'En validation sous-dir',              en: 'Awaiting my validation' },
+  C6:  { fr: 'Échéance dans les 7 jours',           en: 'Due within 7 days' },
+  C7:  { fr: 'En retard',                           en: 'Late' },
+  C8:  { fr: 'Transverse à plusieurs bureaux',      en: 'Cross-bureau' },
+  C9:  { fr: 'Sensible',                            en: 'Sensitive' },
+  C10: { fr: 'En attente depuis plus de 21 jours',  en: 'Waiting for over 21 days' },
+  C11: { fr: 'Jalon dans les 30 jours',             en: 'Milestone within 30 days' }
+};
+
+function ruleLabelPilotage(code) {
+  var r = PILOTAGE_RULES[code];
+  return r ? (currentLang === 'fr' ? r.fr : r.en) : code;
+}
+
+// --- Période ----------------------------------------------------------------
+function periodStart() {
+  var now = new Date();
+  if (pilotagePeriod === 'week') return todayStart() - 7 * 86400;
+  if (pilotagePeriod === 'month') return todayStart() - 30 * 86400;
+  if (pilotagePeriod === 'quarter') return todayStart() - 91 * 86400;
+  return Math.floor(Date.UTC(now.getUTCFullYear(), 0, 1) / 1000);
+}
+function setPilotagePeriod(p) { pilotagePeriod = p; renderPilotageView(); }
+function setPilotKanbanBureau(b) { pilotKanbanBureau = b; renderPilotageView(); }
+function setPilotKanbanProject(p) { pilotKanbanProject = p; renderPilotageView(); }
+function togglePilotKanbanCol(key) { collapsedPilotKanbanCols[key] = !collapsedPilotKanbanCols[key]; renderPilotageView(); }
+
+// --- Règles du fil « suivi SD » --------------------------------------------
+function taskIsActive(tk) { return tk.Status !== 'archived' && tk.Status !== 'done'; }
+function taskIsLate(tk) { return tk.Due_Date && Number(tk.Due_Date) < todayStart() && taskIsActive(tk); }
+function taskIsCommande(tk) { return isCommande(tk); }
+function taskHasTag(tk, tag) { return String(tk.Tag || '').split(',').map(function(x) { return x.trim(); }).indexOf(tag) !== -1; }
+
+// Retourne la liste des règles qui font entrer une tâche dans le fil
+function matchedRules(tk) {
+  var r = pilotage.rules, out = [];
+  if (r.C1 && taskHasTag(tk, pilotage.suiviTag)) out.push('C1');
+  if (r.C2 && taskIsCommande(tk) && String(tk.Origine || '').indexOf('sd') !== -1) out.push('C2');
+  if (r.C2 && taskIsCommande(tk) && !tk.Origine) out.push('C2'); // origine non saisie : commande suivie par défaut
+  if (r.C3 && taskIsCommande(tk)) out.push('C3');
+  if (r.C4 && openPointsOfTask(tk.id).some(function(p) { return p.Destinataire !== 'bureau'; })) out.push('C4');
+  if (r.C5 && tk.Status === 'valid_sd') out.push('C5');
+  if (r.C6 && tk.Due_Date && Number(tk.Due_Date) <= todayStart() + 7 * 86400 && Number(tk.Due_Date) >= todayStart()) out.push('C6');
+  if (r.C7 && taskIsLate(tk)) out.push('C7');
+  if (r.C8 && taskContributors(tk).length) out.push('C8');
+  if (r.C9 && taskHasTag(tk, 'Sensible')) out.push('C9');
+  if (r.C10 && tk.Status === 'attente' && statusAgeDays(tk) !== null && statusAgeDays(tk) >= Number(pilotage.thresholds.attente)) out.push('C10');
+  if (r.C11 && hasNearMilestone(tk)) out.push('C11');
+  return out.filter(function(v, i, a) { return a.indexOf(v) === i; });
+}
+
+// Jalon (sous-tâche de type « milestone ») dans les trente jours
+function hasNearMilestone(tk) {
+  var limit = todayStart() + 30 * 86400;
+  return (subtasks || []).some(function(st) {
+    return Number(st.Parent_Task_Id) === Number(tk.id) && isMilestone(st) && st.Due_Date &&
+           Number(st.Due_Date) >= todayStart() && Number(st.Due_Date) <= limit;
+  });
+}
+
+function suiviTasks() {
+  return tasks.filter(taskIsActive)
+    .map(function(tk) { return { task: tk, rules: matchedRules(tk) }; })
+    .filter(function(x) { return x.rules.length; })
+    .sort(function(a, b) {
+      var la = taskIsLate(a.task) ? 0 : 1, lb = taskIsLate(b.task) ? 0 : 1;
+      if (la !== lb) return la - lb;
+      var da = a.task.Due_Date ? Number(a.task.Due_Date) : Infinity;
+      var db = b.task.Due_Date ? Number(b.task.Due_Date) : Infinity;
+      return da - db;
+    });
+}
+
+// --- Fil des dossiers suivis, sous forme de mini-Kanban ---------------------
+// Reprend exactement le rendu des cartes et des colonnes du Kanban principal
+// (mêmes statuts, mêmes couleurs, mêmes badges), mais resserré sur les seuls
+// dossiers suivis, avec ses propres filtres par bureau et par axe.
+function renderPilotFollowedKanban(suivisAll) {
+  var bureauOptions = knownBureaus().filter(function(b) {
+    return suivisAll.some(function(x) { return String(x.task.Group_Name || '') === b; });
+  });
+  var projectMap = {};
+  suivisAll.forEach(function(x) {
+    var pid = x.task.Project_Id || 0;
+    if (!projectMap[pid]) projectMap[pid] = pid ? (getProjectName(pid) || ('#' + pid)) : t('noProject');
+  });
+  var projectIds = Object.keys(projectMap).sort(function(a, b) { return projectMap[a].localeCompare(projectMap[b]); });
+
+  var filtered = suivisAll.filter(function(x) {
+    if (pilotKanbanBureau !== 'all' && String(x.task.Group_Name || '') !== pilotKanbanBureau) return false;
+    if (pilotKanbanProject !== 'all' && String(x.task.Project_Id || 0) !== pilotKanbanProject) return false;
+    return true;
+  });
+  var capped = filtered.slice(0, Number(pilotage.maxFil));
+  var ruleByTask = {};
+  capped.forEach(function(x) { ruleByTask[x.task.id] = x.rules; });
+  var tasksToShow = capped.map(function(x) { return x.task; });
+
+  var h = '<div class="points-group"><div class="points-group-head">';
+  h += '<div><div class="points-group-title">' + t('pilotageFollowed') + ' · ' + filtered.length + '</div>';
+  h += '<div class="points-group-sub">' + t('pilotageActiveRules') + ' : ' + Object.keys(pilotage.rules).filter(function(k) { return pilotage.rules[k]; }).join(', ') + '</div></div>';
+  h += '<button class="btn btn-secondary btn-sm" onclick="switchTab(\'settings\')">' + t('pilotageTune') + '</button></div>';
+
+  if (!suivisAll.length) {
+    h += '<div class="points-empty" style="border:0;padding:16px;">' + t('pilotageNoFollowed') + '</div></div>';
+    return h;
+  }
+
+  h += '<div class="points-filters" style="padding:10px 14px 0;align-items:center;">';
+  h += '<span class="points-filters-label">' + t('fieldGroup') + '</span>';
+  h += '<select class="pilot-kanban-select" onchange="setPilotKanbanBureau(this.value)">';
+  h += '<option value="all"' + (pilotKanbanBureau === 'all' ? ' selected' : '') + '>' + t('pointAll') + '</option>';
+  bureauOptions.forEach(function(b) {
+    h += '<option value="' + sanitize(b) + '"' + (pilotKanbanBureau === b ? ' selected' : '') + '>' + sanitize(b) + '</option>';
+  });
+  h += '</select>';
+  if (projectIds.length > 1) {
+    h += '<span class="points-filters-label" style="margin-left:10px;">' + t('project') + '</span>';
+    h += '<select class="pilot-kanban-select" onchange="setPilotKanbanProject(this.value)">';
+    h += '<option value="all"' + (pilotKanbanProject === 'all' ? ' selected' : '') + '>' + t('pointAll') + '</option>';
+    projectIds.forEach(function(pid) {
+      h += '<option value="' + pid + '"' + (pilotKanbanProject === pid ? ' selected' : '') + '>' + sanitize(projectMap[pid]) + '</option>';
+    });
+    h += '</select>';
+  }
+  h += '</div>';
+
+  if (!filtered.length) {
+    h += '<div class="points-empty" style="border:0;padding:16px;">' + t('pilotageNoFollowed') + '</div></div>';
+    return h;
+  }
+
+  var statuses = getKanbanStatuses();
+  h += '<div class="kanban-board pilot-kanban-board" id="pilot-kanban-board" style="padding:10px 14px 14px;">';
+  statuses.forEach(function(st) {
+    var colTasks = tasksToShow.filter(function(tk) { return tk.Status === st.key; });
+    var dotStyle = st.color ? 'display:inline-block;width:10px;height:10px;border-radius:50%;background:' + st.color + ';margin-right:6px;' : 'display:none;';
+    var headerStyle = st.color ? 'border-bottom-color:' + st.color + ';color:' + st.color + ';' : '';
+    var label = (st.emoji ? st.emoji + ' ' : '') + (currentLang === 'fr' ? st.label_fr : st.label_en);
+    var isCollapsed = !!collapsedPilotKanbanCols[st.key];
+
+    if (isCollapsed) {
+      var collapsedStyle = st.color ? 'background:' + st.color + '15;border-left:3px solid ' + st.color + ';color:' + st.color + ';' : '';
+      h += '<div class="kanban-column kanban-column-collapsed ' + (st.cssClass || 'col-custom') + '" onclick="togglePilotKanbanCol(\'' + sanitize(st.key) + '\')" title="' + sanitize(label) + '" style="' + collapsedStyle + '">';
+      h += '<div class="kanban-col-header-collapsed"><span class="col-collapse-icon">⇄</span>';
+      h += '<span class="col-collapsed-label">' + sanitize(label) + ' (' + colTasks.length + ')</span></div></div>';
+      return;
+    }
+
+    h += '<div class="kanban-column ' + (st.cssClass || 'col-custom') + '">';
+    h += '<div class="kanban-col-header" style="' + headerStyle + '">';
+    h += '<div style="display:flex;align-items:center;gap:4px;"><span style="' + dotStyle + '"></span>' + label +
+         ' <span class="col-count">' + colTasks.length + '</span></div>';
+    var collapseColor = st.color ? 'color:' + st.color + ';background:white;' : '';
+    h += '<button class="col-add" onclick="togglePilotKanbanCol(\'' + sanitize(st.key) + '\')" title="' + (currentLang === 'fr' ? 'Réduire' : 'Collapse') + '" style="' + collapseColor + '">⇄</button>';
+    h += '</div>';
+    h += '<div class="kanban-cards" data-groupby="status" data-value="' + sanitize(st.key) + '" data-field="Status" ondragover="onDragOver(event)" ondrop="onDrop(event)" ondragleave="onDragLeave(event)">';
+    if (!colTasks.length) {
+      h += '<div class="kanban-empty"><div class="kanban-empty-icon">📝</div>' + t('noTasks') + '</div>';
+    } else {
+      colTasks.forEach(function(tk) {
+        var rules = ruleByTask[tk.id] || [];
+        var badges = rules.map(function(code) {
+          return '<span class="point-pill point-kind" title="' + sanitize(ruleLabelPilotage(code)) + '">' + code + '</span>';
+        }).join('');
+        h += '<div class="pilot-kanban-card-wrap">' + renderTaskCard(tk) +
+             (badges ? '<div style="padding:0 2px 6px;">' + badges + '</div>' : '') + '</div>';
+      });
+    }
+    h += '</div></div>';
+  });
+  h += '</div>';
+
+  if (filtered.length > tasksToShow.length) {
+    h += '<div class="points-empty" style="border:0;padding:10px 14px;">' + (filtered.length - tasksToShow.length) + ' ' + t('pilotageMore') + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+// --- Charge par bureau ------------------------------------------------------
+function bureauCharge(bureau) {
+  var list = tasks.filter(function(tk) { return taskIsActive(tk) && String(tk.Group_Name || '') === bureau; });
+  var byStatus = {};
+  getKanbanStatuses().forEach(function(st) { byStatus[st.key] = 0; });
+  var hours = 0, withEstimate = 0;
+  list.forEach(function(tk) {
+    if (byStatus[tk.Status] === undefined) byStatus[tk.Status] = 0;
+    byStatus[tk.Status]++;
+    var h = Number(tk.Estimated_Hours || 0);
+    if (h > 0) { hours += h; withEstimate++; }
+  });
+  return {
+    bureau: bureau, list: list, byStatus: byStatus, total: list.length, hours: hours,
+    withEstimate: withEstimate,
+    commandes: list.filter(taskIsCommande).length,
+    late: list.filter(taskIsLate).length,
+    contributions: tasks.filter(function(tk) { return taskIsActive(tk) && taskContributors(tk).indexOf(bureau) !== -1; }).length
+  };
+}
+
+// La pondération n'a de sens que si les heures sont renseignées
+function chargeValue(c) {
+  if (pilotage.chargeMode !== 'hours') return c.total;
+  if (!c.total || c.withEstimate / c.total < 0.5) return c.total;
+  var median = medianEstimate(c.list);
+  var val = 0;
+  c.list.forEach(function(tk) { val += Number(tk.Estimated_Hours || 0) > 0 ? Number(tk.Estimated_Hours) : median; });
+  return Math.round(val);
+}
+function chargeIsWeighted(c) {
+  return pilotage.chargeMode === 'hours' && c.total > 0 && c.withEstimate / c.total >= 0.5;
+}
+function medianEstimate(list) {
+  var vals = list.map(function(tk) { return Number(tk.Estimated_Hours || 0); }).filter(function(v) { return v > 0; }).sort(function(a, b) { return a - b; });
+  if (!vals.length) return 0;
+  var mid = Math.floor(vals.length / 2);
+  return vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+}
+
+// --- Alertes ----------------------------------------------------------------
+function pilotageAlerts() {
+  var th = pilotage.thresholds, out = [];
+  tasks.filter(taskIsActive).forEach(function(tk) {
+    if (taskIsLate(tk)) out.push({ key: 'late-' + tk.id, sev: 'red', label: tk.Title, detail: tk.Group_Name + ' · ' + t('taskLate'), taskId: tk.id });
+    var age = statusAgeDays(tk);
+    if (tk.Status === 'attente' && age !== null && age >= Number(th.attente))
+      out.push({ key: 'wait-' + tk.id, sev: 'amber', label: tk.Title, detail: tk.Group_Name + ' · ' + t('alertWaiting') + ' ' + age + ' ' + t('meetingDays'), taskId: tk.id });
+    if (tk.Status === 'valid_sd' && age !== null && age >= Number(th.validation))
+      out.push({ key: 'val-' + tk.id, sev: 'amber', label: tk.Title, detail: tk.Group_Name + ' · ' + t('alertValidation') + ' ' + age + ' ' + t('meetingDays'), taskId: tk.id });
+    if (taskIsCommande(tk) && !tk.Due_Date)
+      out.push({ key: 'nodue-' + tk.id, sev: 'grey', label: tk.Title, detail: tk.Group_Name + ' · ' + t('alertNoDueDate'), taskId: tk.id });
+  });
+  pmPoints.filter(function(p) { return p.Statut !== 'traite'; }).forEach(function(p) {
+    if (p.Nb_Reports) out.push({ key: 'post-' + p.id, sev: 'amber', label: p.Intitule, detail: p.Bureau + ' · ' + t('pointPostponed') + ' ×' + p.Nb_Reports, taskId: p.Task_Id });
+    var ageP = p.Cree_Le ? Math.floor((Date.now() / 1000 - Number(p.Cree_Le)) / 86400) : null;
+    if (p.Importance === 'urgent' && ageP !== null && ageP >= Number(th.urgent))
+      out.push({ key: 'urg-' + p.id, sev: 'red', label: p.Intitule, detail: p.Bureau + ' · ' + t('alertUrgentPoint') + ' ' + ageP + ' ' + t('meetingDays'), taskId: p.Task_Id });
+  });
+  var now = Math.floor(Date.now() / 1000);
+  return out.filter(function(a) { return !pilotageSnoozed[a.key] || pilotageSnoozed[a.key] < now; })
+            .sort(function(a, b) { return (a.sev === 'red' ? 0 : a.sev === 'amber' ? 1 : 2) - (b.sev === 'red' ? 0 : b.sev === 'amber' ? 1 : 2); });
+}
+function snoozedAlertsCount() {
+  var now = Math.floor(Date.now() / 1000);
+  return Object.keys(pilotageSnoozed).filter(function(k) { return pilotageSnoozed[k] > now; }).length;
+}
+function snoozeAlert(key) {
+  pilotageSnoozed[key] = Math.floor(Date.now() / 1000) + 7 * 86400;
+  try { localStorage.setItem('pm-pilotage-snooze', JSON.stringify(pilotageSnoozed)); } catch (e) {}
+  showToast(t('alertSnoozed'), 'success');
+  renderPilotageView();
+}
+function restoreSnoozed() {
+  try {
+    var raw = localStorage.getItem('pm-pilotage-snooze');
+    if (raw) pilotageSnoozed = JSON.parse(raw) || {};
+  } catch (e) { pilotageSnoozed = {}; }
+}
+
+// --- Statistiques de commandes ---------------------------------------------
+function commandStats(bureau) {
+  var from = periodStart();
+  var all = tasks.filter(function(tk) { return taskIsCommande(tk) && (!bureau || String(tk.Group_Name || '') === bureau); });
+  var recues = all.filter(function(tk) { return Number(tk.Created_At || 0) >= from; });
+  var closes = all.filter(function(tk) { return tk.Archived_At && Number(tk.Archived_At) >= from; });
+  var delays = closes.filter(function(tk) { return tk.Created_At; })
+                     .map(function(tk) { return (Number(tk.Archived_At) - Number(tk.Created_At)) / 86400; });
+  var avg = delays.length ? Math.round(delays.reduce(function(a, b) { return a + b; }, 0) / delays.length) : null;
+  return { recues: recues.length, closes: closes.length, delay: avg, delayBase: delays.length, encours: all.filter(taskIsActive).length };
+}
+
+// --- Rendu ------------------------------------------------------------------
+function canSeePilotage() {
+  if (isOwner) return true;
+  var me = currentUserEmail ? findUserByIdent(currentUserEmail) : null;
+  return !!(me && me.Role === 'admin');
+}
+
+function renderPilotageView() {
+  var host = document.getElementById('pilotage-content');
+  if (!host) return;
+  if (!canSeePilotage()) {
+    host.innerHTML = '<div class="points-empty">🔒 ' + t('pilotageLocked') + '</div>';
+    return;
+  }
+  pilotageComputedAt = new Date();
+  var aValider = tasks.filter(function(tk) { return tk.Status === 'valid_sd'; });
+  var stats = commandStats(null);
+  var suivis = suiviTasks();
+  var retards = suivis.filter(function(x) { return taskIsLate(x.task); });
+
+  var h = '';
+
+  // Période
+  h += '<div class="points-filters">';
+  [['week', t('periodWeek')], ['month', t('periodMonth')], ['quarter', t('periodQuarter')], ['year', t('periodYear')]].forEach(function(p) {
+    h += '<button class="chip-filter' + (pilotagePeriod === p[0] ? ' on' : '') + '" onclick="setPilotagePeriod(\'' + p[0] + '\')">' + p[1] + '</button>';
+  });
+  h += '<span class="points-filters-sep"></span><span class="points-filters-label">' + t('pilotageComputedAt') + ' ' +
+       pilotageComputedAt.toLocaleTimeString(currentLang === 'fr' ? 'fr-FR' : 'en-GB') + '</span>';
+  h += '</div>';
+
+  // Indicateurs
+  h += '<div class="pilot-metrics">';
+  h += pilotMetric(t('metricToValidate'), aValider.length, aValider.length > 5);
+  h += pilotMetric(t('metricCommandsOpen'), stats.encours, false);
+  h += pilotMetric(t('metricTrackedLate'), retards.length, retards.length > 3);
+  h += pilotMetric(t('metricCommandsClosed'), stats.closes, false);
+  h += '</div>';
+
+  // Fil des dossiers suivis, sous forme de mini-Kanban (son en-tête est inclus)
+  h += renderPilotFollowedKanban(suivis);
+
+  // Charge par bureau
+  h += renderChargeSection();
+
+  // Files : à valider + alertes
+  h += '<div class="pilot-columns">';
+  h += renderValidationQueue(aValider);
+  h += renderAlertsPanel();
+  h += '</div>';
+
+  // Points ouverts par réunion
+  h += renderPilotagePoints();
+
+  // Statistiques de commandes
+  h += renderCommandStats();
+
+  host.innerHTML = h;
+  setTimeout(function() { fitKanbanHeight('pilot-kanban-board'); fitKanbanWidth('pilot-kanban-board'); }, 0);
+}
+
+function pilotMetric(label, value, alert) {
+  return '<div class="pilot-metric"><div class="pilot-metric-k">' + label + '</div>' +
+         '<div class="pilot-metric-v"' + (alert ? ' style="color:#b91c1c;"' : '') + '>' + value + '</div></div>';
+}
+
+function renderChargeSection() {
+  var bureaux = knownBureaus();
+  var charges = bureaux.map(bureauCharge);
+  var max = Math.max(1, Math.max.apply(null, charges.map(chargeValue)));
+  var statuses = getKanbanStatuses();
+
+  var h = '<div class="points-group"><div class="points-group-head">';
+  h += '<div class="points-group-title">' + t('pilotageCharge') + '</div>';
+  h += '<div><button class="chip-filter' + (pilotage.chargeMode === 'count' ? ' on' : '') + '" onclick="setChargeMode(\'count\')">' + t('chargeByTask') + '</button>';
+  h += '<button class="chip-filter' + (pilotage.chargeMode === 'hours' ? ' on' : '') + '" onclick="setChargeMode(\'hours\')">' + t('chargeByHours') + '</button></div></div>';
+  h += '<div style="padding:12px 14px;">';
+  h += '<div class="legend-row">';
+  statuses.forEach(function(st) {
+    h += '<span class="legend-item"><i style="background:' + st.color + '"></i>' + sanitize(st.label) + '</span>';
+  });
+  h += '</div>';
+
+  charges.forEach(function(c) {
+    var val = chargeValue(c);
+    h += '<div class="charge-row"><span class="charge-name">' + sanitize(c.bureau) + '</span>';
+    h += '<div style="width:' + Math.round(val / max * 100) + '%;min-width:2%;"><div class="charge-bar">';
+    statuses.forEach(function(st) {
+      var n = c.byStatus[st.key] || 0;
+      if (!n || !c.total) return;
+      h += '<span title="' + sanitize(st.label) + ' : ' + n + '" style="width:' + (n / c.total * 100) + '%;background:' + st.color + '"></span>';
+    });
+    h += '</div></div>';
+    h += '<span class="charge-meta">' + c.total + ' ' + t('chargeActive') + ' · ' + c.commandes + ' ' + t('chargeCommands') +
+         ' · ' + c.late + ' ' + t('chargeLate');
+    if (c.contributions) h += ' · ' + c.contributions + ' ' + t('chargeContributions');
+    if (pilotage.chargeMode === 'hours') {
+      h += chargeIsWeighted(c) ? ' · ' + val + ' h' : ' · <span style="color:#b45309;">' + t('chargeNoEstimate') + '</span>';
+    }
+    h += '</span></div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+
+function setChargeMode(mode) {
+  pilotage.chargeMode = mode;
+  savePilotageSettings();
+  renderPilotageView();
+}
+
+function renderValidationQueue(list) {
+  var sorted = list.slice().sort(function(a, b) { return Number(a.Status_Since || 0) - Number(b.Status_Since || 0); });
+  var h = '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('metricToValidate') + '</div>';
+  h += '<div class="points-group-sub">' + sorted.length + '</div></div>';
+  if (!sorted.length) {
+    h += '<div class="points-empty" style="border:0;padding:16px;">' + t('pilotageNothingToValidate') + '</div>';
+  } else {
+    sorted.forEach(function(tk) {
+      var age = statusAgeLabel(tk);
+      h += '<div class="point-row" style="grid-template-columns:100px minmax(0,1fr) 120px;">';
+      h += '<div class="point-row-left"><span class="point-pill point-kind">' + sanitize(tk.Group_Name || '--') + '</span></div>';
+      h += '<div class="point-row-main"><div class="point-label">' + sanitize(tk.Title) + '</div>';
+      h += '<div class="point-ctx">' + (tk.Due_Date ? '📅 ' + formatMeetingDate(tk.Due_Date) : '--') + (age ? ' · ' + age : '') + '</div></div>';
+      h += '<div class="point-row-actions"><button class="btn btn-secondary btn-sm" onclick="openEditTaskModal(' + tk.id + ')">' + t('meetingOpenTask') + '</button></div>';
+      h += '</div>';
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderAlertsPanel() {
+  var alerts = pilotageAlerts();
+  var snoozed = snoozedAlertsCount();
+  var h = '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('pilotageAlerts') + '</div>';
+  h += '<div class="points-group-sub">' + alerts.length + (snoozed ? ' · ' + snoozed + ' ' + t('alertSnoozedCount') : '') + '</div></div>';
+  if (!alerts.length) {
+    h += '<div class="points-empty" style="border:0;padding:16px;">' + t('pilotageNoAlert') + '</div>';
+  } else {
+    alerts.slice(0, 20).forEach(function(a) {
+      var cls = a.sev === 'red' ? 'imp-urgent' : (a.sev === 'amber' ? 'imp-moyen' : 'imp-faible');
+      h += '<div class="point-row" style="grid-template-columns:90px minmax(0,1fr) 150px;">';
+      h += '<div class="point-row-left"><span class="point-pill ' + cls + '">' + t('alertBadge') + '</span></div>';
+      h += '<div class="point-row-main"><div class="point-label">' + sanitize(a.label) + '</div>';
+      h += '<div class="point-ctx">' + sanitize(a.detail) + '</div></div>';
+      h += '<div class="point-row-actions">';
+      if (a.taskId) h += '<button class="btn btn-secondary btn-sm" onclick="openEditTaskModal(' + a.taskId + ')">' + t('meetingOpenTask') + '</button>';
+      h += '<button class="btn btn-secondary btn-sm" onclick="snoozeAlert(\'' + a.key + '\')">' + t('alertSnooze') + '</button>';
+      h += '</div></div>';
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderPilotagePoints() {
+  var mine = pmPoints.filter(function(p) { return p.Statut !== 'traite' && p.Destinataire !== 'bureau'; });
+  var groups = {};
+  mine.forEach(function(p) {
+    var key = p.Meeting_Id ? String(p.Meeting_Id) : 'none';
+    (groups[key] = groups[key] || []).push(p);
+  });
+  var keys = Object.keys(groups).sort(function(a, b) {
+    if (a === 'none') return 1;
+    if (b === 'none') return -1;
+    var ma = meetingById(a), mb = meetingById(b);
+    return Number(ma ? ma.Date : 0) - Number(mb ? mb.Date : 0);
+  });
+
+  var h = '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('pilotagePoints') + '</div>';
+  h += '<div class="points-group-sub">' + mine.length + '</div></div>';
+  if (!keys.length) {
+    h += '<div class="points-empty" style="border:0;padding:16px;">' + t('pilotageNoPoint') + '</div>';
+  } else {
+    keys.forEach(function(k) {
+      var m = k === 'none' ? null : meetingById(k);
+      var urgents = groups[k].filter(function(p) { return p.Importance === 'urgent'; }).length;
+      h += '<div class="point-row" style="grid-template-columns:minmax(0,1fr) 150px;">';
+      h += '<div class="point-row-main"><div class="point-label">' + (m ? sanitize(meetingLabel(m)) : t('pointNoMeetingGroup')) + '</div>';
+      h += '<div class="point-ctx">' + groups[k].length + ' ' + t('pilotagePointsCount') + (urgents ? ' · ' + urgents + ' ' + t('pilotageUrgent') : '') + '</div></div>';
+      h += '<div class="point-row-actions"><button class="btn btn-secondary btn-sm" onclick="goToMeeting(' + (m ? m.id : 0) + ')">' + t('pilotageOpenMeeting') + '</button></div>';
+      h += '</div>';
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+function goToMeeting(meetingId) {
+  if (meetingId) { currentMeetingId = Number(meetingId); showPastMeetings = false; }
+  switchTab('meetings');
+}
+
+function renderCommandStats() {
+  var bureaux = knownBureaus();
+  var h = '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('pilotageCommandStats') + '</div>';
+  h += '<div class="points-group-sub">' + t('pilotagePeriodLabel') + ' ' + formatMeetingDate(periodStart()) + ' → ' + formatMeetingDate(todayStart()) + '</div></div>';
+  h += '<div style="padding:10px 14px;overflow-x:auto;"><table class="data-table"><thead><tr>';
+  h += '<th>' + t('fieldGroup') + '</th><th>' + t('statCommandsReceived') + '</th><th>' + t('statCommandsClosed') + '</th><th>' + t('statCommandsOpen') + '</th><th>' + t('statAvgDelay') + '</th>';
+  h += '</tr></thead><tbody>';
+  bureaux.forEach(function(b) {
+    var s = commandStats(b);
+    h += '<tr><td>' + sanitize(b) + '</td><td>' + s.recues + '</td><td>' + s.closes + '</td><td>' + s.encours + '</td>';
+    h += '<td>' + (s.delay === null ? '--' : s.delay + ' ' + t('meetingDays') + ' <span style="color:#94a3b8;">(' + s.delayBase + ')</span>') + '</td></tr>';
+  });
+  var tot = commandStats(null);
+  h += '<tr style="font-weight:700;"><td>' + t('statTotal') + '</td><td>' + tot.recues + '</td><td>' + tot.closes + '</td><td>' + tot.encours + '</td>';
+  h += '<td>' + (tot.delay === null ? '--' : tot.delay + ' ' + t('meetingDays') + ' <span style="color:#94a3b8;font-weight:400;">(' + tot.delayBase + ')</span>') + '</td></tr>';
+  h += '</tbody></table></div></div>';
+  return h;
+}
+
+// --- Paramètres du pilotage -------------------------------------------------
+function renderPilotageSettings() {
+  var h = '<div class="settings-section"><h3>📊 ' + t('pilotageSettings') + '</h3>';
+  h += '<p class="settings-hint">' + t('pilotageSettingsHint') + '</p>';
+  h += '<table class="data-table"><thead><tr><th>' + t('pilotageRule') + '</th><th>' + t('meetingEnabled') + '</th><th>' + t('pilotageMatching') + '</th></tr></thead><tbody>';
+  Object.keys(PILOTAGE_RULES).forEach(function(code) {
+    var n = tasks.filter(function(tk) { return taskIsActive(tk) && matchedRulesFor(tk, code); }).length;
+    h += '<tr><td><b>' + code + '</b> · ' + ruleLabelPilotage(code) + '</td>';
+    h += '<td><input type="checkbox" id="pl-' + code + '"' + (pilotage.rules[code] ? ' checked' : '') + ' onchange="savePilotageForm()"></td>';
+    h += '<td>' + n + '</td></tr>';
+  });
+  h += '</tbody></table>';
+  h += '<div style="margin-top:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">';
+  h += '<label>' + t('pilotageSuiviTag') + ' <input type="text" id="pl-tag" value="' + sanitize(pilotage.suiviTag) + '" style="width:150px;" onchange="savePilotageForm()"></label>';
+  h += '<label>' + t('pilotageMaxFil') + ' <input type="number" min="5" max="100" id="pl-max" value="' + pilotage.maxFil + '" style="width:70px;" onchange="savePilotageForm()"></label>';
+  h += '</div>';
+  h += '<div style="margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">';
+  h += '<label>' + t('thresholdWaiting') + ' <input type="number" min="1" max="120" id="pl-th-attente" value="' + pilotage.thresholds.attente + '" style="width:70px;" onchange="savePilotageForm()"></label>';
+  h += '<label>' + t('thresholdValidation') + ' <input type="number" min="1" max="60" id="pl-th-valid" value="' + pilotage.thresholds.validation + '" style="width:70px;" onchange="savePilotageForm()"></label>';
+  h += '<label>' + t('thresholdUrgent') + ' <input type="number" min="1" max="60" id="pl-th-urgent" value="' + pilotage.thresholds.urgent + '" style="width:70px;" onchange="savePilotageForm()"></label>';
+  h += '</div></div>';
+  return h;
+}
+
+// Une tâche remplit-elle une règle donnée ? (pour le décompte des paramètres)
+function matchedRulesFor(tk, code) {
+  var saved = pilotage.rules;
+  var probe = {}; Object.keys(saved).forEach(function(k) { probe[k] = false; });
+  probe[code] = true;
+  pilotage.rules = probe;
+  var res = matchedRules(tk).length > 0;
+  pilotage.rules = saved;
+  return res;
+}
+
+async function savePilotageForm() {
+  var cfg = { rules: {}, thresholds: {}, chargeMode: pilotage.chargeMode, suiviTag: pilotage.suiviTag, maxFil: pilotage.maxFil };
+  Object.keys(PILOTAGE_RULES).forEach(function(code) {
+    var el = document.getElementById('pl-' + code);
+    cfg.rules[code] = el ? !!el.checked : !!pilotage.rules[code];
+  });
+  var tag = document.getElementById('pl-tag');
+  var max = document.getElementById('pl-max');
+  var a = document.getElementById('pl-th-attente'), v = document.getElementById('pl-th-valid'), u = document.getElementById('pl-th-urgent');
+  cfg.suiviTag = tag ? (String(tag.value || '').trim() || 'Suivi SD') : pilotage.suiviTag;
+  cfg.maxFil = max ? Math.max(5, parseInt(max.value) || 30) : pilotage.maxFil;
+  cfg.thresholds = {
+    attente: a ? Math.max(1, parseInt(a.value) || 21) : pilotage.thresholds.attente,
+    validation: v ? Math.max(1, parseInt(v.value) || 7) : pilotage.thresholds.validation,
+    urgent: u ? Math.max(1, parseInt(u.value) || 7) : pilotage.thresholds.urgent
+  };
+  pilotage = cfg;
+  await saveSetting('pilotage', JSON.stringify(pilotage));
+  showToast(t('settingsSaved'), 'success');
+}
+
+async function savePilotageSettings() {
+  await saveSetting('pilotage', JSON.stringify(pilotage));
+}
+
+// =============================================================================
+// LOTS 3 ET 4 — VUES DE RÉUNION
+// Une séance se prépare seule : son ordre du jour est l'ensemble des points qui
+// la visent. Les notes se saisissent en séance, puis remontent sur les fiches.
+// =============================================================================
+
+var MEETING_NOTES_TABLE = 'PM_Meeting_Notes';
+var pmMeetingNotes = [];        // notes archivées, par tâche
+var meetingNotesDraft = {};     // saisie en cours : clé "reunion:type:id"
+var currentMeetingId = null;    // séance affichée
+var showPastMeetings = false;   // bascule vers les séances précédentes
+
+var commandesAxis = 'Commandes ponctuelles'; // axe qui identifie les commandes
+
+function noteKey(meetingId, kind, id) { return meetingId + ':' + kind + ':' + id; }
+function getNoteDraft(meetingId, kind, id) { return meetingNotesDraft[noteKey(meetingId, kind, id)] || ''; }
+function setNoteDraft(meetingId, kind, id, value) { meetingNotesDraft[noteKey(meetingId, kind, id)] = value; }
+
+function loadMeetingNotesFrom(nd) {
+  pmMeetingNotes = [];
+  if (nd && nd.id) {
+    for (var i = 0; i < nd.id.length; i++) {
+      pmMeetingNotes.push({
+        id: nd.id[i],
+        Task_Id: nd.Task_Id ? nd.Task_Id[i] : null,
+        Meeting_Id: nd.Meeting_Id ? nd.Meeting_Id[i] : null,
+        Objet: nd.Objet ? (nd.Objet[i] || '') : '',
+        Note: nd.Note ? (nd.Note[i] || '') : '',
+        Suite: nd.Suite ? (nd.Suite[i] || '') : '',
+        Created_At: nd.Created_At ? nd.Created_At[i] : null
+      });
+    }
+  }
+}
+
+function notesOfTask(taskId) {
+  return pmMeetingNotes
+    .filter(function(n) { return Number(n.Task_Id) === Number(taskId); })
+    .sort(function(a, b) { return Number(b.Created_At || 0) - Number(a.Created_At || 0); });
+}
+
+// --- Sélection de la séance -------------------------------------------------
+function meetingsForPicker() {
+  var list = pmMeetings.filter(function(m) {
+    return showPastMeetings ? (m.Statut === 'cloturee' || isMeetingPast(m)) : (m.Statut !== 'cloturee' && !isMeetingPast(m));
+  });
+  list.sort(function(a, b) { return showPastMeetings ? Number(b.Date) - Number(a.Date) : Number(a.Date) - Number(b.Date); });
+  return list;
+}
+
+function selectMeeting(id) { currentMeetingId = Number(id); renderMeetingView(); }
+function togglePastMeetings() { showPastMeetings = !showPastMeetings; currentMeetingId = null; renderMeetingView(); }
+
+// --- Vue principale ---------------------------------------------------------
+function renderMeetingView() {
+  var host = document.getElementById('meetings-content');
+  if (!host) return;
+
+  var picker = meetingsForPicker();
+  if (!picker.length) {
+    host.innerHTML = renderMeetingPicker(picker) + '<div class="points-empty">' + t('meetingNoneScheduled') + '</div>';
+    return;
+  }
+  if (!currentMeetingId || !picker.some(function(m) { return Number(m.id) === Number(currentMeetingId); })) {
+    currentMeetingId = picker[0].id;
+  }
+  var m = meetingById(currentMeetingId);
+  var closed = m.Statut === 'cloturee';
+
+  var h = renderMeetingPicker(picker);
+  h += '<div class="meeting-head">';
+  h += '<div><div class="meeting-title">' + sanitize(meetingLabel(m)) + '</div>';
+  h += '<div class="meeting-sub">' + (closed ? t('meetingClosedOn') + ' · ' + t('meetingReadOnly') : t('meetingAgendaAuto')) + '</div></div>';
+  if (!closed) h += '<button class="btn btn-primary" onclick="closeMeetingFromView(' + m.id + ')">' + t('meetingSaveClose') + '</button>';
+  h += '</div>';
+
+  if (closed) {
+    h += renderClosedMeeting(m);
+  } else if (m.Type === 'reunion_sd') {
+    h += renderSubdirectorateAgenda(m);
+  } else {
+    h += renderBilateralAgenda(m);
+  }
+  host.innerHTML = h;
+}
+
+function renderMeetingPicker(list) {
+  var h = '<div class="points-filters">';
+  h += '<button class="chip-filter' + (showPastMeetings ? '' : ' on') + '" onclick="if(showPastMeetings)togglePastMeetings()">' + t('meetingUpcoming') + '</button>';
+  h += '<button class="chip-filter' + (showPastMeetings ? ' on' : '') + '" onclick="if(!showPastMeetings)togglePastMeetings()">' + t('meetingPrevious') + '</button>';
+  h += '<span class="points-filters-sep"></span>';
+  list.slice(0, 12).forEach(function(m) {
+    var on = Number(m.id) === Number(currentMeetingId);
+    h += '<button class="chip-filter' + (on ? ' on' : '') + '" onclick="selectMeeting(' + m.id + ')">' + sanitize(meetingLabel(m)) + '</button>';
+  });
+  h += '</div>';
+  return h;
+}
+
+// --- Lot 3 : ordre du jour d'une bilatérale --------------------------------
+function renderBilateralAgenda(m) {
+  // Un point décidé reste à l'ordre du jour jusqu'à la clôture de la séance
+  var pts = pmPoints.filter(function(p) { return Number(p.Meeting_Id) === Number(m.id); });
+  var arb = sortPoints(pts.filter(function(p) { return p.Type === 'arbitrage'; }));
+  var inf = sortPoints(pts.filter(function(p) { return p.Type === 'information'; }));
+
+  var h = '';
+  if (m.Type === 'bilat_cs') {
+    h += '<div class="meeting-note-banner">' + t('meetingCsBanner') + '</div>';
+  }
+  h += renderMeetingBlock(t('pointArbitragePlural'), arb, m, true);
+  h += renderMeetingBlock(t('pointInformationPlural'), inf, m, true);
+  h += '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('meetingMisc') + '</div></div>';
+  h += '<div style="padding:10px 14px;">' + noteBox(m.id, 'divers', 0, t('meetingMiscPlaceholder')) + '</div></div>';
+  return h;
+}
+
+function renderMeetingBlock(title, list, m, withActions) {
+  var h = '<div class="points-group"><div class="points-group-head">';
+  h += '<div class="points-group-title">' + title + '</div><div class="points-group-sub">' + list.length + '</div></div>';
+  if (!list.length) {
+    h += '<div class="points-empty" style="border:0;padding:14px;">' + t('pointNoneOpen') + '</div>';
+  } else {
+    list.forEach(function(p) {
+      var decided = p.Statut === 'traite';
+      h += '<div class="point-row' + (decided ? ' point-row-done' : '') + '">';
+      h += '<div class="point-row-left">';
+      h += '<span class="point-pill imp-' + (decided ? 'done' : p.Importance) + '">' + (decided ? t('pointDoneBadge') : pointImportanceLabel(p.Importance)) + '</span>';
+      if (p.Nb_Reports) h += '<span class="point-pill imp-moyen">' + t('pointPostponed') + ' ×' + p.Nb_Reports + '</span>';
+      h += '</div><div class="point-row-main">';
+      h += '<div class="point-label point-clickable" onclick="editPoint(' + p.id + ')" title="' + sanitize(t('pointEdit')) + '">' + sanitize(p.Intitule) + '</div>';
+      if (p.Contexte) h += '<div class="point-ctx">' + sanitize(p.Contexte) + '</div>';
+      var task = tasks.find(function(tk) { return tk.id === Number(p.Task_Id); });
+      h += '<div class="point-ctx">' + (task ? sanitize(task.Title) : '—') + ' · ' + sanitize(p.Bureau || '--') + '</div>';
+      if (decided) {
+        h += '<div class="point-ctx"><b>' + t('pointOutcome') + ' :</b> ' + sanitize(p.Suite_Donnee) + '</div>';
+      } else {
+        h += noteBox(m.id, 'point', p.id, t('meetingNotePoint'));
+      }
+      h += '</div><div class="point-row-actions">';
+      if (withActions && !decided) {
+        h += '<button class="btn btn-primary btn-sm" onclick="decideFromMeeting(' + p.id + ',' + m.id + ')">' + (p.Type === 'arbitrage' ? t('pointDecide') : t('pointAcknowledge')) + '</button>';
+        h += '<button class="btn btn-secondary btn-sm" onclick="postponePoint(' + p.id + ')">' + t('pointPostpone') + '</button>';
+        if (p.Destinataire !== 'cs') h += '<button class="btn btn-secondary btn-sm" onclick="escalatePoint(' + p.id + ')">' + t('pointEscalate') + '</button>';
+      } else if (decided) {
+        h += '<button class="btn btn-secondary btn-sm" onclick="reopenPoint(' + p.id + ')">' + t('pointReopen') + '</button>';
+      }
+      h += '</div></div>';
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+// En séance : si une note a été prise sur le point, elle vaut décision et l'on
+// consigne directement, sans rouvrir un formulaire. Sinon on demande la suite.
+async function decideFromMeeting(pointId, meetingId) {
+  var draft = String(getNoteDraft(meetingId, 'point', pointId) || '').trim();
+  if (draft) {
+    await decidePointWithText(pointId, draft);
+    return;
+  }
+  decidePointPrompt(pointId);
+}
+
+async function decidePointWithText(pointId, suite) {
+  var p = pmPoints.find(function(x) { return x.id === Number(pointId); });
+  if (!p) return;
+  try {
+    await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, Number(pointId), {
+      Statut: 'traite', Suite_Donnee: suite, Decide_Le: Math.floor(Date.now() / 1000)
+    }]]);
+    await notifyPoint(p, 'decided', suite);
+    await loadPointsAndMeetings();
+    showToast(t('pointDecided'), 'success');
+    renderMeetingView();
+    refreshAllViews();
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+
+function noteBox(meetingId, kind, id, placeholder) {
+  var val = getNoteDraft(meetingId, kind, id);
+  return '<textarea class="meeting-note" placeholder="' + sanitize(placeholder) + '" ' +
+    'oninput="setNoteDraft(' + meetingId + ',\'' + kind + '\',' + id + ',this.value)">' + sanitize(val) + '</textarea>';
+}
+
+// --- Lot 4 : réunion de sous-direction -------------------------------------
+function previousMeetingOf(m) {
+  return pmMeetings
+    .filter(function(x) { return x.Type === m.Type && String(x.Bureau || '') === String(m.Bureau || '') && Number(x.Date) < Number(m.Date); })
+    .sort(function(a, b) { return Number(b.Date) - Number(a.Date); })[0] || null;
+}
+
+function isCommande(task) {
+  return String(task.Category || '').trim() === String(commandesAxis).trim();
+}
+
+function renderSubdirectorateAgenda(m) {
+  var prev = previousMeetingOf(m);
+  var since = prev ? Number(prev.Date) : Number(m.Date) - 7 * 86400;
+  var horizon = Number(m.Date) + 7 * 86400;
+  var active = tasks.filter(function(tk) { return tk.Status !== 'archived' && tk.Status !== 'done'; });
+
+  var commandes = active.filter(function(tk) { return isCommande(tk) && Number(tk.Created_At || 0) >= since; });
+  var echeances = active.filter(function(tk) {
+    if (!tk.Due_Date) return false;
+    return Number(tk.Due_Date) <= horizon;
+  }).sort(function(a, b) { return Number(a.Due_Date) - Number(b.Due_Date); });
+  var transverses = active.filter(function(tk) { return taskContributors(tk).length > 0; });
+  var decisions = pmPoints.filter(function(p) { return p.Statut === 'traite' && Number(p.Decide_Le || 0) >= since; });
+  var urgents = pmPoints.filter(function(p) { return p.Statut !== 'traite' && p.Importance === 'urgent'; });
+
+  var h = '<div class="meeting-note-banner">' + t('meetingPeriod') + ' ' + (prev ? formatMeetingDate(prev.Date) : '--') + ' → ' + formatMeetingDate(m.Date) + '</div>';
+  h += renderTaskSection(1, t('sectionCommandes'), commandes, m);
+  h += renderTaskSection(2, t('sectionEcheances'), echeances, m);
+  h += renderTaskSection(3, t('sectionTransverses'), transverses, m);
+  h += renderPointSection(4, t('sectionDecisions'), decisions, m, false);
+  h += renderPointSection(5, t('sectionUrgents'), urgents, m, true);
+  h += '<div class="points-group"><div class="points-group-head"><div class="points-group-title">6. ' + t('meetingMisc') + '</div></div>';
+  h += '<div style="padding:10px 14px;">' + noteBox(m.id, 'divers', 0, t('meetingMiscPlaceholder')) + '</div></div>';
+  return h;
+}
+
+function renderTaskSection(n, title, list, m) {
+  var h = '<div class="points-group"><div class="points-group-head">';
+  h += '<div class="points-group-title">' + n + '. ' + title + '</div><div class="points-group-sub">' + list.length + '</div></div>';
+  if (!list.length) {
+    h += '<div class="points-empty" style="border:0;padding:14px;">' + t('sectionEmpty') + '</div>';
+  } else {
+    list.forEach(function(tk) {
+      var late = tk.Due_Date && Number(tk.Due_Date) < todayStart();
+      h += '<div class="point-row"><div class="point-row-left">';
+      h += '<span class="point-pill point-kind">' + sanitize(tk.Group_Name || '--') + '</span>';
+      if (late) h += '<span class="point-pill imp-urgent">' + t('taskLate') + '</span>';
+      h += '</div><div class="point-row-main">';
+      h += '<div class="point-label">' + sanitize(tk.Title) + '</div>';
+      h += '<div class="point-ctx">' + (tk.Due_Date ? '📅 ' + formatMeetingDate(tk.Due_Date) : '--');
+      var contrib = taskContributors(tk);
+      if (contrib.length) h += ' · ' + t('fieldContributors') + ' : ' + sanitize(contrib.join(', '));
+      h += '</div>';
+      h += noteBox(m.id, 'tache', tk.id, t('meetingNoteTask'));
+      h += '</div><div class="point-row-actions">';
+      h += '<button class="btn btn-secondary btn-sm" onclick="openEditTaskModal(' + tk.id + ')">' + t('meetingOpenTask') + '</button>';
+      h += '<button class="btn btn-secondary btn-sm" onclick="openPointModal(' + tk.id + ')">' + t('pointAdd') + '</button>';
+      h += '</div></div>';
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+function renderPointSection(n, title, list, m, withActions) {
+  var h = '<div class="points-group"><div class="points-group-head">';
+  h += '<div class="points-group-title">' + n + '. ' + title + '</div><div class="points-group-sub">' + list.length + '</div></div>';
+  if (!list.length) {
+    h += '<div class="points-empty" style="border:0;padding:14px;">' + t('sectionEmpty') + '</div>';
+  } else {
+    sortPoints(list).forEach(function(p) {
+      var task = tasks.find(function(tk) { return tk.id === Number(p.Task_Id); });
+      h += '<div class="point-row"><div class="point-row-left">';
+      h += '<span class="point-pill imp-' + (p.Statut === 'traite' ? 'done' : p.Importance) + '">' +
+           (p.Statut === 'traite' ? t('pointDoneBadge') : pointImportanceLabel(p.Importance)) + '</span>';
+      h += '<span class="point-pill point-kind">' + sanitize(p.Bureau || '--') + '</span>';
+      h += '</div><div class="point-row-main">';
+      h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
+      if (p.Suite_Donnee) h += '<div class="point-ctx"><b>' + t('pointOutcome') + ' :</b> ' + sanitize(p.Suite_Donnee) + '</div>';
+      h += '<div class="point-ctx">' + (task ? sanitize(task.Title) : '—') + '</div>';
+      h += noteBox(m.id, 'point', p.id, t('meetingNotePoint'));
+      h += '</div><div class="point-row-actions">';
+      if (withActions && p.Statut !== 'traite') {
+        h += '<button class="btn btn-primary btn-sm" onclick="decideFromMeeting(' + p.id + ',' + m.id + ')">' + t('pointDecide') + '</button>';
+        h += '<button class="btn btn-secondary btn-sm" onclick="postponePoint(' + p.id + ')">' + t('pointPostpone') + '</button>';
+      }
+      h += '</div></div>';
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+// --- Séance clôturée : lecture seule ---------------------------------------
+function renderClosedMeeting(m) {
+  var h = '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('meetingArchive') + '</div></div>';
+  h += '<div style="padding:12px 14px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;">';
+  h += m.Ordre_Du_Jour ? sanitize(m.Ordre_Du_Jour) : '<span style="color:#94a3b8;">' + t('meetingNoArchive') + '</span>';
+  h += '</div></div>';
+  if (m.Notes) {
+    h += '<div class="points-group"><div class="points-group-head"><div class="points-group-title">' + t('meetingNotes') + '</div></div>';
+    h += '<div style="padding:12px 14px;white-space:pre-wrap;font-size:12.5px;line-height:1.6;">' + sanitize(m.Notes) + '</div></div>';
+  }
+  return h;
+}
+
+// --- Clôture : archive, remontée des notes, report des points ---------------
+function buildMeetingArchive(m) {
+  if (!m) return '';
+  var lines = [meetingLabel(m), ''];
+  var pts = pmPoints.filter(function(p) { return Number(p.Meeting_Id) === Number(m.id); });
+  pts.forEach(function(p) {
+    var tk = tasks.find(function(x) { return x.id === Number(p.Task_Id); });
+    lines.push((p.Type === 'arbitrage' ? '[' + t('pointArbitrage') + '] ' : '[' + t('pointInformation') + '] ') +
+      (tk ? tk.Title + ' — ' : '') + p.Intitule + ' (' + (p.Bureau || '--') + ')');
+    if (p.Suite_Donnee) lines.push('   ' + t('pointOutcome') + ' : ' + p.Suite_Donnee);
+    var note = getNoteDraft(m.id, 'point', p.id);
+    if (note) lines.push('   ' + t('meetingNotes') + ' : ' + note);
+  });
+  Object.keys(meetingNotesDraft).forEach(function(k) {
+    var parts = k.split(':');
+    if (Number(parts[0]) !== Number(m.id) || parts[1] !== 'tache') return;
+    var task = tasks.find(function(tk) { return tk.id === Number(parts[2]); });
+    var val = meetingNotesDraft[k];
+    if (!val) return;
+    lines.push((task ? task.Title : '#' + parts[2]) + ' — ' + val);
+  });
+  return lines.join('\n');
+}
+
+async function closeMeetingFromView(meetingId) {
+  var m = meetingById(meetingId);
+  if (!m) return;
+  var open = pmPoints.filter(function(p) { return Number(p.Meeting_Id) === Number(meetingId) && p.Statut !== 'traite'; });
+  var next = nextMeetingAfter(m);
+  var msg = open.length
+    ? t('meetingCloseWithOpen').replace('{n}', open.length).replace('{m}', next ? meetingLabel(next) : t('pointNoMeetingShort'))
+    : t('meetingCloseEmpty');
+  if (!confirm(msg)) return;
+
+  try {
+    var now = Math.floor(Date.now() / 1000);
+    var actions = [['UpdateRecord', MEETINGS_TABLE, meetingId, {
+      Statut: 'cloturee',
+      Ordre_Du_Jour: buildMeetingArchive(m),
+      Notes: getNoteDraft(meetingId, 'divers', 0)
+    }]];
+
+    // Les notes remontent sur la fiche des tâches concernées
+    Object.keys(meetingNotesDraft).forEach(function(k) {
+      var parts = k.split(':');
+      if (Number(parts[0]) !== Number(meetingId)) return;
+      var val = String(meetingNotesDraft[k] || '').trim();
+      if (!val) return;
+      if (parts[1] === 'tache') {
+        actions.push(['AddRecord', MEETING_NOTES_TABLE, null, {
+          Task_Id: Number(parts[2]), Meeting_Id: meetingId, Objet: '', Note: val, Suite: '', Created_At: now
+        }]);
+      } else if (parts[1] === 'point') {
+        var p = pmPoints.find(function(x) { return x.id === Number(parts[2]); });
+        if (p) actions.push(['AddRecord', MEETING_NOTES_TABLE, null, {
+          Task_Id: Number(p.Task_Id), Meeting_Id: meetingId, Objet: p.Intitule, Note: val,
+          Suite: p.Suite_Donnee || '', Created_At: now
+        }]);
+      }
+    });
+
+    // Les points non traités basculent sur la séance suivante
+    open.forEach(function(p) {
+      actions.push(['UpdateRecord', POINTS_TABLE, p.id, {
+        Statut: 'reporte', Meeting_Id: next ? next.id : null, Nb_Reports: Number(p.Nb_Reports || 0) + 1
+      }]);
+    });
+
+    await grist.docApi.applyUserActions(actions);
+    Object.keys(meetingNotesDraft).forEach(function(k) {
+      if (Number(k.split(':')[0]) === Number(meetingId)) delete meetingNotesDraft[k];
+    });
+    await loadAllData();
+    showPastMeetings = true;
+    currentMeetingId = meetingId;
+    showToast(t('meetingClosed') + (open.length ? ' · ' + open.length + ' ' + t('pointPostponedPlural') : ''), 'success');
+    renderMeetingView();
+  } catch (e) {
+    showToast('Error: ' + e.message, 'error');
+  }
+}
+
+// --- Bloc « Notes de séance » de la fiche ----------------------------------
+function renderTaskMeetingNotes(taskId) {
+  var list = notesOfTask(taskId);
+  var h = '<div class="notes-card">';
+  h += '<div class="notes-card-head"><span>📝 ' + t('meetingNotes') + '</span><span class="point-pill imp-moyen">' + list.length + '</span></div>';
+  if (!list.length) {
+    h += '<div class="point-empty">' + t('meetingNotesEmpty') + '</div>';
+  } else {
+    list.forEach(function(n) {
+      var m = meetingById(n.Meeting_Id);
+      h += '<div class="notes-item"><b>' + (m ? sanitize(meetingLabel(m)) : t('meetingUnknown')) + '</b>';
+      if (n.Objet) h += ' <span class="point-pill point-kind">' + sanitize(n.Objet) + '</span>';
+      if (n.Note) h += '<div class="point-ctx">' + sanitize(n.Note) + '</div>';
+      if (n.Suite) h += '<div class="point-ctx"><b>' + t('pointOutcome') + ' :</b> ' + sanitize(n.Suite) + '</div>';
+      h += '</div>';
+    });
+  }
+  h += '</div>';
+  return h;
+}
+
+// =============================================================================
+// LOT 2 (suite) — ONGLET POINTS : ordre du jour et actions
+// =============================================================================
+
+var pointsFilter = { dest: 'all', statut: 'ouverts', meeting: 'all', bureau: 'all', type: 'all' };
+
+function setPointsFilter(key, value) {
+  pointsFilter[key] = value;
+  if (key === 'dest') pointsFilter.meeting = 'all';
+  renderPointsView();
+}
+
+// Un chef de bureau ne voit que sa bilatérale et celle du chef de service ;
+// les règles d'accès Grist restent la barrière réelle, ceci n'est qu'un confort.
+function visiblePoints() {
+  return pmPoints.filter(function(p) {
+    if (pointsFilter.statut === 'ouverts' && p.Statut === 'traite') return false;
+    if (pointsFilter.statut === 'traites' && p.Statut !== 'traite') return false;
+    if (pointsFilter.dest !== 'all' && p.Destinataire !== pointsFilter.dest) return false;
+    if (pointsFilter.type !== 'all' && p.Type !== pointsFilter.type) return false;
+    if (pointsFilter.bureau !== 'all' && String(p.Bureau || '') !== pointsFilter.bureau) return false;
+    if (pointsFilter.meeting !== 'all' && String(p.Meeting_Id || '') !== String(pointsFilter.meeting)) return false;
+    return true;
+  });
+}
+
+var IMP_ORDER = { urgent: 0, moyen: 1, faible: 2 };
+function sortPoints(list) {
+  return list.slice().sort(function(a, b) {
+    var d = (IMP_ORDER[a.Importance] || 9) - (IMP_ORDER[b.Importance] || 9);
+    if (d !== 0) return d;
+    return Number(a.Cree_Le || 0) - Number(b.Cree_Le || 0);
+  });
+}
+
+function openPointsCount() {
+  return pmPoints.filter(function(p) { return p.Statut !== 'traite'; }).length;
+}
+
+function updatePointsTabBadge() {
+  var el = document.getElementById('points-tab-badge');
+  if (!el) return;
+  var n = openPointsCount();
+  el.textContent = n ? String(n) : '';
+  el.style.display = n ? '' : 'none';
+}
+
+function renderPointsView() {
+  var host = document.getElementById('points-content');
+  if (!host) return;
+
+  var list = sortPoints(visiblePoints());
+  var byMeeting = {};
+  list.forEach(function(p) {
+    var key = p.Meeting_Id ? String(p.Meeting_Id) : 'none';
+    (byMeeting[key] = byMeeting[key] || []).push(p);
+  });
+
+  // Groupes ordonnés par date de réunion, « sans réunion » en dernier
+  var keys = Object.keys(byMeeting).sort(function(a, b) {
+    if (a === 'none') return 1;
+    if (b === 'none') return -1;
+    var ma = meetingById(a), mb = meetingById(b);
+    return Number(ma ? ma.Date : 0) - Number(mb ? mb.Date : 0);
+  });
+
+  var h = '';
+
+  // --- barre de filtres ---
+  var chip = function(key, value, label) {
+    var on = pointsFilter[key] === value;
+    return '<button class="chip-filter' + (on ? ' on' : '') + '" onclick="setPointsFilter(\'' + key + '\',\'' + value + '\')">' + label + '</button>';
+  };
+  h += '<div class="points-filters">';
+  h += '<span class="points-filters-label">' + t('pointDest') + '</span>';
+  h += chip('dest', 'all', t('pointAll')) + chip('dest', 'bureau', destLabel('bureau')) + chip('dest', 'sd', destLabel('sd')) + chip('dest', 'cs', destLabel('cs'));
+  h += '<span class="points-filters-sep"></span><span class="points-filters-label">' + t('pointStatus') + '</span>';
+  h += chip('statut', 'ouverts', t('pointOpenFilter')) + chip('statut', 'traites', t('pointDoneFilter')) + chip('statut', 'all', t('pointAll'));
+  h += '<span class="points-filters-sep"></span><span class="points-filters-label">' + t('pointType') + '</span>';
+  h += chip('type', 'all', t('pointAll')) + chip('type', 'arbitrage', t('pointArbitrage')) + chip('type', 'information', t('pointInformation'));
+  var bureaux = knownBureaus();
+  if (bureaux.length > 1) {
+    h += '<span class="points-filters-sep"></span><span class="points-filters-label">' + t('fieldGroup') + '</span>';
+    h += chip('bureau', 'all', t('pointAll'));
+    bureaux.forEach(function(b) { h += chip('bureau', b, sanitize(b)); });
+  }
+  h += '</div>';
+
+  if (!list.length) {
+    h += '<div class="points-empty">' + t('pointNoneFound') + '</div>';
+    host.innerHTML = h;
+    updatePointsTabBadge();
+    return;
+  }
+
+  // --- groupes par réunion ---
+  keys.forEach(function(key) {
+    var m = key === 'none' ? null : meetingById(key);
+    var items = byMeeting[key];
+    var arbitrages = items.filter(function(p) { return p.Type === 'arbitrage'; });
+    var infos = items.filter(function(p) { return p.Type === 'information'; });
+
+    h += '<div class="points-group">';
+    h += '<div class="points-group-head">';
+    h += '<div><div class="points-group-title">' + (m ? sanitize(meetingLabel(m)) : t('pointNoMeetingGroup')) + '</div>';
+    h += '<div class="points-group-sub">' + arbitrages.length + ' ' + t('pointArbitragePlural') + ' · ' + infos.length + ' ' + t('pointInformationPlural');
+    if (m && isMeetingPast(m)) h += ' · <span style="color:#b45309;">' + t('meetingPastWarn') + '</span>';
+    h += '</div></div>';
+    if (m) h += '<button class="btn btn-secondary" onclick="closeMeetingPrompt(' + m.id + ')">' + t('meetingClose') + '</button>';
+    h += '</div>';
+
+    [['pointArbitragePlural', arbitrages], ['pointInformationPlural', infos]].forEach(function(pair) {
+      if (!pair[1].length) return;
+      h += '<div class="points-subhead">' + t(pair[0]) + '</div>';
+      pair[1].forEach(function(p) { h += renderPointRow(p); });
+    });
+    h += '</div>';
+  });
+
+  host.innerHTML = h;
+  updatePointsTabBadge();
+}
+
+function renderPointRow(p) {
+  var task = tasks.find(function(tk) { return tk.id === Number(p.Task_Id); });
+  var done = p.Statut === 'traite';
+  var h = '<div class="point-row">';
+  h += '<div class="point-row-left">';
+  h += '<span class="point-pill imp-' + (done ? 'done' : p.Importance) + '">' + (done ? t('pointDoneBadge') : pointImportanceLabel(p.Importance)) + '</span>';
+  if (p.Statut === 'remonte_cs') h += '<span class="point-pill point-kind">' + t('pointEscalated') + '</span>';
+  if (p.Nb_Reports) h += '<span class="point-pill imp-moyen">' + t('pointPostponed') + ' ×' + p.Nb_Reports + '</span>';
+  h += '</div>';
+
+  h += '<div class="point-row-main">';
+  h += '<div class="point-label">' + sanitize(p.Intitule) + '</div>';
+  if (p.Contexte) h += '<div class="point-ctx">' + sanitize(p.Contexte) + '</div>';
+  h += '<div class="point-ctx">' + (task ? '<a href="#" onclick="event.preventDefault();openEditTaskModal(' + task.id + ')">' + sanitize(task.Title) + '</a>' : '—');
+  h += ' · ' + sanitize(p.Bureau || '--') + ' · ' + destLabel(p.Destinataire) + '</div>';
+  if (done && p.Suite_Donnee) h += '<div class="point-ctx"><b>' + t('pointOutcome') + ' :</b> ' + sanitize(p.Suite_Donnee) + '</div>';
+  h += '</div>';
+
+  h += '<div class="point-row-actions">';
+  if (!done) {
+    h += '<button class="btn btn-primary btn-sm" onclick="decidePointPrompt(' + p.id + ')">' + (p.Type === 'arbitrage' ? t('pointDecide') : t('pointAcknowledge')) + '</button>';
+    h += '<button class="btn btn-secondary btn-sm" onclick="postponePoint(' + p.id + ')">' + t('pointPostpone') + '</button>';
+    if (p.Destinataire !== 'cs') h += '<button class="btn btn-secondary btn-sm" onclick="escalatePoint(' + p.id + ')">' + t('pointEscalate') + '</button>';
+  } else {
+    h += '<button class="btn btn-secondary btn-sm" onclick="reopenPoint(' + p.id + ')">' + t('pointReopen') + '</button>';
+  }
+  h += '</div></div>';
+  return h;
+}
+
+// --- Actions ----------------------------------------------------------------
+async function decidePointPrompt(pointId) {
+  var p = pmPoints.find(function(x) { return x.id === pointId; });
+  if (!p) return;
+  var isArb = p.Type === 'arbitrage';
+  var html = '<div class="modal-overlay" onclick="closePointModal(event)">';
+  html += '<div class="modal" style="max-width:520px;" onclick="event.stopPropagation()">';
+  html += '<div class="modal-header"><h3>' + (isArb ? t('pointDecideTitle') : t('pointAcknowledgeTitle')) + '</h3>';
+  html += '<button class="modal-close" onclick="closePointModal(null, true)">✕</button></div>';
+  html += '<div class="modal-body"><p style="font-size:12px;color:#64748b;margin:0 0 10px;">' + sanitize(p.Intitule) + '</p>';
+  html += '<label class="detail-block-label">' + (isArb ? t('pointDecisionLabel') : t('pointAckLabel')) + '</label>';
+  html += '<textarea id="point-suite" class="form-control" rows="4">' + (isArb ? '' : t('pointAckDefault')) + '</textarea>';
+  html += '</div><div class="modal-footer">';
+  html += '<button class="btn btn-secondary" onclick="closePointModal(null, true)">' + t('cancel') + '</button>';
+  html += '<button class="btn btn-primary" onclick="decidePoint(' + p.id + ')">' + t('validate') + '</button>';
+  html += '</div></div></div>';
+  ensurePointModalContainer();
+  document.getElementById('point-modal-container').innerHTML = html;
+}
+
+async function decidePoint(pointId) {
+  var p = pmPoints.find(function(x) { return x.id === pointId; });
+  if (!p) return;
+  var el = document.getElementById('point-suite');
+  var suite = el ? String(el.value || '').trim() : '';
+  if (!suite) suite = t('pointAckDefault');
+  try {
+    await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, pointId, {
+      Statut: 'traite', Suite_Donnee: suite, Decide_Le: Math.floor(Date.now() / 1000)
+    }]]);
+    await notifyPoint(p, 'decided', suite);
+    closePointModal(null, true);
+    await loadPointsAndMeetings();
+    showToast(t('pointDecided'), 'success');
+    renderPointsView();
+    refreshAllViews();
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+
+// Reporte un point sur la réunion suivante du même type (et du même bureau)
+function nextMeetingAfter(meeting) {
+  if (!meeting) return null;
+  return pmMeetings
+    .filter(function(m) {
+      return m.Type === meeting.Type && String(m.Bureau || '') === String(meeting.Bureau || '')
+        && Number(m.Date) > Number(meeting.Date) && m.Statut !== 'cloturee';
+    })
+    .sort(function(a, b) { return Number(a.Date) - Number(b.Date); })[0] || null;
+}
+
+async function postponePoint(pointId) {
+  var p = pmPoints.find(function(x) { return x.id === pointId; });
+  if (!p) return;
+  var current = meetingById(p.Meeting_Id);
+  var next = nextMeetingAfter(current);
+  try {
+    await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, pointId, {
+      Statut: 'reporte',
+      Meeting_Id: next ? next.id : null,
+      Nb_Reports: Number(p.Nb_Reports || 0) + 1
+    }]]);
+    await notifyPoint(p, 'postponed', next ? meetingLabel(next) : t('pointNoMeetingShort'));
+    await loadPointsAndMeetings();
+    showToast(next ? t('pointPostponedTo') + ' ' + meetingLabel(next) : t('pointPostponedNoMeeting'), 'success');
+    renderPointsView();
+    refreshAllViews();
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+
+// Remonte un point au niveau supérieur : bureau → sous-directeur → chef de service
+async function escalatePoint(pointId) {
+  var p = pmPoints.find(function(x) { return x.id === pointId; });
+  if (!p) return;
+  var nextDest = p.Destinataire === 'bureau' ? 'sd' : 'cs';
+  var target = upcomingMeetingsFor(nextDest, p.Bureau)[0];
+  try {
+    await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, pointId, {
+      Destinataire: nextDest,
+      Meeting_Id: target ? target.id : null,
+      Statut: nextDest === 'cs' ? 'remonte_cs' : 'ouvert'
+    }]]);
+    await notifyPoint(p, 'escalated', destLabel(nextDest));
+    await loadPointsAndMeetings();
+    showToast(t('pointEscalatedTo') + ' ' + destLabel(nextDest) + (target ? ' · ' + meetingLabel(target) : ''), 'success');
+    renderPointsView();
+    refreshAllViews();
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+
+async function reopenPoint(pointId) {
+  try {
+    await grist.docApi.applyUserActions([['UpdateRecord', POINTS_TABLE, pointId, { Statut: 'ouvert', Decide_Le: null }]]);
+    await loadPointsAndMeetings();
+    showToast(t('pointReopened'), 'success');
+    renderPointsView();
+    refreshAllViews();
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+
+// Clôture d'une séance : les points non traités sont reportés, la réunion est archivée
+async function closeMeetingPrompt(meetingId) {
+  var m = meetingById(meetingId);
+  if (!m) return;
+  var open = pmPoints.filter(function(p) { return Number(p.Meeting_Id) === Number(meetingId) && p.Statut !== 'traite'; });
+  var next = nextMeetingAfter(m);
+  var msg = open.length
+    ? t('meetingCloseWithOpen').replace('{n}', open.length).replace('{m}', next ? meetingLabel(next) : t('pointNoMeetingShort'))
+    : t('meetingCloseEmpty');
+  if (!confirm(msg)) return;
+  try {
+    var actions = [['UpdateRecord', MEETINGS_TABLE, meetingId, { Statut: 'cloturee' }]];
+    open.forEach(function(p) {
+      actions.push(['UpdateRecord', POINTS_TABLE, p.id, {
+        Statut: 'reporte', Meeting_Id: next ? next.id : null, Nb_Reports: Number(p.Nb_Reports || 0) + 1
+      }]);
+    });
+    await grist.docApi.applyUserActions(actions);
+    await loadPointsAndMeetings();
+    showToast(t('meetingClosed') + (open.length ? ' · ' + open.length + ' ' + t('pointPostponedPlural') : ''), 'success');
+    renderPointsView();
+    refreshAllViews();
+  } catch (e) { showToast('Error: ' + e.message, 'error'); }
+}
+
+// --- Notifications ----------------------------------------------------------
+// Réutilise PM_Notifications : le relais courriel existant les achemine.
+async function notifyPoint(point, event, extra) {
+  if (!notifyConcernedEnabled) return;
+  try {
+    var task = tasks.find(function(tk) { return tk.id === Number(point.Task_Id); });
+    var titre = task ? task.Title : '';
+    var recipients = [];
+
+    if (event === 'created' || event === 'escalated') {
+      // vers le niveau destinataire : chefs de bureau, sous-directeur…
+      recipients = users.filter(function(u) {
+        if (point.Destinataire === 'bureau') return String(u.Group_Name || '') === String(point.Bureau || '');
+        return u.Role === 'admin'; // sous-directeur et adjoint : propriétaires du document
+      }).map(function(u) { return u.Email; });
+    } else {
+      // décision ou report : retour vers le bureau d'origine
+      recipients = users.filter(function(u) { return String(u.Group_Name || '') === String(point.Bureau || ''); })
+                        .map(function(u) { return u.Email; });
+      if (point.Cree_Par && recipients.indexOf(point.Cree_Par) === -1) recipients.push(point.Cree_Par);
+    }
+    recipients = recipients.filter(Boolean).filter(function(e, i, a) { return a.indexOf(e) === i; });
+    if (!recipients.length) return;
+
+    var msgs = {
+      created: t('notifPointCreated'),
+      decided: t('notifPointDecided'),
+      postponed: t('notifPointPostponed'),
+      escalated: t('notifPointEscalated')
+    };
+    var message = (msgs[event] || '') + ' — ' + point.Intitule + (titre ? ' (' + titre + ')' : '');
+    if (extra) message += ' · ' + extra;
+
+    var actions = recipients.map(function(email) {
+      return ['AddRecord', NOTIFICATIONS_TABLE, null, {
+        Task_Id: point.Task_Id || null,
+        User_Email: email,
+        Type: 'point_' + event,
+        Message: message,
+        Is_Read: false,
+        Created_At: Math.floor(Date.now() / 1000)
+      }];
+    });
+    await grist.docApi.applyUserActions(actions);
+  } catch (e) {
+    console.log('[GristPM] Notification de point ignorée :', e.message);
+  }
+}
+
+// ---- Horodatage des changements de statut (prérequis des lots 2 à 5) --------
+// Renseigne Status_Since à chaque changement de statut, et Archived_At à l'archivage.
+// À appliquer sur tout enregistrement qui écrit le statut d'une tâche.
+function stampStatusChange(record, oldStatus, newStatus) {
+  if (!record) return record;
+  if (!newStatus || String(oldStatus || '') === String(newStatus)) return record;
+  var now = Math.floor(Date.now() / 1000);
+  setField(record, 'tasks', 'statusSince', now);
+  if (newStatus === 'archived') {
+    setField(record, 'tasks', 'archivedAt', now);
+  } else if (oldStatus === 'archived') {
+    setField(record, 'tasks', 'archivedAt', null); // restauration : la clôture précédente ne vaut plus
+  }
+  return record;
+}
+
+// Ancienneté du statut courant, en jours entiers ; null si inconnue
+function statusAgeDays(task) {
+  if (!task || !task.Status_Since) return null;
+  var v = Number(task.Status_Since);
+  if (!isFinite(v) || v <= 0) return null;
+  if (v > 1e12) v = v / 1000;        // millisecondes
+  else if (v < 1e6) v = v * 86400;   // nombre de jours depuis 1970
+  var days = Math.floor((Date.now() / 1000 - v) / 86400);
+  return days >= 0 ? days : null;
+}
+
+// Libellé « depuis N jours », vide si l'horodatage n'est pas encore renseigné
+function statusAgeLabel(task) {
+  var d = statusAgeDays(task);
+  if (d === null) return '';
+  if (currentLang === 'fr') return d === 0 ? "depuis aujourd'hui" : (d === 1 ? 'depuis 1 jour' : 'depuis ' + d + ' jours');
+  return d === 0 ? 'since today' : (d === 1 ? 'since 1 day' : 'since ' + d + ' days');
+}
+
+// ---- Concourants : pastilles, sur le modèle de l'assignation ----------------
+var editContributors = [];   // bureaux concourants en cours d'édition
+
+function renderContribChips() {
+  var html = '';
+  for (var i = 0; i < editContributors.length; i++) {
+    html += '<span class="assignee-chip-tag">' + sanitize(editContributors[i]);
+    html += ' <span class="chip-remove" onclick="removeContribChip(' + i + ')">✕</span></span>';
+  }
+  return html;
+}
+
+function contribOptionsHtml() {
+  var leadEl = document.getElementById('task-group');
+  var lead = leadEl ? String(leadEl.value || '').trim() : '';
+  var h = '<option value="">-- ' + t('searchContributor') + ' --</option>';
+  knownBureaus().forEach(function(b) {
+    if (b === lead) return;                          // le bureau menant ne concourt pas
+    if (editContributors.indexOf(b) !== -1) return;  // déjà ajouté
+    h += '<option value="' + sanitize(b) + '">' + sanitize(b) + '</option>';
+  });
+  return h;
+}
+
+function refreshContribField() {
+  var chips = document.getElementById('contrib-chips');
+  if (chips) chips.innerHTML = renderContribChips();
+  var sel = document.getElementById('contrib-select');
+  if (sel) { sel.innerHTML = contribOptionsHtml(); sel.value = ''; }
+}
+
+function addContribChip() {
+  var sel = document.getElementById('contrib-select');
+  if (!sel || !sel.value) return;
+  if (editContributors.indexOf(sel.value) === -1) editContributors.push(sel.value);
+  refreshContribField();
+}
+
+function removeContribChip(index) {
+  editContributors.splice(index, 1);
+  refreshContribField();
+}
+
+// Le bureau menant vient de changer : il ne peut plus figurer parmi les concourants
+function onLeadBureauChange() {
+  var leadEl = document.getElementById('task-group');
+  var lead = leadEl ? String(leadEl.value || '').trim() : '';
+  editContributors = editContributors.filter(function(b) { return b !== lead; });
+  refreshContribField();
+}
+
+// Champ complet « Concourants », calqué sur le champ d'assignation
+function buildContributorsField(task) {
+  var html = '<div class="detail-field">';
+  html += '<span class="detail-field-icon">🤝</span>';
+  html += '<span class="detail-field-label">' + t('fieldContributors') + '</span>';
+  html += '<div class="detail-field-value">';
+  html += '<div class="assignee-chips" id="contrib-chips">' + renderContribChips() + '</div>';
+  html += '<div class="assignee-add-row">';
+  html += '<select id="contrib-select" onchange="addContribChip()">' + contribOptionsHtml() + '</select>';
+  html += '<button class="assignee-add-btn" onclick="addContribChip()">' + t('addContributor') + '</button>';
+  html += '</div></div></div>';
+  return html;
+}
+
+// Valeur courante des concourants, prête à être stockée
+function readContributorsField() {
+  if (!document.getElementById('contrib-chips')) return null; // champ absent : ne rien écrire
+  return editContributors.join(', ');
+}
+
 function filterByCategory(val) {
   currentFilterCategory = val || null;
   persistFilters();
@@ -3127,6 +5633,8 @@ function filterByTag(val) {
 }
 
 function resetFilters() {
+  currentFilterBureau = null;
+  includeContrib = false;
   currentFilterRole = null;
   currentFilterAssignee = null;
   currentFilterCategory = null;
@@ -3159,6 +5667,14 @@ function getFilteredTasks() {
   if (currentFilterAssignee) {
     var identSet = personIdentSet(currentFilterAssignee);
     result = result.filter(function(t) { return assigneeListHas(t.Assignee, identSet); });
+  }
+  if (currentFilterBureau) {
+    var buKey = String(currentFilterBureau).trim();
+    result = result.filter(function(t) {
+      if (String(t.Group_Name || '').trim() === buKey) return true;
+      if (!includeContrib) return false;
+      return taskContributors(t).indexOf(buKey) !== -1;
+    });
   }
   if (currentFilterCategory) {
     var catKey = String(currentFilterCategory).trim();
@@ -3205,6 +5721,9 @@ function refreshAllViews() {
     if (tab === 'templates') renderTemplatesView();
     if (tab === 'stats') renderStatsView();
     if (tab === 'team') renderTeamView();
+    if (tab === 'points') renderPointsView();
+    if (tab === 'meetings') renderMeetingView();
+    if (tab === 'pilotage') renderPilotageView();
   }
 }
 
@@ -3808,7 +6327,74 @@ async function toggleSubtaskFromCard(subtaskId, completed) {
   }
 }
 
+// Le tableau occupe la hauteur restante de la fenêtre : il défile seul, ce qui
+// permet de garder les en-têtes de colonnes visibles en haut. Comme la grille
+// n'étire pas ses lignes par défaut (align-items: start), chaque colonne reçoit
+// en plus la hauteur de la plus longue : un en-tête figé ne peut pas dépasser
+// le bas de sa propre colonne, il disparaîtrait sinon avant les autres.
+function fitKanbanHeight(boardId) {
+  var board = document.getElementById(boardId || 'kanban-board');
+  if (!board || !board.getBoundingClientRect) return;
+  var top = board.getBoundingClientRect().top;
+  var available = window.innerHeight - top - 16;
+  board.style.maxHeight = Math.max(320, Math.floor(available)) + 'px';
+
+  var cols = board.querySelectorAll('.kanban-column:not(.kanban-column-collapsed)');
+  var i, tallest = 0;
+  for (i = 0; i < cols.length; i++) cols[i].style.minHeight = '';
+  for (i = 0; i < cols.length; i++) tallest = Math.max(tallest, cols[i].scrollHeight);
+  for (i = 0; i < cols.length; i++) cols[i].style.minHeight = tallest + 'px';
+  var collapsed = board.querySelectorAll('.kanban-column-collapsed');
+  for (i = 0; i < collapsed.length; i++) collapsed[i].style.minHeight = tallest + 'px';
+}
+
+// Répartit la largeur du tableau entre les colonnes pour qu'elles tiennent
+// toutes sur l'écran, quelle que soit sa résolution : jamais de défilement
+// horizontal. Une colonne réduite garde une piste fixe et étroite ; les
+// colonnes ouvertes se partagent également ce qui reste. En dessous d'un
+// seuil de largeur par colonne, un mode compact resserre le rendu des cartes
+// plutôt que de laisser l'écran devenir illisible.
+var KANBAN_COLLAPSED_TRACK = 44;   // px, doit correspondre au rendu de la colonne réduite
+var KANBAN_MIN_COMFORT = 150;      // px, en dessous : mode compact
+var KANBAN_GAP = 12;               // px, doit correspondre à la valeur CSS
+
+function fitKanbanWidth(boardId) {
+  var board = document.getElementById(boardId || 'kanban-board');
+  if (!board) return;
+  var cols = board.querySelectorAll('.kanban-column');
+  if (!cols.length) return;
+
+  var collapsedCount = board.querySelectorAll('.kanban-column-collapsed').length;
+  var openCount = cols.length - collapsedCount;
+  var totalWidth = board.clientWidth || window.innerWidth;
+  var gaps = (cols.length - 1) * KANBAN_GAP;
+  var remaining = Math.max(0, totalWidth - gaps - collapsedCount * KANBAN_COLLAPSED_TRACK);
+  var openTrack = openCount > 0 ? remaining / openCount : 0;
+
+  var template = [];
+  for (var i = 0; i < cols.length; i++) {
+    template.push(cols[i].classList.contains('kanban-column-collapsed') ? KANBAN_COLLAPSED_TRACK + 'px' : 'minmax(0,1fr)');
+  }
+  board.style.gridTemplateColumns = template.join(' ');
+
+  // Mode compact : la piste réellement disponible par colonne ouverte est trop
+  // étroite pour le rendu habituel (beaucoup de statuts sur un petit écran).
+  if (openCount > 0 && openTrack < KANBAN_MIN_COMFORT) {
+    board.classList.add('kanban-compact');
+  } else {
+    board.classList.remove('kanban-compact');
+  }
+}
+// Ajuste tous les mini-tableaux Kanban de la page (le principal, et celui du
+// pilotage) : chacun défile et se dimensionne indépendamment.
+function fitAllKanbanBoards() {
+  fitKanbanHeight('kanban-board'); fitKanbanWidth('kanban-board');
+  fitKanbanHeight('pilot-kanban-board'); fitKanbanWidth('pilot-kanban-board');
+}
+window.addEventListener('resize', fitAllKanbanBoards);
+
 function renderKanbanView() {
+  setTimeout(fitAllKanbanBoards, 0);
   var board = document.getElementById('kanban-board');
   var sel = document.getElementById('kanban-groupby');
   if (sel && sel.value !== kanbanGroupBy) sel.value = kanbanGroupBy;
@@ -3998,6 +6584,23 @@ function renderTaskCard(task) {
     html += '</div>';
   }
 
+  // Lot 1 : sur la carte réduite, on affiche les concourants (le bureau menant
+  // est déjà donné par le filtre ou la colonne)
+  var _contribs = taskContributors(task);
+  if (_contribs.length) {
+    html += '<div class="task-card-row" style="gap:6px;flex-wrap:wrap;">';
+    _contribs.slice(0, 3).forEach(function(b) {
+      html += '<span class="card-contrib-pill" title="' + sanitize(t('fieldContributors')) + '">🤝 ' + sanitize(b) + '</span>';
+    });
+    if (_contribs.length > 3) html += '<span class="card-contrib-pill">+' + (_contribs.length - 3) + '</span>';
+    html += '</div>';
+  }
+
+  // Lot 2 : badges des points ouverts + ajout direct depuis la carte
+  var _pointBadges = renderCardPointBadges(task);
+  if (_pointBadges) html += '<div class="task-card-row" style="gap:6px;flex-wrap:wrap;">' + _pointBadges + '</div>';
+  html += '<div class="task-card-row"><button class="card-point-btn" onclick="event.stopPropagation();openPointModal(' + task.id + ')" title="' + sanitize(t('pointAdd')) + '">+ ' + sanitize(t('pointAdd')) + '</button></div>';
+
   if ((cd.category && task.Category) || (cd.tags && task.Tag)) {
     html += '<div class="task-card-row" style="gap:6px;flex-wrap:wrap;">';
     if (cd.category && task.Category) {
@@ -4066,8 +6669,10 @@ async function archiveTask(taskId) {
     var statusCol = getColumnName('tasks', 'status');
     var task = tasks.find(function(t) { return t.id === taskId; });
     var oldStatus = task ? task.Status : '';
-    await grist.docApi.applyUserActions([['UpdateRecord', TASKS_TABLE, taskId, { [statusCol]: 'archived' }]]);
-    if (task) task.Status = 'archived';
+    var archRec = {}; archRec[statusCol] = 'archived';
+    stampStatusChange(archRec, oldStatus, 'archived');
+    await grist.docApi.applyUserActions([['UpdateRecord', TASKS_TABLE, taskId, archRec]]);
+    if (task) { task.Status = 'archived'; task.Status_Since = Math.floor(Date.now() / 1000); task.Archived_At = task.Status_Since; }
     showToast(currentLang === 'fr' ? 'Tâche archivée' : 'Task archived', 'success');
     logActivity('task_archived', taskId, task ? task.Title : '', '');
     if (task && oldStatus !== 'archived') {
@@ -4084,8 +6689,10 @@ async function restoreTask(taskId) {
     var statusCol = getColumnName('tasks', 'status');
     var task = tasks.find(function(t) { return t.id === taskId; });
     var oldStatus = task ? task.Status : '';
-    await grist.docApi.applyUserActions([['UpdateRecord', TASKS_TABLE, taskId, { [statusCol]: 'todo' }]]);
-    if (task) task.Status = 'todo';
+    var restRec = {}; restRec[statusCol] = 'todo';
+    stampStatusChange(restRec, oldStatus, 'todo');
+    await grist.docApi.applyUserActions([['UpdateRecord', TASKS_TABLE, taskId, restRec]]);
+    if (task) { task.Status = 'todo'; task.Status_Since = Math.floor(Date.now() / 1000); task.Archived_At = null; }
     showToast(currentLang === 'fr' ? 'Tâche restaurée' : 'Task restored', 'success');
     logActivity('task_restored', taskId, task ? task.Title : '', '');
     if (task && oldStatus !== 'todo') {
@@ -4176,6 +6783,7 @@ async function onDrop(e) {
       } else {
         record[field] = newValue;
       }
+      if (field === 'Status') stampStatusChange(record, oldVal, newValue);
       await grist.docApi.applyUserActions([['UpdateRecord', TASKS_TABLE, draggedTaskId, record]]);
       for (var i = 0; i < tasks.length; i++) {
         if (tasks[i].id === draggedTaskId) {
@@ -6112,8 +8720,11 @@ function openNewTaskModal(defaultStatus) {
   html += '<div class="detail-field">';
   html += '<span class="detail-field-icon">👥</span>';
   html += '<span class="detail-field-label">' + t('fieldGroup') + '</span>';
-  html += '<div class="detail-field-value"><select id="task-group">' + groupOptions + '</select></div>';
+  html += '<div class="detail-field-value"><select id="task-group" onchange="onLeadBureauChange()">' + groupOptions + '</select></div>';
   html += '</div>';
+
+  // Concourants (lot 1) — pastilles, comme l'assignation
+  html += buildContributorsField(task);
 
   // Dates
   html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
@@ -6197,12 +8808,15 @@ async function startNewTask(defaultStatus, dateStr, prefill) {
   setField(record, 'tasks', 'priority', prefill.priority || 'medium');
   if (prefill.description) setField(record, 'tasks', 'description', prefill.description);
   if (prefill.category) setField(record, 'tasks', 'category', prefill.category);
-  if (prefill.group) setField(record, 'tasks', 'group', prefill.group);
+  // Lot 1 : à défaut de valeur explicite, le bureau pilote est celui de l'utilisateur connecté
+  var defaultBureau = prefill.group || myBureau();
+  if (defaultBureau) setField(record, 'tasks', 'group', defaultBureau);
   if (prefill.tag) setField(record, 'tasks', 'tag', prefill.tag);
   if (prefill.recurrence && prefill.recurrence !== 'none') setField(record, 'tasks', 'recurrence', prefill.recurrence);
   if (prefill.estimatedHours) setField(record, 'tasks', 'estimatedHours', prefill.estimatedHours);
   if (currentProjectId) setField(record, 'tasks', 'projectId', currentProjectId);
   setField(record, 'tasks', 'createdAt', Math.floor(Date.now() / 1000));
+  setField(record, 'tasks', 'statusSince', Math.floor(Date.now() / 1000));
   record.Auto_Extend = true;
   if (dateStr) { setField(record, 'tasks', 'startDate', toEpoch(dateStr)); setField(record, 'tasks', 'dueDate', toEpoch(dateStr)); }
   try {
@@ -6215,11 +8829,23 @@ async function startNewTask(defaultStatus, dateStr, prefill) {
   } catch (e) { showToast('Error: ' + e.message, 'error'); }
 }
 
+// Conteneur dédié à la modale des points (superposée à la fiche)
+function ensurePointModalContainer() {
+  try {
+    if (document.getElementById('point-modal-container')) return;
+    var d = document.createElement('div');
+    d.id = 'point-modal-container';
+    document.body.appendChild(d);
+  } catch (e) {}
+}
+
 function openEditTaskModal(taskId, preserveAssignees) {
   var task = tasks.find(function(t) { return t.id === taskId; });
   if (!task) return;
+  ensurePointModalContainer();
 
   if (!preserveAssignees) {
+    editContributors = taskContributors(task);
     editAssignees = task.Assignee ? task.Assignee.split(',').map(function(a) { return a.trim(); }).filter(Boolean) : [];
     editAccountable = task.Accountable ? task.Accountable.split(',').map(function(a) { return a.trim(); }).filter(Boolean) : [];
     editConsulted = task.Consulted ? task.Consulted.split(',').map(function(a) { return a.trim(); }).filter(Boolean) : [];
@@ -6250,6 +8876,8 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<span class="group-dot" style="background:' + dotColor + '"></span>';
   if (task.Group_Name) html += '<span style="font-size:12px;color:#64748b;">' + sanitize(task.Group_Name) + '</span>';
   html += '<span class="status-badge status-' + task.Status + '">● ' + statusLabel(task.Status) + '</span>';
+  var _age = statusAgeLabel(task);
+  if (_age) html += '<span style="font-size:11px;color:#94a3b8;">' + _age + '</span>';
   html += '<div style="flex:1;"></div>';
   html += '<button class="btn btn-primary" onclick="updateTask(' + task.id + ')" style="padding:6px 16px;font-size:12px;border-radius:8px;margin-right:8px;">💾 ' + t('save') + '</button>';
   html += '<button class="modal-close" onclick="closeModalForce()">✕</button>';
@@ -6334,8 +8962,11 @@ function openEditTaskModal(taskId, preserveAssignees) {
   html += '<div class="detail-field">';
   html += '<span class="detail-field-icon">👥</span>';
   html += '<span class="detail-field-label">' + t('fieldGroup') + '</span>';
-  html += '<div class="detail-field-value"><select id="task-group">' + groupOptions + '</select></div>';
+  html += '<div class="detail-field-value"><select id="task-group" onchange="onLeadBureauChange()">' + groupOptions + '</select></div>';
   html += '</div>';
+
+  // Concourants (lot 1) — pastilles, comme l'assignation
+  html += buildContributorsField(task);
 
   // Project
   var projectOptions = '<option value="">' + t('noProject') + '</option>';
@@ -6673,36 +9304,9 @@ function openEditTaskModal(taskId, preserveAssignees) {
   // === RIGHT PANEL ===
   html += '<div class="modal-detail-right">';
 
-  // Progression card
-  html += '<div class="detail-card">';
-  html += '<h4>⏳ ' + t('progression') + '</h4>';
-  html += '<div class="detail-info-row"><span class="info-label">' + t('advancement') + '</span><span class="info-value">' + progressPct + '%</span></div>';
-  html += '<div class="progress-bar-bg"><div class="progress-bar-fill ' + barClass + '" style="width:' + progressPct + '%"></div></div>';
-  html += '<div class="detail-info-row"><span class="info-label">' + t('startLabel') + '</span><span class="info-value">' + (startVal ? formatDate(task.Start_Date) : '--') + '</span></div>';
-  html += '<div class="detail-info-row"><span class="info-label">' + t('dueLabel') + '</span><span class="info-value" style="' + (isOverdue(task) ? 'color:#dc2626;' : '') + '">' + (dueVal ? formatDate(task.Due_Date) : '--') + (isOverdue(task) ? ' ⚠️' : '') + '</span></div>';
-  html += '</div>';
-
-  // Quick actions card
-  html += '<div class="detail-card">';
-  html += '<h4>⚡ ' + t('quickActions') + '</h4>';
-  if (task.Status === 'done') {
-    html += '<button class="quick-action-btn" onclick="quickAction(' + task.id + ',\'todo\')">🔄 ' + t('reopenTask') + '</button>';
-  } else if (task.Status === 'todo') {
-    html += '<button class="quick-action-btn" onclick="quickAction(' + task.id + ',\'progress\')">▶️ ' + t('startTask') + '</button>';
-    html += '<button class="quick-action-btn" onclick="quickAction(' + task.id + ',\'done\')">✅ ' + t('completeTask') + '</button>';
-  } else {
-    html += '<button class="quick-action-btn" onclick="quickAction(' + task.id + ',\'done\')">✅ ' + t('completeTask') + '</button>';
-    html += '<button class="quick-action-btn" onclick="quickAction(' + task.id + ',\'todo\')">⏪ ' + t('reopenTask') + '</button>';
-  }
-  html += '</div>';
-
-  // Summary card
-  html += '<div class="detail-card">';
-  html += '<h4>📋 ' + t('taskSummary') + '</h4>';
-  html += '<div class="detail-info-row"><span class="info-label">' + t('fieldStatus') + ' :</span><span class="info-value" style="color:' + (task.Status === 'done' ? '#22c55e' : (task.Status === 'progress' ? '#3b82f6' : '#f59e0b')) + '">' + statusLabel(task.Status) + '</span></div>';
-  html += '<div class="detail-info-row"><span class="info-label">' + t('fieldPriority') + ' :</span><span class="info-value" style="color:' + dotColor + '">' + priorityLabel(task.Priority) + '</span></div>';
-  html += '<div class="detail-info-row"><span class="info-label">' + t('fieldAssignee') + ' :</span><span class="info-value">' + editAssignees.length + '</span></div>';
-  html += '</div>';
+  // Lot 2 : points de bilatérale
+  html += renderTaskPointsBlock(task.id);
+  html += renderTaskMeetingNotes(task.id);
 
   // Time Tracking card
   var totalTime = getTaskTotalTime(task.id);
@@ -6987,7 +9591,11 @@ async function persistTaskFormFields(taskId) {
   setField(record, 'tasks', 'title', titleEl.value.trim());
   var el;
   if ((el = document.getElementById('task-desc'))) setField(record, 'tasks', 'description', el.value.trim());
-  if ((el = document.getElementById('task-status'))) setField(record, 'tasks', 'status', el.value);
+  if ((el = document.getElementById('task-status'))) {
+    var _prevTask = draftTaskId ? tasks.find(function(tt) { return tt.id === draftTaskId; }) : null;
+    setField(record, 'tasks', 'status', el.value);
+    stampStatusChange(record, _prevTask ? _prevTask.Status : '', el.value);
+  }
   if ((el = document.getElementById('task-priority'))) setField(record, 'tasks', 'priority', el.value);
   setField(record, 'tasks', 'assignee', editAssignees.join(', '));
   if (raciEnabled) {
@@ -6996,6 +9604,8 @@ async function persistTaskFormFields(taskId) {
     record.Informed = editInformed.join(', ');
   }
   if ((el = document.getElementById('task-group'))) setField(record, 'tasks', 'group', el.value);
+  var contribVal = readContributorsField();
+  if (contribVal !== null) setField(record, 'tasks', 'contributors', contribVal);
   if ((el = document.getElementById('task-start'))) setField(record, 'tasks', 'startDate', toEpoch(el.value));
   if ((el = document.getElementById('task-due'))) setField(record, 'tasks', 'dueDate', toEpoch(el.value));
   if ((el = document.getElementById('task-category'))) setField(record, 'tasks', 'category', el.value.trim());
@@ -7847,10 +10457,28 @@ function openNewTemplateModal(tplId) {
 }
 
 function closeModal(e) {
-  // Désactivé volontairement : on NE ferme PAS au clic extérieur (évite les fermetures
-  // accidentelles, notamment quand une sélection de texte se relâche hors de la modale).
-  // La fermeture se fait via la croix (✕) ou le bouton Annuler (closeModalForce).
+  // Fermeture au clic sur le fond, sauf si le clic a démarré dans la modale
+  // (sélection de texte relâchée à l'extérieur).
+  if (!e || e.target !== e.currentTarget) return;
+  if (_modalMouseDownInside) { _modalMouseDownInside = false; return; }
+  closeModalForce();
 }
+
+// Mémorise si le geste a commencé à l'intérieur de la modale
+var _modalMouseDownInside = false;
+document.addEventListener('mousedown', function(e) {
+  var overlay = e.target && e.target.classList && e.target.classList.contains('modal-overlay');
+  _modalMouseDownInside = !overlay;
+}, true);
+
+// Échap ferme la modale ouverte, la plus récente d'abord
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Escape') return;
+  var pointHost = document.getElementById('point-modal-container');
+  if (pointHost && pointHost.innerHTML.trim() !== '') { closePointModal(null, true); return; }
+  var modal = document.getElementById('modal-container');
+  if (modal && modal.innerHTML.trim() !== '') closeModalForce();
+});
 
 function closeModalForce() {
   // Gestion du brouillon de nouvelle tâche : titre saisi -> on enregistre ; sinon -> on supprime
@@ -7890,6 +10518,8 @@ async function createTask() {
     record.Informed = editInformed.join(', ');
   }
   setField(record, 'tasks', 'group', document.getElementById('task-group').value);
+  var contribVal2 = readContributorsField();
+  if (contribVal2 !== null) setField(record, 'tasks', 'contributors', contribVal2);
   setField(record, 'tasks', 'startDate', toEpoch(document.getElementById('task-start').value));
   setField(record, 'tasks', 'dueDate', toEpoch(document.getElementById('task-due').value));
   setField(record, 'tasks', 'category', document.getElementById('task-category').value.trim());
@@ -7953,6 +10583,7 @@ async function updateTask(taskId) {
   setField(record, 'tasks', 'title', title);
   setField(record, 'tasks', 'description', document.getElementById('task-desc').value.trim());
   setField(record, 'tasks', 'status', newStatus);
+  stampStatusChange(record, task ? task.Status : '', newStatus);
   setField(record, 'tasks', 'priority', document.getElementById('task-priority').value);
   setField(record, 'tasks', 'assignee', editAssignees.join(', '));
   if (raciEnabled) {
@@ -7961,6 +10592,8 @@ async function updateTask(taskId) {
     record.Informed = editInformed.join(', ');
   }
   setField(record, 'tasks', 'group', document.getElementById('task-group').value);
+  var contribVal2 = readContributorsField();
+  if (contribVal2 !== null) setField(record, 'tasks', 'contributors', contribVal2);
   setField(record, 'tasks', 'startDate', toEpoch(document.getElementById('task-start').value));
   setField(record, 'tasks', 'dueDate', toEpoch(document.getElementById('task-due').value));
   setField(record, 'tasks', 'category', document.getElementById('task-category').value.trim());
@@ -8207,6 +10840,7 @@ async function loadWidgetPermissions() {
 }
 
 function isTabAllowed(tabId) {
+  if (tabId === 'pilotage') return canSeePilotage();   // lot 5 : sous-directeur et adjoint
   if (userAllowedTabs.length > 0) return userAllowedTabs.indexOf(tabId) !== -1;
   if (isOwner) return true;
   var ownerTabs = ['team', 'templates', 'stats', 'settings'];
@@ -8214,7 +10848,7 @@ function isTabAllowed(tabId) {
 }
 
 function applyOwnerRestrictions() {
-  var allTabs = ['calendar', 'kanban', 'table', 'gantt', 'templates', 'stats', 'team', 'settings'];
+  var allTabs = ['calendar', 'kanban', 'table', 'gantt', 'points', 'meetings', 'pilotage', 'templates', 'stats', 'team', 'settings'];
   allTabs.forEach(function(tab) {
     var el = document.querySelector('[data-tab="' + tab + '"]');
     if (el) el.style.display = isTabAllowed(tab) ? '' : 'none';
@@ -8936,6 +11570,7 @@ async function deleteProject(projectId) {
 // =============================================================================
 
 function renderSettingsView() {
+  // (la section « Réunions récurrentes » est ajoutée en fin de rendu)
   renderSettingsProjectsList();
   renderSettingsCategoriesList();
   renderSettingsTagsList();
@@ -8945,6 +11580,10 @@ function renderSettingsView() {
   renderAutomationsSection();
   renderNotifyConcernedToggle();
   renderSecuritySection();
+  var mrHost = document.getElementById('meeting-recurrence-section');
+  if (mrHost) mrHost.innerHTML = renderMeetingRecurrenceSettings();
+  var plHost = document.getElementById('pilotage-settings-section');
+  if (plHost) plHost.innerHTML = renderPilotageSettings();
 }
 
 var _statusDragIndex = null;
