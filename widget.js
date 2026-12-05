@@ -1355,6 +1355,22 @@ var defaultKanbanStatuses = [
   { key: 'done',     label_fr: 'Terminé',   label_en: 'Done',         color: '#22c55e', cssClass: 'col-done' }
 ];
 var customKanbanStatuses = null;
+// Clé du statut de validation d'un niveau (bureau, sd, cs). Les clés valid_*
+// ne sont pas toujours celles du document : à défaut, on reconnaît le libellé
+// (« Validation bureau », « Validation SVR » / SD, « Validation AJ / CP » / CS).
+var VALIDATION_LABEL_RE = {
+  bureau: /valid[^/]*bureau/i,
+  sd: /valid[^/]*(svr|\bsd\b|sous)/i,
+  cs: /valid[^/]*(\baj\b|\bcp\b|\bcs\b|chef|service)/i
+};
+function validationStatusKey(level) {
+  var sts = getKanbanStatuses() || [];
+  var exact = { bureau: 'valid_bureau', sd: 'valid_sd', cs: 'valid_cs' }[level];
+  if (sts.some(function(s) { return s.key === exact; })) return exact;
+  var re = VALIDATION_LABEL_RE[level];
+  var hit = re ? sts.find(function(s) { return re.test(String(s.label_fr || '')) || re.test(String(s.label_en || '')) || re.test(String(s.key || '')); }) : null;
+  return hit ? hit.key : exact;
+}
 function getKanbanStatuses() {
   return customKanbanStatuses || defaultKanbanStatuses;
 }
@@ -3907,6 +3923,13 @@ function filterByAssignee(name) {
 
 // ---- Lot 1 : bureau pilote -------------------------------------------------
 // Liste des bureaux connus : référentiel PM_Groups + valeurs présentes sur les tâches
+// Bureaux pour lesquels on génère et propose des séances : la liste officielle
+// (table des groupes) si elle existe, sinon les bureaux trouvés dans les dossiers.
+function meetingBureaux() {
+  var official = (groups || []).map(function(g) { return g && g.Name ? String(g.Name).trim() : ''; }).filter(Boolean);
+  return official.length ? official.sort() : knownBureaus();
+}
+
 function knownBureaus() {
   var set = {};
   (groups || []).forEach(function(g) { if (g && g.Name) set[String(g.Name).trim()] = true; });
@@ -4088,7 +4111,7 @@ async function ensureMeetingOccurrences() {
       var cfg = (meetingRecurrence.types || {})[type];
       if (!cfg || !cfg.enabled) return;
       var every = Math.max(1, Number(cfg.every || 7));
-      var targets = MEETING_TYPES[type].needsBureau ? knownBureaus() : [''];
+      var targets = MEETING_TYPES[type].needsBureau ? meetingBureaux() : [''];
 
       targets.forEach(function(bureau) {
         var existing = pmMeetings.filter(function(m) {
@@ -4898,7 +4921,7 @@ function matchedRules(tk) {
   if (r.C3 && taskIsCommande(tk)) out.push('C3');
   // Lot D : point à évoquer en bilatérale SD (ou plus haut), ou point remonté en attente
   if (r.C4 && (toEvokePointsOfTask(tk.id).some(function(p) { return pointTargetInstance(p) !== 'bureau'; }) || escalatedPendingOfTask(tk.id).length)) out.push('C4');
-  if (r.C5 && tk.Status === 'valid_sd') out.push('C5');
+  if (r.C5 && tk.Status === validationStatusKey('sd')) out.push('C5');
   if (r.C6 && tk.Due_Date && Number(tk.Due_Date) <= todayStart() + 7 * 86400 && Number(tk.Due_Date) >= todayStart()) out.push('C6');
   if (r.C7 && taskIsLate(tk)) out.push('C7');
   if (r.C8 && taskContributors(tk).length) out.push('C8');
@@ -5089,7 +5112,7 @@ function pilotageAlerts() {
     var age = statusAgeDays(tk);
     if (tk.Status === 'attente' && age !== null && age >= Number(th.attente))
       out.push({ key: 'wait-' + tk.id, sev: 'amber', label: tk.Title, detail: tk.Group_Name + ' · ' + t('alertWaiting') + ' ' + age + ' ' + t('meetingDays'), taskId: tk.id });
-    if (tk.Status === 'valid_sd' && age !== null && age >= Number(th.validation))
+    if (tk.Status === validationStatusKey('sd') && age !== null && age >= Number(th.validation))
       out.push({ key: 'val-' + tk.id, sev: 'amber', label: tk.Title, detail: tk.Group_Name + ' · ' + t('alertValidation') + ' ' + age + ' ' + t('meetingDays'), taskId: tk.id });
     if (taskIsCommande(tk) && !tk.Due_Date)
       out.push({ key: 'nodue-' + tk.id, sev: 'grey', label: tk.Title, detail: tk.Group_Name + ' · ' + t('alertNoDueDate'), taskId: tk.id });
@@ -5148,7 +5171,7 @@ function renderPilotageView() {
     return;
   }
   pilotageComputedAt = new Date();
-  var aValider = tasks.filter(function(tk) { return tk.Status === 'valid_sd'; });
+  var aValider = tasks.filter(function(tk) { return tk.Status === validationStatusKey('sd'); });
   var stats = commandStats(null);
   var suivis = suiviTasks();
   var retards = suivis.filter(function(x) { return taskIsLate(x.task); });
@@ -5473,7 +5496,10 @@ function notesOfTask(taskId) {
 
 // --- Sélection de la séance -------------------------------------------------
 function meetingsForPicker() {
+  var bx = meetingBureaux();
   var list = pmMeetings.filter(function(m) {
+    // séance à venir d'un bureau inconnu (faute de frappe dans un dossier) : masquée
+    if (m.Statut !== 'cloturee' && !isMeetingPast(m) && MEETING_TYPES[m.Type] && MEETING_TYPES[m.Type].needsBureau && bx.indexOf(String(m.Bureau || '').trim()) === -1) return false;
     return showPastMeetings ? (m.Statut === 'cloturee' || isMeetingPast(m)) : (m.Statut !== 'cloturee' && !isMeetingPast(m));
   });
   list.sort(function(a, b) { return showPastMeetings ? Number(b.Date) - Number(a.Date) : Number(a.Date) - Number(b.Date); });
@@ -5768,7 +5794,6 @@ async function closeMeetingFromView(meetingId) {
 // compte rendu dans PM_Reunions.Notes et l'ordre du jour dans Ordre_Du_Jour.
 // « Évoqué » = une ligne PM_Meeting_Notes (Objet = 'evoque', Note vide).
 // =============================================================================
-var VALIDATION_STATUS = { bureau: 'valid_bureau', sd: 'valid_sd', cs: 'valid_cs' };
 var LEVEL_UP = { bureau: 'sd', sd: 'cs' };
 var LEVEL_DOWN = { sd: 'bureau', cs: 'sd' };
 var MEETING_GROUPS = [
@@ -5817,7 +5842,7 @@ function odjItems(m) {
   var L = meetingLevel(m), since = meetingSince(m);
   var inScope = function(id) { return meetingScopeTask(m, taskById(id)); };
   var active = tasks.filter(function(tk) { return taskIsActive(tk) && meetingScopeTask(m, tk); });
-  var vst = VALIDATION_STATUS[L];
+  var vst = L ? validationStatusKey(L) : null;
   return {
     level: L, since: since, vst: vst,
     prep: sortPoints(pmPoints.filter(function(p) { return pointIsForMeeting(p, m); })),

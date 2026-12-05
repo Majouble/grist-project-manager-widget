@@ -33,6 +33,8 @@ Les trois workflows de relais (`n8n-grist-pm-email*.json`) ont un objet de mail 
    - le vendredi, il envoie le récapitulatif de chaque bureau à son chef ;
    - le lundi, il envoie le récapitulatif de la sous-direction aux comptes de rôle `admin`.
 
+Les statuts de validation sont repérés comme dans le widget : clé `valid_*`, sinon libellé « Validation bureau », « Validation SVR » (ou SD), « Validation AJ / CP » (ou CS), lus dans `PM_Settings`.
+
 L'ordre du jour envoyé reprend les sections de l'onglet Réunions, et les lignes décochées dans le widget en sont exclues (colonne `PM_Reunions.ODJ_Exclus`).
 
 ### À vérifier sur le document de test
