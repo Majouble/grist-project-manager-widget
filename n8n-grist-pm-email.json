@@ -29,7 +29,7 @@
       "parameters": {
         "fromEmail": "no-reply@VOTRE-DOMAINE.fr",
         "toEmail": "={{ $json.User_Email }}",
-        "subject": "=Tâche — {{ $json.Type }}",
+        "subject": "={{ ({ meeting_cr: 'Compte rendu de séance', point_created: 'Point urgent à évoquer' })[$json.Type] || ('Dossier — ' + $json.Type) }}",
         "emailFormat": "text",
         "text": "=Bonjour,\n\n{{ $json.Message }}\n\n— Notification automatique (Gestion de projet Grist)",
         "options": {}

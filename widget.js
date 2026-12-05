@@ -6383,6 +6383,33 @@ function openNextOdjModal() {
 }
 
 // --- Fin de séance ----------------------------------------------------------
+// Lot E : le compte rendu part aux participants et aux porteurs d'actions, via
+// PM_Notifications (le relais n8n existant envoie l'e-mail).
+async function notifyMeetingCR(m, text) {
+  if (!notifyConcernedEnabled || !text) return;
+  try {
+    var L = meetingLevel(m), b = meetingBureau(m);
+    var to = [];
+    if (L === 'bureau') to = users.filter(function(u) { return String(u.Group_Name || '') === b; }).map(function(u) { return u.Email; });
+    else to = users.filter(function(u) { return getUserRoles(u).indexOf('admin') !== -1; }).map(function(u) { return u.Email; });
+    if (currentUserEmail) to.push(currentUserEmail);
+    pmPoints.filter(function(p) { return pointIsActed(p) && Number(p.Meeting_Id) === Number(m.id) && p.Action_Id; }).forEach(function(p) {
+      var act = subtasks.find(function(st) { return Number(st.id) === Number(p.Action_Id); });
+      if (!act || !act.Assignee) return;
+      String(act.Assignee).split(',').forEach(function(a) {
+        var u = findUserByIdent(a.trim());
+        to.push(u && u.Email ? u.Email : a.trim());
+      });
+    });
+    to = to.filter(function(e) { return e && e.indexOf('@') !== -1; }).filter(function(e, i, a) { return a.indexOf(e) === i; });
+    if (!to.length) return;
+    var now = Math.floor(Date.now() / 1000);
+    await grist.docApi.applyUserActions(to.map(function(email) {
+      return ['AddRecord', NOTIFICATIONS_TABLE, null, { Task_Id: null, User_Email: email, Type: 'meeting_cr', Message: text, Is_Read: false, Created_At: now }];
+    }));
+  } catch (e) { console.log('[GristPM] Envoi du compte rendu ignoré :', e.message); }
+}
+
 async function endSeance() {
   var m = seanceMeeting();
   if (!m) return;
@@ -6396,6 +6423,7 @@ async function endSeance() {
       actions.push(['UpdateRecord', POINTS_TABLE, p.id, { Meeting_Id: next ? next.id : null, Nb_Reports: Number(p.Nb_Reports || 0) + 1 }]);
     });
     await grist.docApi.applyUserActions(actions);
+    await notifyMeetingCR(m, cr.text);
     seance = null;
     saveSeance();
     await loadAllData();
@@ -6709,6 +6737,10 @@ async function closeMeetingPrompt(meetingId) {
 // Réutilise PM_Notifications : le relais courriel existant les achemine.
 async function notifyPoint(point, event, extra) {
   if (!notifyConcernedEnabled) return;
+  // Lot E : un seul événement donne lieu à un message immédiat, le point à
+  // évoquer urgent. Le reste passe par le compte rendu (clôture de séance), la
+  // veille de séance et les récapitulatifs produits par n8n (n8n-grist-pm-seances.json).
+  if (event !== 'created' || point.Importance !== 'urgent' || point.Statut === 'traite') return;
   try {
     var task = tasks.find(function(tk) { return tk.id === Number(point.Task_Id); });
     var titre = task ? task.Title : '';

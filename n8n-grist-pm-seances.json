@@ -1,0 +1,150 @@
+{
+  "name": "Grist PM — veille de séance et récapitulatifs",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "name": "Chaque matin à 7 h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "a1f0c1d2-0001-4000-8000-000000000001"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "p1",
+              "name": "grist_url",
+              "value": "https://VOTRE-SERVEUR-GRIST",
+              "type": "string"
+            },
+            {
+              "id": "p2",
+              "name": "doc_id",
+              "value": "IDENTIFIANT-DU-DOCUMENT",
+              "type": "string"
+            },
+            {
+              "id": "p3",
+              "name": "api_key",
+              "value": "CLE-API-GRIST",
+              "type": "string"
+            },
+            {
+              "id": "p4",
+              "name": "widget_link",
+              "value": "https://VOTRE-SERVEUR-GRIST/o/docs/IDENTIFIANT-DU-DOCUMENT",
+              "type": "string"
+            },
+            {
+              "id": "p5",
+              "name": "chefs_de_bureau",
+              "value": "{\"BPGC\": \"chef.bpgc@exemple.fr\", \"BVR\": \"chef.bvr@exemple.fr\"}",
+              "type": "string"
+            },
+            {
+              "id": "p6",
+              "name": "force_recaps",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Paramètres",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "id": "a1f0c1d2-0001-4000-8000-000000000002"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Veille de séance et récapitulatifs (lot E). Lit l'API Grist, prépare les e-mails.\n// Tourne chaque matin : veille des séances du lendemain ; le vendredi, récapitulatif\n// des chefs de bureau ; le lundi, récapitulatif du sous-directeur et de son adjoint.\nconst P = $('Paramètres').first().json;\nconst base = String(P.grist_url).replace(/\\/$/, '') + '/api/docs/' + P.doc_id + '/tables/';\nconst get = async (table) => {\n  try {\n    const r = await this.helpers.httpRequest({ method: 'GET', url: base + table + '/records', headers: { Authorization: 'Bearer ' + P.api_key }, json: true });\n    return (r.records || []).map(x => Object.assign({ id: x.id }, x.fields));\n  } catch (e) { return []; }\n};\nconst [tasks, subs, points, meetings, users] = await Promise.all(['PM_Tasks', 'PM_Subtasks', 'PM_Points', 'PM_Reunions', 'PM_Users'].map(get));\n\nconst DAY = 86400;\nconst today = Math.floor(Date.now() / 1000 / DAY) * DAY;\nconst dayOf = s => Math.floor(Number(s || 0) / DAY) * DAY;\nconst weekday = new Date().getDay();               // 0 dimanche … 5 vendredi\nconst fmt = s => { if (!s) return '--'; const d = new Date(Number(s) * 1000); return String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0') + '/' + d.getUTCFullYear(); };\nconst TYPES = {\n  bilat_bureau: ['Bilatérale chef de bureau', 'bureau', true], reunion_bureau: ['Réunion de bureau', 'bureau', true],\n  bilat_sd: ['Bilatérale sous-directeur', 'sd', true], reunion_sd: ['Réunion de sous-direction', 'sd', false],\n  bilat_cs: ['Bilatérale chef de service', 'cs', false], reunion_service: ['Réunion de service', 'cs', false]\n};\nconst VALID = { bureau: 'valid_bureau', sd: 'valid_sd', cs: 'valid_cs' };\nconst STATUS = Object.assign({ valid_bureau: 'Validation bureau', valid_sd: 'Validation SVR', valid_cs: 'Validation AJ / CP' }, P.status_labels || {});\nconst UP = { bureau: 'sd', sd: 'cs' };\nconst ESC = { reunion_bureau: 'sd', bilat_bureau: 'sd', bilat_sd: 'cs' };\nconst chefs = (() => { try { return typeof P.chefs_de_bureau === 'string' ? JSON.parse(P.chefs_de_bureau || '{}') : (P.chefs_de_bureau || {}); } catch (e) { return {}; } })();\nconst admins = users.filter(u => String(u.Role || '').indexOf('admin') !== -1).map(u => u.Email).filter(Boolean);\n\nconst taskById = id => tasks.find(t => t.id === Number(id));\nconst active = t => t && t.Status !== 'archived' && t.Status !== 'done';\nconst acted = p => p.Statut === 'traite';\nconst target = p => p.Statut === 'remonte_cs' ? 'cs' : (p.Destinataire || 'sd');\nconst origin = p => p.Origine || ((meetings.find(m => m.id === Number(p.Meeting_Id)) || {}).Type) || '';\nconst pdate = p => acted(p) ? (p.Date_Point || p.Decide_Le || p.Cree_Le) : p.Cree_Le;\nconst level = o => (TYPES[o] || [])[1] || null;\nconst escPending = p => {\n  if (!acted(p) || !p.A_Remonter) return false;\n  const tg = p.Statut === 'remonte_cs' ? 'cs' : ESC[origin(p)];\n  if (!tg) return false;\n  return !points.some(q => q.id !== p.id && Number(q.Task_Id) === Number(p.Task_Id) && acted(q) && level(origin(q)) === tg && dayOf(pdate(q)) >= dayOf(pdate(p)));\n};\nconst lateActions = subs.filter(s => !s.Completed && s.Due_Date && Number(s.Due_Date) < today && active(taskById(s.Parent_Task_Id)));\nconst mLabel = m => TYPES[m.Type][0] + (m.Bureau ? ' · ' + m.Bureau : '') + ' · ' + fmt(m.Date);\nconst link = P.widget_link ? '\\n\\nOuvrir l\\'outil : ' + P.widget_link : '';\nconst out = [];\nconst send = (to, subject, text) => { const list = [...new Set((to || []).filter(Boolean))]; if (list.length) out.push({ json: { to: list.join(','), subject, text: text + link + '\\n\\n— Envoi automatique (Gestion de projet Grist)' } }); };\nconst line = (t, txt, extra) => '   • ' + (t ? t.Title : 'Sujet transverse') + (txt ? ' — ' + txt : '') + (extra ? ' (' + extra + ')' : '');\nconst section = (n, title, rows) => n + '. ' + title + '\\n' + (rows.length ? rows.join('\\n') : '   Rien à signaler.') + '\\n';\n\n// --- Veille de séance : ordre du jour pré-rempli, lignes décochées exclues ---\nmeetings.filter(m => TYPES[m.Type] && m.Type !== 'reunion_sd' && m.Statut !== 'cloturee' && dayOf(m.Date) === today + DAY).forEach(m => {\n  const [label, L, needsBureau] = TYPES[m.Type];\n  const B = needsBureau ? String(m.Bureau || '') : '';\n  const inScope = t => t && t.Status !== 'archived' && (!B || String(t.Group_Name || '') === B);\n  let ex = []; try { ex = JSON.parse(m.ODJ_Exclus || '[]'); } catch (e) {}\n  const keep = k => ex.indexOf(k) === -1;\n  const prev = meetings.filter(x => x.Type === m.Type && String(x.Bureau || '') === String(m.Bureau || '') && Number(x.Date) < Number(m.Date)).sort((a, b) => b.Date - a.Date)[0];\n  const since = prev ? Number(prev.Date) : Number(m.Date) - 14 * DAY;\n  const prep = points.filter(p => !acted(p) && target(p) === L && inScope(taskById(p.Task_Id)) && keep('q' + p.id) && (() => {\n    const mm = meetings.find(x => x.id === Number(p.Meeting_Id));\n    return !mm || mm.id === m.id || mm.Statut === 'cloturee' || Number(mm.Date) <= Number(m.Date);\n  })());\n  const acts = subs.filter(s => !s.Completed && s.Point_Id && inScope(taskById(s.Parent_Task_Id)) && keep('a' + s.id));\n  const scopeTasks = tasks.filter(t => active(t) && inScope(t));\n  const valid = scopeTasks.filter(t => t.Status === VALID[L] && keep('s' + t.id));\n  const late = scopeTasks.filter(t => t.Due_Date && Number(t.Due_Date) <= Number(m.Date) && t.Status !== VALID[L] && keep('l' + t.id));\n  const ups = points.filter(p => escPending(p) && (p.Statut === 'remonte_cs' ? 'cs' : ESC[origin(p)]) === L && inScope(taskById(p.Task_Id)) && keep('u' + p.id));\n  const above = UP[L] ? points.filter(p => acted(p) && level(origin(p)) === UP[L] && Number(pdate(p) || 0) >= since && inScope(taskById(p.Task_Id)) && keep('v' + p.id)) : [];\n  const hors = points.filter(p => acted(p) && origin(p) === 'hors_instance' && Number(pdate(p) || 0) >= since && inScope(taskById(p.Task_Id)) && keep('h' + p.id));\n  let n = 0, txt = 'Ordre du jour — ' + mLabel(m) + '\\n\\n';\n  txt += section(++n, 'Points à évoquer', prep.map(p => line(taskById(p.Task_Id), p.Intitule, p.Importance === 'urgent' ? 'urgent' : '')));\n  txt += section(++n, 'Actions non soldées', acts.map(s => line(taskById(s.Parent_Task_Id), s.Title, s.Due_Date ? 'échéance ' + fmt(s.Due_Date) : '')));\n  txt += section(++n, 'Dossiers en ' + STATUS[VALID[L]], valid.map(t => line(t, '', t.Due_Date ? 'échéance ' + fmt(t.Due_Date) : '')));\n  txt += section(++n, 'Dossiers en retard ou à échéance avant la séance', late.map(t => line(t, '', 'échéance ' + fmt(t.Due_Date))));\n  if (L !== 'bureau') txt += section(++n, 'Points remontés par l\\'échelon inférieur', ups.map(p => line(taskById(p.Task_Id), p.Intitule, fmt(pdate(p)))));\n  if (UP[L]) txt += section(++n, 'Évoqué à l\\'échelon supérieur depuis la dernière séance', above.map(p => line(taskById(p.Task_Id), p.Intitule + (p.Suite_Donnee ? ' — ' + p.Suite_Donnee : ''), fmt(pdate(p)))));\n  txt += section(++n, 'Pour information : échanges hors instance', hors.map(p => line(taskById(p.Task_Id), p.Intitule, fmt(pdate(p)))));\n  // Participants : bureau-level -> membres du bureau ; SD -> chef de bureau et SD/adjoint ; CS -> SD/adjoint\n  let to = [];\n  if (L === 'bureau') to = users.filter(u => String(u.Group_Name || '') === B).map(u => u.Email);\n  else if (L === 'sd') to = admins.concat(B && chefs[B] ? [].concat(chefs[B]) : []);\n  else to = admins;\n  send(to, 'Ordre du jour — ' + mLabel(m), 'Bonjour,\\n\\nVoici l\\'ordre du jour de la séance de demain.\\n\\n' + txt);\n});\n\n// --- Récapitulatifs : vendredi (chefs de bureau), lundi (sous-directeur, adjoint) ---\nconst recap = (bureau) => {\n  const inB = t => active(t) && (!bureau || String(t.Group_Name || '') === bureau);\n  const la = lateActions.filter(s => inB(taskById(s.Parent_Task_Id)));\n  const ev = points.filter(p => !acted(p) && inB(taskById(p.Task_Id)));\n  const va = tasks.filter(t => inB(t) && ['valid_bureau', 'valid_sd', 'valid_cs'].indexOf(t.Status) !== -1);\n  let txt = section(1, 'Actions en retard', la.map(s => line(taskById(s.Parent_Task_Id), s.Title, 'échéance ' + fmt(s.Due_Date))));\n  txt += section(2, 'Points à évoquer', ev.map(p => line(taskById(p.Task_Id), p.Intitule, (p.Importance === 'urgent' ? 'urgent · ' : '') + ({ bureau: 'bilatérale de bureau', sd: 'bilatérale SD', cs: 'chef de service' })[target(p)])));\n  txt += section(3, 'Dossiers en validation', va.map(t => line(t, STATUS[t.Status] || t.Status, t.Group_Name || '')));\n  return txt;\n};\nif (weekday === 5 || P.force_recaps === true) {\n  Object.keys(chefs).forEach(b => send([].concat(chefs[b]), 'Récapitulatif de la semaine — ' + b, 'Bonjour,\\n\\nRécapitulatif du bureau ' + b + '.\\n\\n' + recap(b)));\n}\nif (weekday === 1 || P.force_recaps === true) {\n  const weekAgo = today - 7 * DAY;\n  const hors = points.filter(p => acted(p) && origin(p) === 'hors_instance' && Number(pdate(p) || 0) >= weekAgo);\n  const txt = recap('') + section(4, 'Échanges hors instance de la semaine', hors.map(p => line(taskById(p.Task_Id), p.Intitule, (p.Bureau || '') + ' · ' + fmt(pdate(p)))));\n  send(admins, 'Récapitulatif de la semaine — sous-direction', 'Bonjour,\\n\\nRécapitulatif de la sous-direction.\\n\\n' + txt);\n}\nreturn out;\n"
+      },
+      "name": "Préparer les e-mails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "a1f0c1d2-0001-4000-8000-000000000003"
+    },
+    {
+      "parameters": {
+        "fromEmail": "no-reply@VOTRE-DOMAINE.fr",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      },
+      "name": "Envoyer l'e-mail (SMTP)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        660,
+        0
+      ],
+      "id": "a1f0c1d2-0001-4000-8000-000000000004"
+    }
+  ],
+  "connections": {
+    "Chaque matin à 7 h": {
+      "main": [
+        [
+          {
+            "node": "Paramètres",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Paramètres": {
+      "main": [
+        [
+          {
+            "node": "Préparer les e-mails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Préparer les e-mails": {
+      "main": [
+        [
+          {
+            "node": "Envoyer l'e-mail (SMTP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Paris"
+  },
+  "meta": {}
+}
