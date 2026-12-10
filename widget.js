@@ -173,6 +173,7 @@ var i18n = {
     cardEscalated: 'Remonté, en attente',
     cardLateActions: 'action(s) en retard',
     filterSuivi: '— Suivi —',
+    filterPriority: '— Priorité —',
     suiviToEvoke: 'Points à évoquer',
     suiviRecent: 'Point depuis moins de 15 jours',
     suiviEscalated: 'Remontés en attente',
@@ -813,6 +814,7 @@ var i18n = {
     cardEscalated: 'Escalated, pending',
     cardLateActions: 'overdue action(s)',
     filterSuivi: '— Follow-up —',
+    filterPriority: '— Priority —',
     suiviToEvoke: 'Points to raise',
     suiviRecent: 'Point in the last 15 days',
     suiviEscalated: 'Escalated, pending',
@@ -1341,6 +1343,7 @@ var currentFilterCategory = null;
 var currentFilterBureau = null;   // lot 1 : filtre bureau pilote
 var includeContrib = false;       // lot 1 : inclure les tâches où ce bureau contribue
 var currentFilterTag = null;
+var currentFilterPriority = null; // filtre priorité (high / medium / low)
 var currentFilterSuivi = null;   // lot B : à évoquer, récent, remonté, actions en retard
 var mineOnly = false; // "Mes projets" : projets créés par moi OU où je suis assigné
 var activeTimers = {}; // taskId -> startTime (for running timers)
@@ -3442,6 +3445,14 @@ function renderProjectSelector() {
   var tagOptions = tags.map(function(tag) { return { value: tag.Name, label: tag.Name }; });
   html += buildFilterCombo('tag', '— Tag —', tagOptions, currentFilterTag, filterByTag);
 
+  // Filtre Priorité
+  var priorityOptions = [
+    { value: 'high', label: '🔴 ' + t('priorityHigh') },
+    { value: 'medium', label: '🟡 ' + t('priorityMedium') },
+    { value: 'low', label: '🟢 ' + t('priorityLow') }
+  ];
+  html += buildFilterCombo('priority', t('filterPriority'), priorityOptions, currentFilterPriority, filterByPriority);
+
   // Filtre Suivi (lot B)
   var suiviOptions = [
     { value: 'a_evoquer', label: '📌 ' + t('suiviToEvoke') },
@@ -3501,7 +3512,7 @@ function renderProjectSelector() {
     html += '<button class="btn-icon" onclick="toggleMyProjects()" title="' + (currentLang === 'fr' ? 'Mes projets : créés par moi ou qui me sont assignés' : 'My projects: created by or assigned to me') + '" style="width:auto;padding:0 12px;font-size:12px;font-weight:600;' + (mineOnly ? 'background:#6366f1;color:#fff;border-color:#6366f1;' : '') + '">👤 ' + (currentLang === 'fr' ? 'Mes projets' : 'My projects') + '</button>';
   }
 
-  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentFilterSuivi || currentProjectId || mineOnly) {
+  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentFilterPriority || currentFilterSuivi || currentProjectId || mineOnly) {
     html += '<button class="btn-icon" onclick="resetFilters()" title="' + (currentLang === 'fr' ? 'Réinitialiser les filtres' : 'Reset filters') + '" style="color:#ef4444;">✕</button>';
   }
 
@@ -3516,7 +3527,7 @@ function renderProjectSelector() {
     var appEl = document.querySelector('.app-container') || document.body;
     appEl.insertBefore(banner, appEl.firstChild);
   }
-  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentFilterSuivi || currentProjectId || mineOnly) {
+  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentFilterPriority || currentFilterSuivi || currentProjectId || mineOnly) {
     var proj2 = currentProjectId ? projects.find(function(p) { return p.id === currentProjectId; }) : null;
     var c2 = (proj2 && proj2.Color) ? proj2.Color : '#6366f1';
     var bits = [];
@@ -3530,6 +3541,7 @@ function renderProjectSelector() {
     if (currentFilterBureau) bits.push('👥 ' + sanitize(currentFilterBureau) + (includeContrib ? ' + contributions' : ''));
     if (currentFilterCategory) bits.push('📁 ' + sanitize(currentFilterCategory));
     if (currentFilterTag) bits.push('🏷️ ' + sanitize(currentFilterTag));
+    if (currentFilterPriority) bits.push('🔥 ' + sanitize(priorityLabel(currentFilterPriority)));
     if (currentFilterSuivi) bits.push('🧭 ' + sanitize(suiviFilterLabel(currentFilterSuivi)));
     if (proj2) bits.push('🎯 ' + sanitize(proj2.Name));
     banner.innerHTML = (currentLang === 'fr' ? 'Filtres actifs : ' : 'Active filters: ') + '<strong>' + bits.join(' › ') + '</strong> — <a href="#" onclick="resetFilters();return false;" style="color:inherit;text-decoration:underline;">' + (currentLang === 'fr' ? 'Tout effacer' : 'Clear all') + '</a>';
@@ -3835,7 +3847,7 @@ function persistFilters() {
   try {
     localStorage.setItem(filtersStorageKey(), JSON.stringify({
       role: currentFilterRole, assignee: currentFilterAssignee,
-      category: currentFilterCategory, tag: currentFilterTag, suivi: currentFilterSuivi, mineOnly: mineOnly,
+      category: currentFilterCategory, tag: currentFilterTag, priority: currentFilterPriority, suivi: currentFilterSuivi, mineOnly: mineOnly,
       bureau: currentFilterBureau, contrib: includeContrib
     }));
   } catch (e) {}
@@ -3878,6 +3890,7 @@ function restoreFilters() {
     currentFilterAssignee = s.assignee || null;
     currentFilterCategory = s.category || null;
     currentFilterTag = s.tag || null;
+    currentFilterPriority = ['high', 'medium', 'low'].indexOf(s.priority) !== -1 ? s.priority : null;
     currentFilterSuivi = SUIVI_FILTERS.indexOf(s.suivi) !== -1 ? s.suivi : null;
     mineOnly = !!s.mineOnly;
     currentFilterBureau = s.bureau || null;
@@ -6945,6 +6958,13 @@ function filterBySuivi(val) {
   refreshAllViews();
 }
 
+function filterByPriority(val) {
+  currentFilterPriority = val || null;
+  persistFilters();
+  renderProjectSelector();
+  refreshAllViews();
+}
+
 function filterByTag(val) {
   currentFilterTag = val || null;
   persistFilters();
@@ -6959,6 +6979,7 @@ function resetFilters() {
   currentFilterAssignee = null;
   currentFilterCategory = null;
   currentFilterTag = null;
+  currentFilterPriority = null;
   currentFilterSuivi = null;
   mineOnly = false;
   currentProjectId = null;
@@ -7004,6 +7025,10 @@ function getFilteredTasks() {
   if (currentFilterTag) {
     var tagKey = String(currentFilterTag).trim();
     result = result.filter(function(t) { return String(t.Tag || '').trim() === tagKey; });
+  }
+  if (currentFilterPriority) {
+    // Une priorité vide est traitée comme « Moyenne », comme sur les tuiles.
+    result = result.filter(function(t) { return (t.Priority || 'medium') === currentFilterPriority; });
   }
   if (currentFilterSuivi) {
     result = result.filter(function(t) { return taskMatchesSuivi(t, currentFilterSuivi); });
