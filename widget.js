@@ -1337,14 +1337,15 @@ var categories = [];
 var tags = [];
 var projects = [];
 var currentProjectId = null; // null = all projects
-var currentFilterRole = null;
-var currentFilterAssignee = null; // user Name
-var currentFilterCategory = null;
-var currentFilterBureau = null;   // lot 1 : filtre bureau pilote
+// Filtres de la barre : tableaux de valeurs cumulables ([] = pas de filtre).
+var currentFilterRole = [];
+var currentFilterAssignee = []; // Nom ou Email
+var currentFilterCategory = [];
+var currentFilterBureau = [];   // lot 1 : filtre bureau pilote
 var includeContrib = false;       // lot 1 : inclure les tâches où ce bureau contribue
-var currentFilterTag = null;
-var currentFilterPriority = null; // filtre priorité (high / medium / low)
-var currentFilterSuivi = null;   // lot B : à évoquer, récent, remonté, actions en retard
+var currentFilterTag = [];
+var currentFilterPriority = []; // high / medium / low
+var currentFilterSuivi = [];   // lot B : à évoquer, récent, remonté, actions en retard
 var mineOnly = false; // "Mes projets" : projets créés par moi OU où je suis assigné
 var activeTimers = {}; // taskId -> startTime (for running timers)
 var kanbanGroupBy = 'status'; // 'status' | 'priority' | 'project'
@@ -2313,6 +2314,26 @@ function findUserByIdent(v) {
   return users.find(function(u) {
     return (u.Email || '').toLowerCase().trim() === k || (u.Name || '').toLowerCase().trim() === k;
   }) || null;
+}
+
+// Normalise une valeur de filtre (ancienne valeur unique ou tableau) en tableau
+function filterArr(v) {
+  if (Array.isArray(v)) return v.filter(function(x) { return x != null && x !== ''; });
+  return (v == null || v === '') ? [] : [v];
+}
+function anyBarFilterActive() {
+  return !!(currentFilterRole.length || currentFilterAssignee.length || currentFilterBureau.length ||
+    currentFilterCategory.length || currentFilterTag.length || currentFilterPriority.length ||
+    currentFilterSuivi.length || currentProjectId || mineOnly);
+}
+function userMatchesAnyRole(u, roles) {
+  return roles.some(function(r) { return userMatchesRole(u, r); });
+}
+// Union des identifiants de plusieurs personnes
+function personsIdentSet(list) {
+  var set = {};
+  filterArr(list).forEach(function(v) { var s1 = personIdentSet(v); for (var k in s1) set[k] = true; });
+  return set;
 }
 
 // Ensemble (minuscule/trim) des identifiants désignant la même personne
@@ -3388,8 +3409,8 @@ function renderProjectSelector() {
   var roles = Object.keys(roleSet).sort();
 
   // Personnes visibles selon le rôle sélectionné
-  var visibleUsers = currentFilterRole
-    ? users.filter(function(u) { return userMatchesRole(u, currentFilterRole); })
+  var visibleUsers = currentFilterRole.length
+    ? users.filter(function(u) { return userMatchesAnyRole(u, currentFilterRole); })
     : users;
 
   // Projets visibles
@@ -3398,9 +3419,9 @@ function renderProjectSelector() {
     var myIds = myProjectIdSet();
     visibleProjects = projects.filter(function (p) { return myIds[p.id]; });
   }
-  if (currentFilterAssignee) {
+  if (currentFilterAssignee.length) {
     var projIdSet = {};
-    var selIdentSet = personIdentSet(currentFilterAssignee);
+    var selIdentSet = personsIdentSet(currentFilterAssignee);
     tasks.forEach(function(t) {
       if (!t.Project_Id) return;
       if (assigneeListHas(t.Assignee, selIdentSet)) projIdSet[t.Project_Id] = true;
@@ -3428,7 +3449,7 @@ function renderProjectSelector() {
   // Filtre Bureau pilote (lot 1)
   var bureauOptions = knownBureaus().map(function(b) { return { value: b, label: b }; });
   html += buildFilterCombo('bureau', t('filterBureau'), bureauOptions, currentFilterBureau, filterByBureau);
-  if (currentFilterBureau) {
+  if (currentFilterBureau.length) {
     html += '<button type="button" class="filter-combo-btn' + (includeContrib ? ' active' : '') + '"';
     html += ' style="width:auto;padding:0 10px;" title="' + sanitize(t('contribIncludeTitle')) + '"';
     html += ' onclick="toggleIncludeContrib()">' + sanitize(t('contribInclude')) + '</button>';
@@ -3512,7 +3533,7 @@ function renderProjectSelector() {
     html += '<button class="btn-icon" onclick="toggleMyProjects()" title="' + (currentLang === 'fr' ? 'Mes projets : créés par moi ou qui me sont assignés' : 'My projects: created by or assigned to me') + '" style="width:auto;padding:0 12px;font-size:12px;font-weight:600;' + (mineOnly ? 'background:#6366f1;color:#fff;border-color:#6366f1;' : '') + '">👤 ' + (currentLang === 'fr' ? 'Mes projets' : 'My projects') + '</button>';
   }
 
-  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentFilterPriority || currentFilterSuivi || currentProjectId || mineOnly) {
+  if (anyBarFilterActive()) {
     html += '<button class="btn-icon" onclick="resetFilters()" title="' + (currentLang === 'fr' ? 'Réinitialiser les filtres' : 'Reset filters') + '" style="color:#ef4444;">✕</button>';
   }
 
@@ -3527,22 +3548,23 @@ function renderProjectSelector() {
     var appEl = document.querySelector('.app-container') || document.body;
     appEl.insertBefore(banner, appEl.firstChild);
   }
-  if (currentFilterRole || currentFilterAssignee || currentFilterBureau || currentFilterCategory || currentFilterTag || currentFilterPriority || currentFilterSuivi || currentProjectId || mineOnly) {
+  if (anyBarFilterActive()) {
     var proj2 = currentProjectId ? projects.find(function(p) { return p.id === currentProjectId; }) : null;
     var c2 = (proj2 && proj2.Color) ? proj2.Color : '#6366f1';
     var bits = [];
     if (mineOnly) bits.push('👤 ' + (currentLang === 'fr' ? 'Mes projets' : 'My projects'));
-    if (currentFilterRole) bits.push('👔 ' + sanitize(roleLabel(currentFilterRole)));
-    if (currentFilterAssignee) {
-      var u = findUserByIdent(currentFilterAssignee);
-      var displayName = u ? (u.Name || u.Email) : currentFilterAssignee;
-      bits.push('👤 ' + sanitize(displayName));
-    }
-    if (currentFilterBureau) bits.push('👥 ' + sanitize(currentFilterBureau) + (includeContrib ? ' + contributions' : ''));
-    if (currentFilterCategory) bits.push('📁 ' + sanitize(currentFilterCategory));
-    if (currentFilterTag) bits.push('🏷️ ' + sanitize(currentFilterTag));
-    if (currentFilterPriority) bits.push('🔥 ' + sanitize(priorityLabel(currentFilterPriority)));
-    if (currentFilterSuivi) bits.push('🧭 ' + sanitize(suiviFilterLabel(currentFilterSuivi)));
+    var orJoin = currentLang === 'fr' ? ' ou ' : ' or ';
+    var listBit = function(arr, fn) { return arr.map(function(v) { return sanitize(fn ? fn(v) : v); }).join(orJoin); };
+    if (currentFilterRole.length) bits.push('👔 ' + listBit(currentFilterRole, roleLabel));
+    if (currentFilterAssignee.length) bits.push('👤 ' + listBit(currentFilterAssignee, function(v) {
+      var u = findUserByIdent(v);
+      return u ? (u.Name || u.Email) : v;
+    }));
+    if (currentFilterBureau.length) bits.push('👥 ' + listBit(currentFilterBureau) + (includeContrib ? ' + contributions' : ''));
+    if (currentFilterCategory.length) bits.push('📁 ' + listBit(currentFilterCategory));
+    if (currentFilterTag.length) bits.push('🏷️ ' + listBit(currentFilterTag));
+    if (currentFilterPriority.length) bits.push('🔥 ' + listBit(currentFilterPriority, priorityLabel));
+    if (currentFilterSuivi.length) bits.push('🧭 ' + listBit(currentFilterSuivi, suiviFilterLabel));
     if (proj2) bits.push('🎯 ' + sanitize(proj2.Name));
     banner.innerHTML = (currentLang === 'fr' ? 'Filtres actifs : ' : 'Active filters: ') + '<strong>' + bits.join(' › ') + '</strong> — <a href="#" onclick="resetFilters();return false;" style="color:inherit;text-decoration:underline;">' + (currentLang === 'fr' ? 'Tout effacer' : 'Clear all') + '</a>';
     banner.style.cssText = 'display:flex;align-items:center;gap:8px;padding:8px 16px;background:' + c2 + '15;border-bottom:2px solid' + c2 + ';color:' + c2 + ';font-size:12px;font-weight:600;';
@@ -3551,25 +3573,33 @@ function renderProjectSelector() {
   }
 }
 
-function buildFilterCombo(id, placeholder, options, selectedValue, onSelect) {
-  var selOpt = options.find(function(o) { return o.value === selectedValue; });
-  var label = selOpt ? selOpt.label : placeholder;
-  var isActive = !!selectedValue;
+// Liste déroulante à choix multiple : on coche une ou plusieurs valeurs,
+// le menu reste ouvert ; « — Xxx — » efface la sélection. onChange(tableau).
+function buildFilterCombo(id, placeholder, options, selectedValues, onChange) {
+  var sel = filterArr(selectedValues);
+  var selOpts = options.filter(function(o) { return sel.indexOf(o.value) !== -1; });
+  var label = !selOpts.length ? placeholder
+    : selOpts[0].label + (selOpts.length > 1 ? ' +' + (selOpts.length - 1) : '');
+  var title = selOpts.map(function(o) { return o.label; }).join(', ');
+  var isActive = sel.length > 0;
   var h = '<div class="filter-combo" id="fc-' + id + '">';
-  h += '<button type="button" class="filter-combo-btn' + (isActive ? ' active' : '') + '" onclick="toggleFilterCombo(\'' + id + '\')" id="fc-btn-' + id + '">';
+  h += '<button type="button" class="filter-combo-btn' + (isActive ? ' active' : '') + '" onclick="toggleFilterCombo(\'' + id + '\')" id="fc-btn-' + id + '"' + (title ? ' title="' + sanitize(title) + '"' : '') + '>';
   h += '<span class="filter-combo-label">' + sanitize(label) + '</span>';
   h += '<span class="filter-combo-chevron">▾</span></button>';
   h += '<div class="filter-combo-dd" id="fc-dd-' + id + '">';
   h += '<div class="filter-combo-search"><input type="text" id="fc-search-' + id + '" placeholder="' + (currentLang === 'fr' ? 'Rechercher...' : 'Search...') + '" oninput="filterComboSearch(\'' + id + '\', this.value)" autocomplete="off"></div>';
   h += '<div class="filter-combo-list" id="fc-list-' + id + '">';
-  h += '<div class="filter-combo-opt' + (!selectedValue ? ' selected' : '') + '" data-value="" data-label="' + sanitize(placeholder) + '" onclick="selectFilterCombo(\'' + id + '\', \'\')">' + sanitize(placeholder) + '</div>';
+  h += '<div class="filter-combo-opt' + (!isActive ? ' selected' : '') + '" data-value="" data-label="' + sanitize(placeholder) + '" onclick="selectFilterCombo(\'' + id + '\', \'\')">' + sanitize(placeholder) + '</div>';
   options.forEach(function(o) {
+    var on = sel.indexOf(o.value) !== -1;
     // La valeur est lue depuis data-value via getAttribute (dé-échappée par le
     // navigateur) : une catégorie/tag avec & < > " arrive intacte au callback.
-    h += '<div class="filter-combo-opt' + (o.value === selectedValue ? ' selected' : '') + '" data-value="' + sanitize(o.value) + '" data-label="' + sanitize(o.label) + '" onclick="selectFilterComboEl(\'' + id + '\', this)">' + sanitize(o.label) + '</div>';
+    h += '<div class="filter-combo-opt' + (on ? ' selected' : '') + '" data-value="' + sanitize(o.value) + '" data-label="' + sanitize(o.label) + '" onclick="selectFilterComboEl(\'' + id + '\', this)">';
+    h += '<span class="filter-combo-check">' + (on ? '✓' : '') + '</span>' + sanitize(o.label) + '</div>';
   });
   h += '</div></div></div>';
-  window['_fcCallback_' + id] = onSelect;
+  window['_fcCallback_' + id] = onChange;
+  window['_fcSel_' + id] = sel.slice();
   return h;
 }
 
@@ -3697,13 +3727,26 @@ function filterComboSearch(id, query) {
   });
 }
 
+// value '' : efface la sélection et ferme ; sinon coche / décoche la valeur
+// et rouvre le menu (la barre est reconstruite par le callback).
 function selectFilterCombo(id, value) {
   var dd = document.getElementById('fc-dd-' + id);
   var btn = document.getElementById('fc-btn-' + id);
   if (dd) dd.classList.remove('show');
   if (btn) btn.classList.remove('open');
   var cb = window['_fcCallback_' + id];
-  if (cb) cb(value);
+  if (!value) { if (cb) cb([]); return; }
+  var sel = (window['_fcSel_' + id] || []).slice();
+  var i = sel.indexOf(value);
+  if (i === -1) sel.push(value); else sel.splice(i, 1);
+  var listEl = document.getElementById('fc-list-' + id);
+  var scroll = listEl ? listEl.scrollTop : 0;
+  if (cb) cb(sel);
+  if (document.getElementById('fc-dd-' + id)) {
+    toggleFilterCombo(id);
+    var listEl2 = document.getElementById('fc-list-' + id);
+    if (listEl2) listEl2.scrollTop = scroll;
+  }
 }
 
 // Variante DOM : lit la valeur brute depuis data-value (dé-échappée par getAttribute)
@@ -3858,26 +3901,23 @@ function persistFilters() {
 // etait bien actif, et des taches disparaissaient sans filtre visible.
 // On ecarte donc toute valeur introuvable dans les donnees chargees.
 function sanitizeRestoredFilters() {
-  if (currentFilterRole) {
-    var known = false;
-    users.forEach(function(u) { getUserRoles(u).forEach(function(r) { if (r === currentFilterRole) known = true; }); });
-    if (!known) currentFilterRole = null;
-  }
-  if (currentFilterAssignee && !findUserByIdent(currentFilterAssignee)) currentFilterAssignee = null;
-  if (currentFilterCategory) {
-    var catKey = String(currentFilterCategory).trim();
-    var catFound = tasks.some(function(t) { return String(t.Category || '').trim() === catKey; });
-    if (!catFound) currentFilterCategory = null;
-  }
-  if (currentFilterTag) {
-    var tagKey = String(currentFilterTag).trim();
-    var tagFound = tags.some(function(tg) { return String(tg.Name || '').trim() === tagKey; });
-    if (!tagFound) currentFilterTag = null;
-  }
-  if (currentFilterBureau && knownBureaus().indexOf(String(currentFilterBureau).trim()) === -1) {
-    currentFilterBureau = null;
-    includeContrib = false;
-  }
+  currentFilterRole = filterArr(currentFilterRole).filter(function(role) {
+    return users.some(function(u) { return userMatchesRole(u, role); });
+  });
+  currentFilterAssignee = filterArr(currentFilterAssignee).filter(function(v) { return !!findUserByIdent(v); });
+  currentFilterCategory = filterArr(currentFilterCategory).filter(function(c) {
+    var catKey = String(c).trim();
+    return tasks.some(function(t) { return String(t.Category || '').trim() === catKey; });
+  });
+  currentFilterTag = filterArr(currentFilterTag).filter(function(tg0) {
+    var tagKey = String(tg0).trim();
+    return tags.some(function(tg) { return String(tg.Name || '').trim() === tagKey; });
+  });
+  var kb = knownBureaus();
+  currentFilterBureau = filterArr(currentFilterBureau).filter(function(b) { return kb.indexOf(String(b).trim()) !== -1; });
+  if (!currentFilterBureau.length) includeContrib = false;
+  currentFilterPriority = filterArr(currentFilterPriority).filter(function(v) { return ['high', 'medium', 'low'].indexOf(v) !== -1; });
+  currentFilterSuivi = filterArr(currentFilterSuivi).filter(function(v) { return SUIVI_FILTERS.indexOf(v) !== -1; });
   if (currentProjectId && !projects.some(function(pr) { return pr.id === currentProjectId; })) {
     currentProjectId = null;
   }
@@ -3886,14 +3926,15 @@ function sanitizeRestoredFilters() {
 function restoreFilters() {
   try {
     var s = JSON.parse(localStorage.getItem(filtersStorageKey()) || '{}');
-    currentFilterRole = s.role || null;
-    currentFilterAssignee = s.assignee || null;
-    currentFilterCategory = s.category || null;
-    currentFilterTag = s.tag || null;
-    currentFilterPriority = ['high', 'medium', 'low'].indexOf(s.priority) !== -1 ? s.priority : null;
-    currentFilterSuivi = SUIVI_FILTERS.indexOf(s.suivi) !== -1 ? s.suivi : null;
+    // Anciennes sauvegardes : valeur unique, convertie en tableau par filterArr
+    currentFilterRole = filterArr(s.role);
+    currentFilterAssignee = filterArr(s.assignee);
+    currentFilterCategory = filterArr(s.category);
+    currentFilterTag = filterArr(s.tag);
+    currentFilterPriority = filterArr(s.priority);
+    currentFilterSuivi = filterArr(s.suivi);
     mineOnly = !!s.mineOnly;
-    currentFilterBureau = s.bureau || null;
+    currentFilterBureau = filterArr(s.bureau);
     includeContrib = !!s.contrib;
   } catch (e) {}
   try { var sp = localStorage.getItem(projectStorageKey()); currentProjectId = sp ? (parseInt(sp) || null) : null; } catch (e) {}
@@ -3903,13 +3944,15 @@ function restoreFilters() {
 }
 
 function filterByRole(role) {
-  currentFilterRole = role || null;
-  // Si la personne sélectionnée n'a plus le rôle, la déselectionner
-  if (currentFilterRole && currentFilterAssignee) {
-    var selUser = findUserByIdent(currentFilterAssignee);
-    var stillValid = !!(selUser && userMatchesRole(selUser, currentFilterRole));
-    if (!stillValid) {
-      currentFilterAssignee = null;
+  currentFilterRole = filterArr(role);
+  // Déselectionner les personnes qui n'ont aucun des rôles retenus
+  if (currentFilterRole.length && currentFilterAssignee.length) {
+    var kept = currentFilterAssignee.filter(function(v) {
+      var selUser = findUserByIdent(v);
+      return !!(selUser && userMatchesAnyRole(selUser, currentFilterRole));
+    });
+    if (kept.length !== currentFilterAssignee.length) {
+      currentFilterAssignee = kept;
       currentProjectId = null;
     }
   }
@@ -3919,10 +3962,10 @@ function filterByRole(role) {
 }
 
 function filterByAssignee(name) {
-  currentFilterAssignee = name || null;
-  // Si le projet sélectionné n'a plus de tâches pour cette personne, le déselectionner
-  if (currentFilterAssignee && currentProjectId) {
-    var idSet = personIdentSet(currentFilterAssignee);
+  currentFilterAssignee = filterArr(name);
+  // Si le projet sélectionné n'a plus de tâches pour ces personnes, le déselectionner
+  if (currentFilterAssignee.length && currentProjectId) {
+    var idSet = personsIdentSet(currentFilterAssignee);
     var match = tasks.some(function(t) {
       if (Number(t.Project_Id) !== Number(currentProjectId)) return false;
       return assigneeListHas(t.Assignee, idSet);
@@ -3962,8 +4005,8 @@ function myBureau() {
 }
 
 function filterByBureau(val) {
-  currentFilterBureau = val || null;
-  if (!currentFilterBureau) includeContrib = false;
+  currentFilterBureau = filterArr(val);
+  if (!currentFilterBureau.length) includeContrib = false;
   persistFilters();
   renderProjectSelector();
   refreshAllViews();
@@ -6062,7 +6105,7 @@ function startSeance(meetingId) {
   seance = { meetingId: m.id, startedAt: Math.floor(Date.now() / 1000), filter: 'all' };
   saveSeance();
   var b = meetingBureau(m);
-  currentFilterBureau = b || null;
+  currentFilterBureau = b ? [b] : [];
   includeContrib = false;
   persistFilters();
   renderProjectSelector();
@@ -6931,7 +6974,7 @@ function readContributorsField() {
 }
 
 function filterByCategory(val) {
-  currentFilterCategory = val || null;
+  currentFilterCategory = filterArr(val);
   persistFilters();
   renderProjectSelector();
   refreshAllViews();
@@ -6952,35 +6995,35 @@ function taskMatchesSuivi(tk, v) {
   return true;
 }
 function filterBySuivi(val) {
-  currentFilterSuivi = val || null;
+  currentFilterSuivi = filterArr(val);
   persistFilters();
   renderProjectSelector();
   refreshAllViews();
 }
 
 function filterByPriority(val) {
-  currentFilterPriority = val || null;
+  currentFilterPriority = filterArr(val);
   persistFilters();
   renderProjectSelector();
   refreshAllViews();
 }
 
 function filterByTag(val) {
-  currentFilterTag = val || null;
+  currentFilterTag = filterArr(val);
   persistFilters();
   renderProjectSelector();
   refreshAllViews();
 }
 
 function resetFilters() {
-  currentFilterBureau = null;
+  currentFilterBureau = [];
   includeContrib = false;
-  currentFilterRole = null;
-  currentFilterAssignee = null;
-  currentFilterCategory = null;
-  currentFilterTag = null;
-  currentFilterPriority = null;
-  currentFilterSuivi = null;
+  currentFilterRole = [];
+  currentFilterAssignee = [];
+  currentFilterCategory = [];
+  currentFilterTag = [];
+  currentFilterPriority = [];
+  currentFilterSuivi = [];
   mineOnly = false;
   currentProjectId = null;
   localStorage.setItem(projectStorageKey(), '');
@@ -6996,42 +7039,46 @@ function getFilteredTasks() {
     if (showArchivedTasks) return t.Status === 'archived';
     return t.Status !== 'archived';
   });
-  if (currentFilterRole) {
+  // Chaque filtre garde les dossiers qui correspondent à AU MOINS UNE des
+  // valeurs cochées ; les filtres différents se cumulent (ET).
+  if (currentFilterRole.length) {
     // task.Assignee peut contenir le Nom OU l'Email : on accepte les deux
     var roleIdSet = {};
-    users.filter(function(u) { return userMatchesRole(u, currentFilterRole); })
+    users.filter(function(u) { return userMatchesAnyRole(u, currentFilterRole); })
       .forEach(function(u) {
         if (u.Email) roleIdSet[String(u.Email).toLowerCase().trim()] = true;
         if (u.Name) roleIdSet[String(u.Name).toLowerCase().trim()] = true;
       });
     result = result.filter(function(t) { return assigneeListHas(t.Assignee, roleIdSet); });
   }
-  if (currentFilterAssignee) {
-    var identSet = personIdentSet(currentFilterAssignee);
+  if (currentFilterAssignee.length) {
+    var identSet = personsIdentSet(currentFilterAssignee);
     result = result.filter(function(t) { return assigneeListHas(t.Assignee, identSet); });
   }
-  if (currentFilterBureau) {
-    var buKey = String(currentFilterBureau).trim();
+  if (currentFilterBureau.length) {
+    var buKeys = currentFilterBureau.map(function(b) { return String(b).trim(); });
     result = result.filter(function(t) {
-      if (String(t.Group_Name || '').trim() === buKey) return true;
+      if (buKeys.indexOf(String(t.Group_Name || '').trim()) !== -1) return true;
       if (!includeContrib) return false;
-      return taskContributors(t).indexOf(buKey) !== -1;
+      return taskContributors(t).some(function(c) { return buKeys.indexOf(c) !== -1; });
     });
   }
-  if (currentFilterCategory) {
-    var catKey = String(currentFilterCategory).trim();
-    result = result.filter(function(t) { return String(t.Category || '').trim() === catKey; });
+  if (currentFilterCategory.length) {
+    var catKeys = currentFilterCategory.map(function(c) { return String(c).trim(); });
+    result = result.filter(function(t) { return catKeys.indexOf(String(t.Category || '').trim()) !== -1; });
   }
-  if (currentFilterTag) {
-    var tagKey = String(currentFilterTag).trim();
-    result = result.filter(function(t) { return String(t.Tag || '').trim() === tagKey; });
+  if (currentFilterTag.length) {
+    var tagKeys = currentFilterTag.map(function(c) { return String(c).trim(); });
+    result = result.filter(function(t) { return tagKeys.indexOf(String(t.Tag || '').trim()) !== -1; });
   }
-  if (currentFilterPriority) {
+  if (currentFilterPriority.length) {
     // Une priorité vide est traitée comme « Moyenne », comme sur les tuiles.
-    result = result.filter(function(t) { return (t.Priority || 'medium') === currentFilterPriority; });
+    result = result.filter(function(t) { return currentFilterPriority.indexOf(t.Priority || 'medium') !== -1; });
   }
-  if (currentFilterSuivi) {
-    result = result.filter(function(t) { return taskMatchesSuivi(t, currentFilterSuivi); });
+  if (currentFilterSuivi.length) {
+    result = result.filter(function(t) {
+      return currentFilterSuivi.some(function(v) { return taskMatchesSuivi(t, v); });
+    });
   }
   if (seance && seance.filter && seance.filter !== 'all') {
     result = result.filter(seanceFilterMatch);
@@ -9384,8 +9431,8 @@ function renderUsersList() {
   if (!container) return;
 
   // Apply role filter so the Équipe tab respects the active role selection
-  var displayedUsers = currentFilterRole
-    ? users.filter(function(u) { return userMatchesRole(u, currentFilterRole); })
+  var displayedUsers = currentFilterRole.length
+    ? users.filter(function(u) { return userMatchesAnyRole(u, currentFilterRole); })
     : users;
 
   if (displayedUsers.length === 0) {
